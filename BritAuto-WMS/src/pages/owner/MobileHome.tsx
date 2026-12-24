@@ -1,0 +1,258 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { BarChart3, Check, X, CheckCircle2, ClipboardList, AlertTriangle, TrendingUp } from 'lucide-react';
+import { apiFetch } from '../../lib/api';
+import { formatRupiah } from '../../lib/format';
+import { useAuth } from '../../lib/auth';
+import { PageLayout } from '../../components/layout/PageLayout';
+import { PlateChip } from '../../components/domain/StatusBadge';
+import { TableSkeleton, ErrorCard } from '../../components/ui/Modal';
+import { KpiCard } from '../../components/domain/KpiCard';
+import { ListRow } from '../../components/domain/ListRow';
+import { Button } from '../../components/ui/Button';
+
+export const OwnerMobileHomePage: React.FC = () => {
+  const navigate = useNavigate();
+  const { showToast } = useAuth();
+  const queryClient = useQueryClient();
+
+  const {
+    data: summary,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery<any>({
+    queryKey: ['dashboard'],
+    queryFn: () => apiFetch('/dashboard/summary'),
+  });
+
+  const { data: opnames = [] } = useQuery<any[]>({
+    queryKey: ['stock-opnames'],
+    queryFn: () => apiFetch('/stock-opnames'),
+  });
+
+  const approveMutation = useMutation({
+    mutationFn: ({ id, approved }: { id: number; approved: boolean }) =>
+      apiFetch(`/stock-opnames/${id}/approve`, {
+        method: 'POST',
+        body: JSON.stringify({ approved }),
+      }),
+    onSuccess: () => {
+      showToast('Persetujuan opname disimpan', 'success');
+      queryClient.invalidateQueries({ queryKey: ['stock-opnames'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      queryClient.invalidateQueries({ queryKey: ['parts'] });
+    },
+    onError: (err: any) => showToast(err.message, 'error'),
+  });
+
+  if (isLoading) {
+    return (
+      <PageLayout title="Ringkasan" icon={BarChart3}>
+        <TableSkeleton rows={4} />
+      </PageLayout>
+    );
+  }
+
+  if (isError || !summary) {
+    return (
+      <PageLayout title="Ringkasan" icon={BarChart3}>
+        <ErrorCard onRetry={() => refetch()} />
+      </PageLayout>
+    );
+  }
+
+  const safeOpnames = Array.isArray(opnames) ? opnames : [];
+  const submittedOpnames = safeOpnames.filter(o => o.status === 'SUBMITTED');
+  const lowStockParts = Array.isArray(summary.lowStockParts) ? summary.lowStockParts : [];
+  const dueReminders = Array.isArray(summary.dueReminders) ? summary.dueReminders : [];
+  const activeWorkOrders = Array.isArray(summary.activeWorkOrders) ? summary.activeWorkOrders : [];
+
+  const attentionItems: Array<{
+    key: string;
+    label: string;
+    meta: string;
+    plate?: string;
+    to: string;
+  }> = [];
+
+  for (const p of lowStockParts.slice(0, 2)) {
+    attentionItems.push({
+      key: `part-${p.id}`,
+      label: `Stok tipis: ${p.name}`,
+      meta: `Sisa ${p.stock_qty} ${p.unit || 'pcs'}`,
+      to: '/parts',
+    });
+  }
+
+  for (const r of dueReminders.slice(0, 2)) {
+    attentionItems.push({
+      key: `rem-${r.id}`,
+      plate: r.plate_current,
+      label: `${r.brand} ${r.model}`,
+      meta: 'Jatuh tempo servis',
+      to: '/reminders',
+    });
+  }
+
+  for (const wo of activeWorkOrders) {
+    if (attentionItems.length >= 5) break;
+    if (wo.status === 'MENUNGGU_PENUGASAN' || wo.status === 'SELESAI_DIKERJAKAN') {
+      attentionItems.push({
+        key: `wo-${wo.id}`,
+        plate: wo.plate_current,
+        label: `${wo.brand} ${wo.model}`,
+        meta: wo.status === 'MENUNGGU_PENUGASAN' ? 'Perlu ditugaskan' : 'Perlu diperiksa',
+        to: `/work-orders/${wo.id}`,
+      });
+    }
+  }
+
+  const topFiveAttention = attentionItems.slice(0, 5);
+
+  return (
+    <PageLayout
+      title="Ringkasan Pemilik"
+      icon={BarChart3}
+      primaryAction={
+        <Button variant="primary" onClick={() => navigate('/reports')}>
+          <BarChart3 className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+          <span>Laporan Keuangan</span>
+        </Button>
+      }
+    >
+      <div className="space-y-6">
+        {/* KPI Top 3 cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <KpiCard
+            label="WO Aktif"
+            value={summary.activeWoCount ?? 0}
+            icon={ClipboardList}
+            caption={`${summary.doneTodayCount ?? 0} selesai hari ini`}
+            onNavigate={() => navigate('/work-orders')}
+          />
+          <KpiCard
+            label="Pendapatan Bulan Ini"
+            value={formatRupiah(summary.revenueMonth)}
+            icon={TrendingUp}
+            caption={`Periode ${summary.currentPeriod}`}
+            onNavigate={() => navigate('/reports')}
+          />
+          <KpiCard
+            label="Stok Menipis"
+            value={summary.lowStockCount ?? 0}
+            icon={AlertTriangle}
+            caption="Perlu pemesanan ulang"
+            onNavigate={() => navigate('/parts')}
+          />
+        </div>
+
+        {/* Persetujuan Opname (BR-11) */}
+        {submittedOpnames.length > 0 && (
+          <section className="rounded-[24px] bg-white border border-[#E7E5E2] p-6 space-y-4">
+            <h2 className="text-[17px] font-bold text-[#111111]">
+              Persetujuan Opname ({submittedOpnames.length})
+            </h2>
+            <div className="space-y-3">
+              {submittedOpnames.map(op => (
+                <div
+                  key={op.id}
+                  className="p-4 rounded-[16px] bg-[#F3F2F0] flex flex-wrap items-center justify-between gap-4"
+                >
+                  <div className="space-y-1">
+                    <div className="text-[14px] font-bold text-[#111111]">
+                      Periode {op.period} · Oleh {op.created_by_name}
+                    </div>
+                    <div className="text-[12px] font-medium text-[#5B5B5B]">
+                      {op.items?.map((it: any) => `${it.part_name} (${it.diff > 0 ? `+${it.diff}` : it.diff})`).join(', ')}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => approveMutation.mutate({ id: op.id, approved: false })}
+                    >
+                      <X className="w-3.5 h-3.5 stroke-[2]" />
+                      <span>Tolak</span>
+                    </Button>
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      onClick={() => approveMutation.mutate({ id: op.id, approved: true })}
+                    >
+                      <Check className="w-3.5 h-3.5 stroke-[2]" />
+                      <span>Setujui</span>
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Daftar Perlu Perhatian */}
+        <section className="rounded-[24px] bg-white border border-[#E7E5E2] p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-[17px] font-bold text-[#111111]">Perlu Perhatian</h2>
+            <span className="text-[12px] font-semibold text-[#6B6B6B]">Maksimal 5</span>
+          </div>
+
+          {topFiveAttention.length === 0 ? (
+            <div className="p-4 rounded-[16px] bg-[#E7F5EC] flex items-center gap-2 text-[14px] font-semibold text-[#166534]">
+              <CheckCircle2 className="w-5 h-5 stroke-[2]" />
+              <span>Semua operasional berjalan lancar</span>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {topFiveAttention.map(item => (
+                <ListRow
+                  key={item.key}
+                  onClick={() => navigate(item.to)}
+                  leading={item.plate ? <PlateChip plate={item.plate} /> : undefined}
+                  title={item.label}
+                  subtitle={item.meta}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* Daftar WO Aktif (FR-17) */}
+        <section className="rounded-[24px] bg-white border border-[#E7E5E2] p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-[17px] font-bold text-[#111111]">Daftar WO Aktif ({activeWorkOrders.length})</h2>
+            <button
+              type="button"
+              onClick={() => navigate('/work-orders')}
+              className="text-[13px] font-semibold text-[#CC4317] hover:underline cursor-pointer"
+            >
+              Lihat Semua
+            </button>
+          </div>
+
+          {activeWorkOrders.length === 0 ? (
+            <div className="p-4 rounded-[16px] bg-[#E7F5EC] flex items-center gap-2 text-[14px] font-semibold text-[#166534]">
+              <CheckCircle2 className="w-5 h-5 stroke-[2]" />
+              <span>Tidak ada WO yang sedang berjalan</span>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {activeWorkOrders.slice(0, 5).map((wo: any) => (
+                <ListRow
+                  key={wo.id}
+                  onClick={() => navigate(`/work-orders/${wo.id}`)}
+                  leading={<PlateChip plate={wo.plate_current} />}
+                  title={`${wo.brand} ${wo.model}`}
+                  subtitle={`${wo.wo_number} · ${wo.technician_names || 'Belum ditugaskan'}`}
+                  trailing={<span className="text-[12px] font-semibold text-[#111111]">{wo.status}</span>}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
+    </PageLayout>
+  );
+};

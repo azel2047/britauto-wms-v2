@@ -1,0 +1,130 @@
+[
+  {
+    "id": "scene-01-intro",
+    "title": "Intro & Ringkasan Eksekutif",
+    "audioFile": "audio/scene-01-intro.wav",
+    "audioDurationSec": 14.563991,
+    "durationFrames": 497,
+    "durationSec": 16.563991
+  },
+  {
+    "id": "scene-02-problems",
+    "title": "Latar Belakang & Masalah",
+    "audioFile": "audio/scene-02-problems.wav",
+    "audioDurationSec": 16.491247,
+    "durationFrames": 555,
+    "durationSec": 18.491247
+  },
+  {
+    "id": "scene-03-roles",
+    "title": "Peran Pengguna & RBAC",
+    "audioFile": "audio/scene-03-roles.wav",
+    "audioDurationSec": 13.751293,
+    "durationFrames": 473,
+    "durationSec": 15.751293
+  },
+  {
+    "id": "scene-04-vehicles",
+    "title": "Riwayat Kendaraan & Multi-Plat",
+    "audioFile": "audio/scene-04-vehicles.wav",
+    "audioDurationSec": 13.235374,
+    "durationFrames": 458,
+    "durationSec": 15.235374
+  },
+  {
+    "id": "scene-05-workorders",
+    "title": "Penerimaan & Work Order",
+    "audioFile": "audio/scene-05-workorders.wav",
+    "audioDurationSec": 13.449433,
+    "durationFrames": 464,
+    "durationSec": 15.449433
+  },
+  {
+    "id": "scene-06-assignments",
+    "title": "Penugasan & Job Card",
+    "audioFile": "audio/scene-06-assignments.wav",
+    "audioDurationSec": 12.629751,
+    "durationFrames": 439,
+    "durationSec": 14.629751
+  },
+  {
+    "id": "scene-07-technician",
+    "title": "Clock On/Off Teknisi",
+    "audioFile": "audio/scene-07-technician.wav",
+    "audioDurationSec": 11.605896,
+    "durationFrames": 409,
+    "durationSec": 13.605896
+  },
+  {
+    "id": "scene-08-waitingroom",
+    "title": "Layar TV Ruang Tunggu",
+    "audioFile": "audio/scene-08-waitingroom.wav",
+    "audioDurationSec": 11.505488,
+    "durationFrames": 406,
+    "durationSec": 13.505488
+  },
+  {
+    "id": "scene-09-parts",
+    "title": "Kontrol Spare Part & Anti-Negatif",
+    "audioFile": "audio/scene-09-parts.wav",
+    "audioDurationSec": 11.844218,
+    "durationFrames": 416,
+    "durationSec": 13.844218
+  },
+  {
+    "id": "scene-10-opname",
+    "title": "Stock Opname Bulanan",
+    "audioFile": "audio/scene-10-opname.wav",
+    "audioDurationSec": 11.97415,
+    "durationFrames": 420,
+    "durationSec": 13.97415
+  },
+  {
+    "id": "scene-11-invoices",
+    "title": "Review & Invoice Snapshot",
+    "audioFile": "audio/scene-11-invoices.wav",
+    "audioDurationSec": 11.371247,
+    "durationFrames": 402,
+    "durationSec": 13.371247
+  },
+  {
+    "id": "scene-12-complaints",
+    "title": "Klasifikasi Garansi & Komplain",
+    "audioFile": "audio/scene-12-complaints.wav",
+    "audioDurationSec": 11.719546,
+    "durationFrames": 412,
+    "durationSec": 13.719546
+  },
+  {
+    "id": "scene-13-reminders-tools",
+    "title": "Pengingat Servis & Peminjaman Alat",
+    "audioFile": "audio/scene-13-reminders-tools.wav",
+    "audioDurationSec": 12.01483,
+    "durationFrames": 421,
+    "durationSec": 14.01483
+  },
+  {
+    "id": "scene-14-kpi",
+    "title": "Kinerja & Bonus Teknisi Objektif",
+    "audioFile": "audio/scene-14-kpi.wav",
+    "audioDurationSec": 12.469116,
+    "durationFrames": 435,
+    "durationSec": 14.469116
+  },
+  {
+    "id": "scene-15-owner-reports",
+    "title": "Dashboard Pemilik Mobile & Laporan",
+    "audioFile": "audio/scene-15-owner-reports.wav",
+    "audioDurationSec": 12.432834,
+    "durationFrames": 433,
+    "durationSec": 14.432834
+  },
+  {
+    "id": "scene-16-outro",
+    "title": "Kesimpulan & Standar Kualitas",
+    "audioFile": "audio/scene-16-outro.wav",
+    "audioDurationSec": 12.807891,
+    "durationFrames": 445,
+    "durationSec": 14.807891
+  }
+]
