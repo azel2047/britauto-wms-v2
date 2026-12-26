@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { apiFetch } from '../lib/api';
 import { BritLogo } from '../components/domain/BritLogo';
@@ -135,6 +136,16 @@ export const LoginPage: React.FC = () => {
               })}
             </div>
           </div>
+        </div>
+
+        <div className="text-center">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Kembali ke Halaman Utama</span>
+          </Link>
         </div>
       </div>
     </div>

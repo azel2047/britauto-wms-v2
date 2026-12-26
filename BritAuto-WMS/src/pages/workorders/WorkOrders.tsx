@@ -94,7 +94,7 @@ export const WorkOrderListPage: React.FC = () => {
       toolbar={
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
           <div className="relative flex-1 max-w-sm">
-            <Search className="w-4 h-4 stroke-[1.5] text-[#6B6B6B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 stroke-[1.5] text-[var(--ba-ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={q}
@@ -155,17 +155,17 @@ export const WorkOrderListPage: React.FC = () => {
                     <td>
                       <div className="flex flex-col items-start gap-1">
                         <PlateChip plate={wo.plate_current} />
-                        <span className="text-[12px] leading-4 text-[#6B6B6B]">
+                        <span className="text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                           {wo.brand} {wo.model} ({wo.year})
                         </span>
                       </div>
                     </td>
-                    <td className="font-mono text-[14px] leading-5 text-[#111111] tabular-nums">
+                    <td className="font-mono text-[14px] leading-5 text-[var(--ba-ink)] tabular-nums">
                       {wo.wo_number}
                     </td>
                     <td>
-                      <div className="text-[14px] leading-5 text-[#111111]">{wo.customer_name}</div>
-                      <div className="text-[12px] leading-4 text-[#6B6B6B]">
+                      <div className="text-[14px] leading-5 text-[var(--ba-ink)]">{wo.customer_name}</div>
+                      <div className="text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                         {wo.technician_names || 'Belum ditugaskan'}
                       </div>
                     </td>
@@ -178,7 +178,7 @@ export const WorkOrderListPage: React.FC = () => {
                       </td>
                     )}
                     <td className="text-right">
-                      <span className="wc-row-action inline-flex items-center gap-1 text-[12px] leading-4 font-medium text-[#CC4317]">
+                      <span className="wc-row-action inline-flex items-center gap-1 text-[12px] leading-4 font-medium text-[var(--ba-primary-text)]">
                         <span>Detail</span>
                         <ChevronRight className="w-4 h-4 stroke-[1.5]" />
                       </span>
@@ -195,17 +195,17 @@ export const WorkOrderListPage: React.FC = () => {
               <div
                 key={wo.id}
                 onClick={() => navigate(`/work-orders/${wo.id}`)}
-                className="p-4 space-y-2 hover:bg-[#F4F3F1] cursor-pointer"
+                className="p-4 space-y-2 hover:bg-[var(--ba-canvas)] cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
                   <PlateChip plate={wo.plate_current} />
                   <StatusBadge status={wo.status} workOrder={wo} kind="wo" />
                 </div>
                 <div className="flex items-center justify-between gap-2 text-[14px] leading-5">
-                  <span className="text-[#111111] truncate">
+                  <span className="text-[var(--ba-ink)] truncate">
                     {wo.brand} {wo.model} · {wo.customer_name}
                   </span>
-                  <span className="font-mono text-[12px] leading-4 text-[#6B6B6B] shrink-0">
+                  <span className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)] shrink-0">
                     {wo.wo_number}
                   </span>
                 </div>
@@ -377,10 +377,10 @@ export const WorkOrderNewPage: React.FC = () => {
                 onClick={() => setStep(s.num as 1 | 2 | 3)}
                 className={`h-10 px-3 rounded-[8px] border text-left text-[14px] leading-5 font-medium flex items-center justify-between cursor-pointer ${
                   active
-                    ? 'border-[var(--primary)] bg-[var(--primary-subtle)] text-[#CC4317] border-b-[3px] border-b-[#F25C2A]'
+                    ? 'border-[var(--primary)] bg-[var(--primary-subtle)] text-[var(--ba-primary-text)] border-b-[3px] border-b-[var(--ba-accent)]'
                     : passed
-                    ? 'border-[#E7E5E2] bg-white text-[var(--success)]'
-                    : 'border-[#E7E5E2] bg-white text-[#6B6B6B]'
+                    ? 'border-[var(--ba-border)] bg-white text-[var(--success)]'
+                    : 'border-[var(--ba-border)] bg-white text-[var(--ba-ink-muted)]'
                 }`}
               >
                 <span>{s.label}</span>
@@ -396,11 +396,11 @@ export const WorkOrderNewPage: React.FC = () => {
             <h2 className="text-h3">Identitas Kendaraan</h2>
 
             <div>
-              <label htmlFor="penerimaan-cari" className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label htmlFor="penerimaan-cari" className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Cari plat nomor / pelanggan
               </label>
               <div className="relative">
-                <Search className="w-4 h-4 stroke-[1.5] text-[#6B6B6B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 stroke-[1.5] text-[var(--ba-ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   ref={plateInputRef}
                   id="penerimaan-cari"
@@ -414,7 +414,7 @@ export const WorkOrderNewPage: React.FC = () => {
             </div>
 
             <div>
-              <label htmlFor="penerimaan-pilih" className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label htmlFor="penerimaan-pilih" className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Kendaraan terdaftar *
               </label>
               <select
@@ -436,10 +436,10 @@ export const WorkOrderNewPage: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <PlateChip plate={selectedVehicle.plate_current} />
                   <div>
-                    <div className="text-[14px] leading-5 font-semibold text-[#111111]">
+                    <div className="text-[14px] leading-5 font-semibold text-[var(--ba-ink)]">
                       {selectedVehicle.brand} {selectedVehicle.model} ({selectedVehicle.year})
                     </div>
-                    <div className="text-[12px] leading-4 text-[#6B6B6B]">
+                    <div className="text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                       {selectedVehicle.customer_name} · Odometer terakhir {Number(selectedVehicle.odometer_last).toLocaleString('id-ID')} km
                     </div>
                   </div>
@@ -451,7 +451,7 @@ export const WorkOrderNewPage: React.FC = () => {
             )}
 
             <div>
-              <label htmlFor="wo-odo" className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label htmlFor="wo-odo" className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Odometer masuk (km) *
               </label>
               <input
@@ -478,7 +478,7 @@ export const WorkOrderNewPage: React.FC = () => {
             <h2 className="text-h3">Keluhan & Kondisi</h2>
 
             <div>
-              <label htmlFor="wo-issues" className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label htmlFor="wo-issues" className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Keluhan pelanggan *
               </label>
               <textarea
@@ -488,12 +488,12 @@ export const WorkOrderNewPage: React.FC = () => {
                 value={issueText}
                 onChange={e => setIssueText(e.target.value)}
                 placeholder="Tulis satu keluhan per baris..."
-                className="w-full p-3 rounded-[8px] border border-[#8A8A8A] bg-white text-[16px] leading-6 md:text-[14px] md:leading-5"
+                className="w-full p-3 rounded-[8px] border border-[var(--ba-border)] bg-white text-[16px] leading-6 md:text-[14px] md:leading-5"
               />
             </div>
 
             <div>
-              <label htmlFor="wo-cond" className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label htmlFor="wo-cond" className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Kondisi fisik
               </label>
               <input
@@ -512,19 +512,19 @@ export const WorkOrderNewPage: React.FC = () => {
           <div className="wc-card space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-h3">Pilih Pekerjaan *</h2>
-              <span className="font-mono text-[14px] leading-5 font-semibold text-[#111111] tabular-nums">
+              <span className="font-mono text-[14px] leading-5 font-semibold text-[var(--ba-ink)] tabular-nums">
                 Estimasi: {formatRupiah(estimatedLabor)}
               </span>
             </div>
 
-            <div className="divide-y divide-[var(--border)] border border-[#E7E5E2] rounded-[8px]">
+            <div className="divide-y divide-[var(--border)] border border-[var(--ba-border)] rounded-[8px]">
               {resolvedJobs.map(jt => {
                 const checked = selectedJobs.includes(jt.id);
                 return (
                   <label
                     key={jt.id}
                     className={`p-3.5 flex items-center justify-between gap-3 cursor-pointer ${
-                      checked ? 'bg-[var(--primary-subtle)]/50' : 'hover:bg-[#F4F3F1]'
+                      checked ? 'bg-[var(--primary-subtle)]/50' : 'hover:bg-[var(--ba-canvas)]'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -535,13 +535,13 @@ export const WorkOrderNewPage: React.FC = () => {
                         className="w-4 h-4 accent-[var(--primary)]"
                       />
                       <div className="min-w-0">
-                        <div className="text-[14px] leading-5 font-medium text-[#111111]">{jt.name}</div>
-                        <div className="text-[12px] leading-4 text-[#6B6B6B] tabular-nums">
+                        <div className="text-[14px] leading-5 font-medium text-[var(--ba-ink)]">{jt.name}</div>
+                        <div className="text-[12px] leading-4 text-[var(--ba-ink-muted)] tabular-nums">
                           {jt.standard_minutes} mnt · Garansi {jt.warranty_days} hari
                         </div>
                       </div>
                     </div>
-                    <span className="font-mono text-[14px] leading-5 font-medium text-[#111111] tabular-nums shrink-0">
+                    <span className="font-mono text-[14px] leading-5 font-medium text-[var(--ba-ink)] tabular-nums shrink-0">
                       {formatRupiah(jt.rate_applied)}
                     </span>
                   </label>
@@ -772,7 +772,7 @@ export const WorkOrderDetailPage: React.FC = () => {
               <h1 className="text-h2">
                 {wo.brand} {wo.model} ({wo.year})
               </h1>
-              <div className="font-mono text-[12px] leading-4 text-[#6B6B6B]">
+              <div className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                 {wo.wo_number}
               </div>
             </div>
@@ -792,7 +792,7 @@ export const WorkOrderDetailPage: React.FC = () => {
 
         {/* Stepper 6 langkah ringkas (titik + label 12px; langkah lewat bercentang, aktif dengan garis kuningan) */}
         {wo.status !== 'DIBATALKAN' && (
-          <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 pt-4 border-t border-[#E7E5E2]">
+          <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 pt-4 border-t border-[var(--ba-border)]">
             {WO_STEPS.map((stepKey, idx) => {
               const passed = idx < currentStepIndex;
               const active = idx === currentStepIndex;
@@ -801,10 +801,10 @@ export const WorkOrderDetailPage: React.FC = () => {
                   key={stepKey}
                   className={`py-2 px-2.5 rounded-[6px] text-[12px] leading-4 flex items-center gap-2 ${
                     active
-                      ? 'bg-[var(--primary-subtle)] text-[#CC4317] font-semibold border-b-2 border-[#F25C2A]'
+                      ? 'bg-[var(--primary-subtle)] text-[var(--ba-primary-text)] font-semibold border-b-2 border-[var(--ba-accent)]'
                       : passed
                       ? 'text-[var(--success)] font-medium'
-                      : 'text-[#6B6B6B]'
+                      : 'text-[var(--ba-ink-muted)]'
                   }`}
                 >
                   {passed ? (
@@ -812,7 +812,7 @@ export const WorkOrderDetailPage: React.FC = () => {
                   ) : (
                     <span
                       className={`w-2 h-2 rounded-full shrink-0 ${
-                        active ? 'bg-[#F25C2A]' : 'bg-[var(--border-strong)]'
+                        active ? 'bg-[var(--ba-accent)]' : 'bg-[var(--border-strong)]'
                       }`}
                     />
                   )}
@@ -932,16 +932,16 @@ export const WorkOrderDetailPage: React.FC = () => {
           {/* Kartu Info Kendaraan */}
           <div className="wc-card space-y-2 text-[14px] leading-5">
             <h2 className="text-h3">Info Kendaraan</h2>
-            <div className="text-[#111111] font-medium">{wo.customer_name}</div>
+            <div className="text-[var(--ba-ink)] font-medium">{wo.customer_name}</div>
             {canSeePhone && wo.customer_phone && (
-              <div className="font-mono text-[12px] leading-4 text-[#6B6B6B]">
+              <div className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                 {wo.customer_phone}
               </div>
             )}
-            <div className="text-[12px] leading-4 text-[#6B6B6B] tabular-nums pt-2 border-t border-[#E7E5E2]">
+            <div className="text-[12px] leading-4 text-[var(--ba-ink-muted)] tabular-nums pt-2 border-t border-[var(--ba-border)]">
               Odometer masuk: {Number(wo.odometer_in).toLocaleString('id-ID')} km
             </div>
-            <div className="text-[12px] leading-4 text-[#6B6B6B]">
+            <div className="text-[12px] leading-4 text-[var(--ba-ink-muted)]">
               Keluhan: {wo.issues?.map((i: any) => i.description).join('; ') || '-'}
             </div>
           </div>
@@ -949,7 +949,7 @@ export const WorkOrderDetailPage: React.FC = () => {
 
         {/* Kiri 8 kolom: Konten dibagi TAB (Pekerjaan | Part | Biaya | Riwayat) */}
         <div className="lg:col-span-8 space-y-4">
-          <div className="flex flex-wrap items-center gap-1.5 border-b border-[#E7E5E2] pb-3">
+          <div className="flex flex-wrap items-center gap-1.5 border-b border-[var(--ba-border)] pb-3">
             <FilterChip
               active={activeTab === 'jobs'}
               onClick={() => setActiveTab('jobs')}
@@ -992,8 +992,8 @@ export const WorkOrderDetailPage: React.FC = () => {
                     {jobsList.map((j: any) => (
                       <tr key={j.id}>
                         <td>
-                          <div className="font-medium text-[#111111]">{j.job_name}</div>
-                          <div className="text-[12px] leading-4 text-[#6B6B6B]">
+                          <div className="font-medium text-[var(--ba-ink)]">{j.job_name}</div>
+                          <div className="text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                             Garansi {j.warranty_days} hari
                           </div>
                         </td>
@@ -1018,7 +1018,7 @@ export const WorkOrderDetailPage: React.FC = () => {
                               ))}
                             </select>
                           ) : (
-                            <span className="text-[14px] leading-5 text-[#111111]">
+                            <span className="text-[14px] leading-5 text-[var(--ba-ink)]">
                               {j.technician_name || 'Belum ada'}
                             </span>
                           )}
@@ -1053,7 +1053,7 @@ export const WorkOrderDetailPage: React.FC = () => {
                     className="wc-card grid grid-cols-1 sm:grid-cols-4 gap-4 items-end"
                   >
                     <div className="sm:col-span-2">
-                      <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+                      <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                         Spare part *
                       </label>
                       <select
@@ -1069,7 +1069,7 @@ export const WorkOrderDetailPage: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+                      <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                         Jumlah *
                       </label>
                       <input
@@ -1088,7 +1088,7 @@ export const WorkOrderDetailPage: React.FC = () => {
                 )}
 
               <div className="wc-card p-0 overflow-hidden">
-                <div className="px-6 py-3 border-b border-[#E7E5E2] flex items-center justify-between">
+                <div className="px-6 py-3 border-b border-[var(--ba-border)] flex items-center justify-between">
                   <label className="flex items-center gap-2 text-[14px] leading-5 cursor-pointer">
                     <input
                       type="checkbox"
@@ -1106,7 +1106,7 @@ export const WorkOrderDetailPage: React.FC = () => {
                 </div>
 
                 {partsList.length === 0 ? (
-                  <div className="p-6 text-[14px] leading-5 text-[#6B6B6B]">
+                  <div className="p-6 text-[14px] leading-5 text-[var(--ba-ink-muted)]">
                     Belum ada spare part dicatat.
                   </div>
                 ) : (
@@ -1127,8 +1127,8 @@ export const WorkOrderDetailPage: React.FC = () => {
                           return (
                             <tr key={p.id}>
                               <td>
-                                <div className="font-medium text-[#111111]">{p.part_name}</div>
-                                <div className="font-mono text-[12px] leading-4 text-[#6B6B6B]">
+                                <div className="font-medium text-[var(--ba-ink)]">{p.part_name}</div>
+                                <div className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                                   {p.part_code}
                                 </div>
                               </td>
@@ -1171,7 +1171,7 @@ export const WorkOrderDetailPage: React.FC = () => {
             <div className="wc-card space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+                  <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                     Biaya lain (Rp)
                   </label>
                   <input
@@ -1183,7 +1183,7 @@ export const WorkOrderDetailPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+                  <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                     Diskon (Rp)
                   </label>
                   <input
@@ -1195,7 +1195,7 @@ export const WorkOrderDetailPage: React.FC = () => {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+                  <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                     Keterangan biaya
                   </label>
                   <input
@@ -1208,24 +1208,24 @@ export const WorkOrderDetailPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#E7E5E2] space-y-2 text-[14px] leading-5">
+              <div className="pt-4 border-t border-[var(--ba-border)] space-y-2 text-[14px] leading-5">
                 <div className="flex justify-between">
-                  <span className="text-[#6B6B6B]">Jasa</span>
+                  <span className="text-[var(--ba-ink-muted)]">Jasa</span>
                   <span className="tabular-nums font-medium">{formatRupiah(laborTotal)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#6B6B6B]">Spare part</span>
+                  <span className="text-[var(--ba-ink-muted)]">Spare part</span>
                   <span className="tabular-nums font-medium">{formatRupiah(partsTotal)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#6B6B6B]">Biaya lain</span>
+                  <span className="text-[var(--ba-ink-muted)]">Biaya lain</span>
                   <span className="tabular-nums font-medium">{formatRupiah(closeForm.otherCost)}</span>
                 </div>
                 <div className="flex justify-between text-[var(--danger)]">
                   <span>Diskon</span>
                   <span className="tabular-nums font-medium">-{formatRupiah(closeForm.discount)}</span>
                 </div>
-                <div className="pt-2 border-t border-[#E7E5E2] flex justify-between text-[16px] leading-6 font-semibold">
+                <div className="pt-2 border-t border-[var(--ba-border)] flex justify-between text-[16px] leading-6 font-semibold">
                   <span>Total tagihan</span>
                   <span className="tabular-nums font-bold">{formatRupiah(grandPreview)}</span>
                 </div>
@@ -1236,16 +1236,16 @@ export const WorkOrderDetailPage: React.FC = () => {
           {/* TAB 4: RIWAYAT */}
           {activeTab === 'history' && (
             <div className="wc-card space-y-3 text-[14px] leading-5">
-              <div className="flex justify-between py-2 border-b border-[#E7E5E2]">
-                <span className="text-[#6B6B6B]">Waktu diterima</span>
+              <div className="flex justify-between py-2 border-b border-[var(--ba-border)]">
+                <span className="text-[var(--ba-ink-muted)]">Waktu diterima</span>
                 <span className="font-mono tabular-nums">{formatDateTimeId(wo.received_at)}</span>
               </div>
-              <div className="flex justify-between py-2 border-b border-[#E7E5E2]">
-                <span className="text-[#6B6B6B]">Kondisi masuk</span>
+              <div className="flex justify-between py-2 border-b border-[var(--ba-border)]">
+                <span className="text-[var(--ba-ink-muted)]">Kondisi masuk</span>
                 <span>{wo.condition_note || '-'}</span>
               </div>
               <div className="flex justify-between py-2">
-                <span className="text-[#6B6B6B]">Diperiksa oleh</span>
+                <span className="text-[var(--ba-ink-muted)]">Diperiksa oleh</span>
                 <span>{wo.reviewed_by_name || 'Belum diperiksa'}</span>
               </div>
             </div>

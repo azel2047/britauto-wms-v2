@@ -141,7 +141,7 @@ export const PartsListPage: React.FC = () => {
       toolbar={
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
           <div className="relative flex-1 max-w-sm">
-            <Search className="w-4 h-4 stroke-[1.5] text-[#6B6B6B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 stroke-[1.5] text-[var(--ba-ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={q}
@@ -218,15 +218,15 @@ export const PartsListPage: React.FC = () => {
                 {pagedParts.map((p: any) => (
                   <tr key={p.id}>
                     <td>
-                      <div className="font-medium text-[#111111]">{p.name}</div>
-                      <div className="font-mono text-[12px] leading-4 text-[#6B6B6B]">
+                      <div className="font-medium text-[var(--ba-ink)]">{p.name}</div>
+                      <div className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                         {p.code}
                       </div>
                     </td>
                     <td className="text-right font-mono text-[14px] leading-5 font-medium tabular-nums whitespace-nowrap">
                       {p.stock_qty} {p.unit}
                     </td>
-                    <td className="text-right font-mono text-[12px] leading-4 text-[#6B6B6B] tabular-nums">
+                    <td className="text-right font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)] tabular-nums">
                       {p.min_stock}
                     </td>
                     <td>
@@ -272,14 +272,14 @@ export const PartsListPage: React.FC = () => {
             {pagedParts.map((p: any) => (
               <div key={p.id} className="p-4 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[12px] leading-4 font-semibold text-[#111111]">
+                  <span className="font-mono text-[12px] leading-4 font-semibold text-[var(--ba-ink)]">
                     {p.code}
                   </span>
                   <StatusBadge status={p.below_min ? 'LOW' : 'OK'} kind="stock" />
                 </div>
                 <div className="flex items-center justify-between gap-2 text-[14px] leading-5">
-                  <span className="text-[#111111] truncate">{p.name}</span>
-                  <span className="font-mono text-[12px] leading-4 text-[#6B6B6B] shrink-0">
+                  <span className="text-[var(--ba-ink)] truncate">{p.name}</span>
+                  <span className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)] shrink-0">
                     {p.stock_qty} {p.unit}
                   </span>
                 </div>
@@ -310,13 +310,13 @@ export const PartsListPage: React.FC = () => {
             }}
             className="space-y-4"
           >
-            <div className="text-[14px] leading-5 text-[#111111]">
+            <div className="text-[14px] leading-5 text-[var(--ba-ink)]">
               <strong>{issuePartModal.name}</strong> · Stok tersedia:{' '}
               <span className="font-mono font-semibold">{issuePartModal.stock_qty}</span>
             </div>
 
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Work Order *
               </label>
               <select
@@ -333,7 +333,7 @@ export const PartsListPage: React.FC = () => {
             </div>
 
             <div>
-              <label htmlFor="issue-qty-input" className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label htmlFor="issue-qty-input" className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Jumlah *
               </label>
               <input
@@ -379,7 +379,7 @@ export const PartsListPage: React.FC = () => {
           className="space-y-4"
         >
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Jumlah masuk *
             </label>
             <input
@@ -392,7 +392,7 @@ export const PartsListPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Harga beli satuan (Rp) *
             </label>
             <input
@@ -426,7 +426,7 @@ export const PartsListPage: React.FC = () => {
         >
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Kode *
               </label>
               <input
@@ -438,7 +438,7 @@ export const PartsListPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Satuan *
               </label>
               <input
@@ -451,7 +451,7 @@ export const PartsListPage: React.FC = () => {
             </div>
           </div>
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Nama part *
             </label>
             <input
@@ -464,7 +464,7 @@ export const PartsListPage: React.FC = () => {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Stok awal *
               </label>
               <input
@@ -476,7 +476,7 @@ export const PartsListPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Stok minimum *
               </label>
               <input
@@ -488,7 +488,7 @@ export const PartsListPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Harga beli (Rp) *
               </label>
               <input
@@ -500,7 +500,7 @@ export const PartsListPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Harga jual (Rp) *
               </label>
               <input
@@ -626,7 +626,7 @@ export const StockOpnamePage: React.FC = () => {
         <div className="space-y-6">
           {opnames.map((op: any) => (
             <div key={op.id} className="wc-card p-0 overflow-hidden">
-              <div className="px-6 py-4 border-b border-[#E7E5E2] flex flex-wrap items-center justify-between gap-3">
+              <div className="px-6 py-4 border-b border-[var(--ba-border)] flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2.5">
                     <span className="font-mono font-semibold text-[16px] leading-6">
@@ -648,7 +648,7 @@ export const StockOpnamePage: React.FC = () => {
                         : 'Ditolak'}
                     </span>
                   </div>
-                  <div className="text-[12px] leading-4 text-[#6B6B6B] mt-1">
+                  <div className="text-[12px] leading-4 text-[var(--ba-ink-muted)] mt-1">
                     {op.created_by_name} · {formatDateTimeId(op.created_at)}
                   </div>
                 </div>
@@ -706,7 +706,7 @@ export const StockOpnamePage: React.FC = () => {
                         >
                           {it.diff > 0 ? `+${it.diff}` : it.diff}
                         </td>
-                        <td className="text-[14px] leading-5 text-[#6B6B6B]">
+                        <td className="text-[14px] leading-5 text-[var(--ba-ink-muted)]">
                           {it.reason || '-'}
                         </td>
                       </tr>
@@ -742,7 +742,7 @@ export const StockOpnamePage: React.FC = () => {
             />
           </div>
 
-          <div className="max-h-96 overflow-y-auto border border-[#E7E5E2] rounded-[8px]">
+          <div className="max-h-96 overflow-y-auto border border-[var(--ba-border)] rounded-[8px]">
             <table className="wc-table">
               <thead>
                 <tr>
@@ -777,7 +777,7 @@ export const StockOpnamePage: React.FC = () => {
                               },
                             }))
                           }
-                          className="w-20 h-9 px-2 rounded-[6px] border border-[#8A8A8A] text-right font-mono tabular-nums"
+                          className="w-20 h-9 px-2 rounded-[6px] border border-[var(--ba-border)] text-right font-mono tabular-nums"
                         />
                       </td>
                       <td className="text-right font-mono font-semibold tabular-nums">
@@ -798,7 +798,7 @@ export const StockOpnamePage: React.FC = () => {
                             }))
                           }
                           placeholder={diff !== 0 ? 'Wajib isi alasan...' : '-'}
-                          className="w-full h-9 px-2.5 rounded-[6px] border border-[#8A8A8A] text-[14px]"
+                          className="w-full h-9 px-2.5 rounded-[6px] border border-[var(--ba-border)] text-[14px]"
                         />
                       </td>
                     </tr>

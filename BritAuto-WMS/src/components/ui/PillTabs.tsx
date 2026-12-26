@@ -14,7 +14,9 @@ export const PillTabs: React.FC<{
   className?: string;
 }> = ({ tabs, activeTab, onChange, className = '' }) => {
   return (
-    <div className={`inline-flex items-center gap-1.5 p-1 bg-[#F3F2F0] rounded-full ${className}`}>
+    <div
+      className={`inline-flex items-center gap-1 p-1 bg-[var(--ba-inset)] border border-[var(--ba-border-subtle)] rounded-[8px] overflow-x-auto max-w-full ${className}`}
+    >
       {tabs.map(tab => {
         const isActive = tab.id === activeTab;
         return (
@@ -22,17 +24,19 @@ export const PillTabs: React.FC<{
             key={tab.id}
             type="button"
             onClick={() => onChange(tab.id)}
-            className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[13px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-1.5 h-7.5 px-3 rounded-[6px] text-[12.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
               isActive
-                ? 'bg-white text-[#111111] shadow-sm'
-                : 'text-[#5B5B5B] hover:text-[#111111]'
+                ? 'bg-[var(--ba-surface)] text-[var(--ba-ink)] shadow-[var(--shadow-xs)] border border-[var(--ba-border)]'
+                : 'text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] border border-transparent'
             }`}
           >
             <span>{tab.label}</span>
             {tab.badge !== undefined && (
               <span
-                className={`text-[11px] px-1.5 py-0.2 rounded-full font-mono ${
-                  isActive ? 'bg-[#111111] text-white' : 'bg-[#E7E5E2] text-[#5B5B5B]'
+                className={`text-[10.5px] px-1.5 py-0.5 rounded-[4px] font-mono leading-none tabular-nums ${
+                  isActive
+                    ? 'bg-[var(--ba-accent-soft)] text-[var(--ba-primary-text)]'
+                    : 'bg-[var(--ba-border-subtle)] text-[var(--ba-ink-secondary)]'
                 }`}
               >
                 {tab.badge}
@@ -46,7 +50,7 @@ export const PillTabs: React.FC<{
                   e.stopPropagation();
                   tab.onClose?.();
                 }}
-                className="text-[#6B6B6B] hover:text-[#111111] ml-0.5"
+                className="text-[var(--ba-ink-muted)] hover:text-[var(--ba-ink)] ml-0.5"
               >
                 ×
               </span>

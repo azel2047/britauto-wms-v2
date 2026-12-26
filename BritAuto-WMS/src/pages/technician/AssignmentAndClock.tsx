@@ -82,10 +82,10 @@ export const AssignmentBoardPage: React.FC = () => {
               <div className="flex items-center gap-3 min-w-0">
                 <PlateChip plate={wo.plate_current} />
                 <div className="min-w-0">
-                  <div className="text-[14px] font-bold text-[#111111]">
+                  <div className="text-[14px] font-bold text-[var(--ba-ink)]">
                     {wo.brand} {wo.model} ({wo.year})
                   </div>
-                  <div className="text-[12px] font-medium text-[#6B6B6B]">
+                  <div className="text-[12px] font-medium text-[var(--ba-ink-muted)]">
                     <span className="font-mono">{wo.wo_number}</span> · Teknisi: {wo.technician_names || 'Belum ada'} · {wo.done_jobs}/{wo.total_jobs} selesai
                   </div>
                 </div>
@@ -125,7 +125,7 @@ const LiveDisplayTimer: React.FC<{ baseMinutes: number; running: boolean }> = ({
   const m = Math.floor((secs % 3600) / 60);
   const s = secs % 60;
   return (
-    <div className="font-mono text-[24px] font-bold text-[#111111] tabular-nums">
+    <div className="font-mono text-[24px] font-bold text-[var(--ba-ink)] tabular-nums">
       {String(h).padStart(2, '0')}:{String(m).padStart(2, '0')}:{String(s).padStart(2, '0')}
     </div>
   );
@@ -196,7 +196,7 @@ export const TechnicianJobsPage: React.FC = () => {
       toolbar={
         user?.role !== 'TK' ? (
           <div className="flex items-center gap-3">
-            <label htmlFor="tech-select" className="text-[14px] font-semibold text-[#5B5B5B]">
+            <label htmlFor="tech-select" className="text-[14px] font-semibold text-[var(--ba-ink-secondary)]">
               Teknisi:
             </label>
             <select
@@ -237,7 +237,7 @@ export const TechnicianJobsPage: React.FC = () => {
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <PlateChip plate={j.plate_current} />
-                      <span className="font-mono text-[12px] text-[#6B6B6B]">
+                      <span className="font-mono text-[12px] text-[var(--ba-ink-muted)]">
                         {j.wo_number}
                       </span>
                     </div>
@@ -245,21 +245,21 @@ export const TechnicianJobsPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <h2 className="text-[18px] font-bold text-[#111111]">{j.job_name}</h2>
-                    <div className="text-[14px] font-medium text-[#5B5B5B] mt-0.5">
+                    <h2 className="text-[18px] font-bold text-[var(--ba-ink)]">{j.job_name}</h2>
+                    <div className="text-[14px] font-medium text-[var(--ba-ink-secondary)] mt-0.5">
                       {j.brand} {j.model} ({j.year})
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-[#E7E5E2] flex items-baseline justify-between gap-4">
+                  <div className="pt-3 border-t border-[var(--ba-border)] flex items-baseline justify-between gap-4">
                     <div>
-                      <div className="text-[12px] font-medium text-[#6B6B6B]">Durasi aktual</div>
+                      <div className="text-[12px] font-medium text-[var(--ba-ink-muted)]">Durasi aktual</div>
                       <LiveDisplayTimer
                         baseMinutes={Number(j.total_productive_minutes || 0)}
                         running={isRunning}
                       />
                     </div>
-                    <div className="text-right text-[12px] font-semibold text-[#6B6B6B] tabular-nums">
+                    <div className="text-right text-[12px] font-semibold text-[var(--ba-ink-muted)] tabular-nums">
                       Standar: {j.standard_minutes} mnt
                     </div>
                   </div>
@@ -272,7 +272,7 @@ export const TechnicianJobsPage: React.FC = () => {
                       type="button"
                       onClick={() => clockOnMutation.mutate(j.id)}
                       disabled={clockOnMutation.isPending}
-                      className="w-full h-16 rounded-full bg-[#CC4317] hover:bg-[#B23A12] text-white text-[16px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
+                      className="w-full h-14 rounded-[10px] bg-[var(--ba-primary)] hover:bg-[var(--ba-primary-text)] text-white text-[16px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
                     >
                       <Play className="w-5 h-5 stroke-[2.2]" />
                       <span>Mulai Kerja</span>
@@ -283,7 +283,7 @@ export const TechnicianJobsPage: React.FC = () => {
                         type="button"
                         onClick={() => clockOffMutation.mutate(j.id)}
                         disabled={clockOffMutation.isPending}
-                        className="w-full h-16 rounded-full bg-[#166534] hover:bg-[#136C34] text-white text-[16px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
+                        className="w-full h-14 rounded-[10px] bg-[var(--ba-success)] hover:bg-[var(--ba-success)] text-white text-[16px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
                       >
                         <Square className="w-5 h-5 stroke-[2.2]" />
                         <span>Selesai Kerja</span>
@@ -292,14 +292,14 @@ export const TechnicianJobsPage: React.FC = () => {
                         type="button"
                         onClick={() => waitingPartMutation.mutate(j.id)}
                         disabled={waitingPartMutation.isPending}
-                        className="w-full h-11 rounded-full bg-[#F3F2F0] hover:bg-[#E7E5E2] text-[#111111] text-[14px] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer border border-[#8A8A8A]"
+                        className="w-full h-10 rounded-[8px] bg-[var(--ba-inset)] hover:bg-[var(--ba-border)] text-[var(--ba-ink)] text-[14px] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer border border-[var(--ba-border)]"
                       >
                         <PauseCircle className="w-4 h-4 stroke-[2]" />
                         <span>Tunggu Part</span>
                       </button>
                     </div>
                   ) : (
-                    <div className="w-full h-12 rounded-full bg-[#E7F5EC] text-[#166534] font-bold text-[14px] flex items-center justify-center gap-2 tabular-nums">
+                    <div className="w-full h-11 rounded-[8px] bg-[var(--ba-success-bg)] text-[var(--ba-success)] font-bold text-[14px] flex items-center justify-center gap-2 tabular-nums">
                       <CheckCircle2 className="w-5 h-5 stroke-[2]" />
                       <span>Selesai ({j.total_productive_minutes} mnt)</span>
                     </div>

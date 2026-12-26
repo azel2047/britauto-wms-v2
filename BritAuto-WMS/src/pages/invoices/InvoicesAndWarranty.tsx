@@ -65,7 +65,7 @@ export const InvoicesListPage: React.FC = () => {
       toolbar={
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
           <div className="relative flex-1 max-w-sm">
-            <Search className="w-4 h-4 stroke-[1.5] text-[#6B6B6B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 stroke-[1.5] text-[var(--ba-ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={q}
@@ -151,21 +151,21 @@ export const InvoicesListPage: React.FC = () => {
                     <td>
                       <div className="flex flex-col items-start gap-1">
                         <PlateChip plate={inv.plate_current} />
-                        <span className="text-[12px] leading-4 text-[#6B6B6B]">
+                        <span className="text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                           {inv.brand} {inv.model}
                         </span>
                       </div>
                     </td>
                     <td>
-                      <div className="font-mono text-[14px] leading-5 font-medium text-[#111111]">
+                      <div className="font-mono text-[14px] leading-5 font-medium text-[var(--ba-ink)]">
                         {inv.invoice_number}
                       </div>
-                      <div className="font-mono text-[12px] leading-4 text-[#6B6B6B]">
+                      <div className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                         {inv.wo_number}
                       </div>
                     </td>
-                    <td className="text-[14px] leading-5 text-[#111111]">{inv.customer_name}</td>
-                    <td className="text-[14px] leading-5 text-[#6B6B6B] tabular-nums">
+                    <td className="text-[14px] leading-5 text-[var(--ba-ink)]">{inv.customer_name}</td>
+                    <td className="text-[14px] leading-5 text-[var(--ba-ink-muted)] tabular-nums">
                       {formatDateId(inv.issued_at)}
                     </td>
                     <td>
@@ -186,17 +186,17 @@ export const InvoicesListPage: React.FC = () => {
               <div
                 key={inv.id}
                 onClick={() => navigate(`/invoices/${inv.id}`)}
-                className="p-4 space-y-2 hover:bg-[#F4F3F1] cursor-pointer"
+                className="p-4 space-y-2 hover:bg-[var(--ba-canvas)] cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
                   <PlateChip plate={inv.plate_current} />
                   <StatusBadge status={inv.status} kind="invoice" />
                 </div>
                 <div className="flex items-center justify-between gap-2 text-[14px] leading-5">
-                  <span className="text-[#111111] truncate">
+                  <span className="text-[var(--ba-ink)] truncate">
                     {inv.brand} {inv.model} · {inv.customer_name}
                   </span>
-                  <span className="font-semibold text-[#111111] shrink-0 tabular-nums">
+                  <span className="font-semibold text-[var(--ba-ink)] shrink-0 tabular-nums">
                     {formatRupiah(inv.total)}
                   </span>
                 </div>
@@ -305,7 +305,7 @@ export const InvoiceDetailPage: React.FC = () => {
       }
     >
       <div className="wc-card p-6 sm:p-8 print-container space-y-6">
-        <div className="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-[#E7E5E2]">
+        <div className="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-[var(--ba-border)]">
           <div className="flex items-center gap-3">
             <BritLogo size={36} showText={true} />
           </div>
@@ -317,24 +317,24 @@ export const InvoiceDetailPage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-[14px] leading-5">
           <div className="space-y-1">
-            <div className="text-[12px] leading-4 text-[#6B6B6B]">Pelanggan</div>
-            <div className="font-semibold text-[#111111]">{inv.customer_name}</div>
-            <div className="font-mono text-[12px] leading-4 text-[#6B6B6B]">
+            <div className="text-[12px] leading-4 text-[var(--ba-ink-muted)]">Pelanggan</div>
+            <div className="font-semibold text-[var(--ba-ink)]">{inv.customer_name}</div>
+            <div className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)]">
               {inv.customer_phone}
             </div>
           </div>
           <div className="space-y-1 sm:text-right">
-            <div className="text-[12px] leading-4 text-[#6B6B6B]">Kendaraan & Work Order</div>
-            <div className="font-semibold text-[#111111]">
+            <div className="text-[12px] leading-4 text-[var(--ba-ink-muted)]">Kendaraan & Work Order</div>
+            <div className="font-semibold text-[var(--ba-ink)]">
               {inv.brand} {inv.model} ({inv.year})
             </div>
-            <div className="font-mono text-[12px] leading-4 text-[#6B6B6B]">
+            <div className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)]">
               {inv.wo_number} · {formatDateTimeId(inv.issued_at)}
             </div>
           </div>
         </div>
 
-        <div className="overflow-x-auto border border-[#E7E5E2] rounded-[8px]">
+        <div className="overflow-x-auto border border-[var(--ba-border)] rounded-[8px]">
           <table className="wc-table">
             <thead>
               <tr>
@@ -348,10 +348,10 @@ export const InvoiceDetailPage: React.FC = () => {
             <tbody>
               {inv.items?.map((it: any) => (
                 <tr key={it.id}>
-                  <td className="font-mono text-[12px] leading-4 text-[#6B6B6B]">
+                  <td className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                     {it.item_type}
                   </td>
-                  <td className="font-medium text-[#111111]">{it.description}</td>
+                  <td className="font-medium text-[var(--ba-ink)]">{it.description}</td>
                   <td className="text-right font-mono tabular-nums">{it.qty}</td>
                   <td className="text-right font-mono tabular-nums whitespace-nowrap">
                     {formatRupiah(it.unit_price)}
@@ -366,10 +366,10 @@ export const InvoiceDetailPage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start pt-2">
-          <div className="space-y-1 text-[12px] leading-4 text-[#6B6B6B]">
+          <div className="space-y-1 text-[12px] leading-4 text-[var(--ba-ink-muted)]">
             {inv.warranties?.length > 0 && (
               <>
-                <div className="font-semibold text-[#111111]">Garansi aktif:</div>
+                <div className="font-semibold text-[var(--ba-ink)]">Garansi aktif:</div>
                 {inv.warranties.map((w: any) => (
                   <div key={w.id}>
                     {w.job_name} ({w.component_key}) s/d {formatDateId(w.end_date)}
@@ -381,11 +381,11 @@ export const InvoiceDetailPage: React.FC = () => {
 
           <div className="space-y-2 text-[14px] leading-5 ml-auto w-full max-w-xs">
             <div className="flex justify-between">
-              <span className="text-[#6B6B6B]">Subtotal jasa</span>
+              <span className="text-[var(--ba-ink-muted)]">Subtotal jasa</span>
               <span className="tabular-nums font-medium">{formatRupiah(inv.subtotal_labor)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#6B6B6B]">Subtotal part</span>
+              <span className="text-[var(--ba-ink-muted)]">Subtotal part</span>
               <span className="tabular-nums font-medium">{formatRupiah(inv.subtotal_parts)}</span>
             </div>
             {inv.discount > 0 && (
@@ -394,7 +394,7 @@ export const InvoiceDetailPage: React.FC = () => {
                 <span className="tabular-nums font-medium">-{formatRupiah(inv.discount)}</span>
               </div>
             )}
-            <div className="pt-2 border-t border-[#E7E5E2] flex justify-between text-[16px] leading-6 font-semibold">
+            <div className="pt-2 border-t border-[var(--ba-border)] flex justify-between text-[16px] leading-6 font-semibold">
               <span>Total</span>
               <span className="tabular-nums font-bold">{formatRupiah(inv.total)}</span>
             </div>
@@ -415,7 +415,7 @@ export const InvoiceDetailPage: React.FC = () => {
           className="space-y-4"
         >
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Metode *
             </label>
             <select
@@ -430,7 +430,7 @@ export const InvoiceDetailPage: React.FC = () => {
             </select>
           </div>
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Nominal (Rp) *
             </label>
             <input
@@ -545,18 +545,18 @@ export const ComplaintsPage: React.FC = () => {
             {complaints.map((c: any) => (
               <div
                 key={c.id}
-                className="p-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 hover:bg-[#F4F3F1]"
+                className="p-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 hover:bg-[var(--ba-canvas)]"
               >
                 <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <PlateChip plate={c.plate_current} />
-                    <span className="text-[14px] leading-5 font-semibold text-[#111111]">
+                    <span className="text-[14px] leading-5 font-semibold text-[var(--ba-ink)]">
                       {c.brand} {c.model} · {c.customer_name}
                     </span>
                     <StatusBadge status={c.type} kind="warranty" />
                   </div>
-                  <div className="text-[14px] leading-5 text-[#111111]">{c.description}</div>
-                  <div className="text-[12px] leading-4 text-[#6B6B6B]">
+                  <div className="text-[14px] leading-5 text-[var(--ba-ink)]">{c.description}</div>
+                  <div className="text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                     Komponen: <span className="font-mono">{c.faulty_component_key}</span> · {c.cost_borne}
                   </div>
                 </div>
@@ -596,7 +596,7 @@ export const ComplaintsPage: React.FC = () => {
           className="space-y-4"
         >
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Kendaraan *
             </label>
             <select
@@ -614,7 +614,7 @@ export const ComplaintsPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Komponen sebelumnya *
               </label>
               <select
@@ -630,7 +630,7 @@ export const ComplaintsPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Komponen bermasalah *
               </label>
               <select
@@ -646,7 +646,7 @@ export const ComplaintsPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Tanggal servis lalu *
               </label>
               <input
@@ -657,7 +657,7 @@ export const ComplaintsPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Masa garansi (hari) *
               </label>
               <input
@@ -670,7 +670,7 @@ export const ComplaintsPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Keluhan *
             </label>
             <textarea
@@ -678,7 +678,7 @@ export const ComplaintsPage: React.FC = () => {
               required
               value={form.description}
               onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-              className="w-full p-3 rounded-[8px] border border-[#8A8A8A] bg-white text-[14px] leading-5"
+              className="w-full p-3 rounded-[8px] border border-[var(--ba-border)] bg-white text-[14px] leading-5"
             />
           </div>
 

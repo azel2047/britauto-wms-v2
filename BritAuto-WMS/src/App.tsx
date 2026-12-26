@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, useAuth } from './lib/auth';
 import { AppShell } from './components/layout/AppShell';
+import { LandingPage } from './pages/Landing';
 import { LoginPage } from './pages/Login';
 
 // Route-level code splitting for faster initial load
@@ -111,6 +112,27 @@ function ProtectedLayout() {
   );
 }
 
+function HomeRoute() {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[var(--ba-canvas)] text-[var(--ba-ink)] text-[13px] font-medium">
+        Memuat Brit Auto WMS...
+      </div>
+    );
+  }
+  if (!user) {
+    return <LandingPage />;
+  }
+  return (
+    <AppShell>
+      <Suspense fallback={<RouteFallback />}>
+        <DashboardPage />
+      </Suspense>
+    </AppShell>
+  );
+}
+
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -118,11 +140,11 @@ export default function App() {
         <BrowserRouter>
           <Suspense fallback={<RouteFallback />}>
             <Routes>
+              <Route path="/" element={<HomeRoute />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/waiting-room" element={<WaitingRoomDisplayPage />} />
 
               <Route element={<ProtectedLayout />}>
-                <Route path="/" element={<DashboardPage />} />
                 <Route path="/owner/mobile" element={<OwnerMobileHomePage />} />
 
                 <Route path="/work-orders" element={<WorkOrderListPage />} />

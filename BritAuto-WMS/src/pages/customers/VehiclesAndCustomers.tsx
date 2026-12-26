@@ -123,7 +123,7 @@ export const VehiclesPage: React.FC = () => {
       toolbar={
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative flex-1 max-w-sm">
-            <Search className="w-4 h-4 stroke-[1.5] text-[#6B6B6B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 stroke-[1.5] text-[var(--ba-ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={query}
@@ -184,18 +184,18 @@ export const VehiclesPage: React.FC = () => {
                       <td>
                         <div className="flex flex-col items-start gap-1">
                           <PlateChip plate={v.plate_current} />
-                          <span className="text-[12px] leading-4 text-[#6B6B6B]">
+                          <span className="text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                             {v.brand} {v.model} ({v.year})
                           </span>
                         </div>
                       </td>
-                      <td className="font-mono text-[12px] leading-4 text-[#6B6B6B]">
+                      <td className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                         {oldPlates.length > 0 ? oldPlates.map((p: any) => p.plate).join(', ') : '-'}
                       </td>
                       <td>
-                        <div className="text-[14px] leading-5 text-[#111111]">{v.customer_name}</div>
+                        <div className="text-[14px] leading-5 text-[var(--ba-ink)]">{v.customer_name}</div>
                         {canSeePhone && v.customer_phone && (
-                          <div className="font-mono text-[12px] leading-4 text-[#6B6B6B]">
+                          <div className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                             {v.customer_phone}
                           </div>
                         )}
@@ -207,7 +207,7 @@ export const VehiclesPage: React.FC = () => {
                         {v.active_warranties?.length > 0 ? (
                           <StatusBadge status="GARANSI" kind="warranty" />
                         ) : (
-                          <span className="text-[12px] leading-4 text-[#6B6B6B]">-</span>
+                          <span className="text-[12px] leading-4 text-[var(--ba-ink-muted)]">-</span>
                         )}
                       </td>
                       <td className="text-right">
@@ -257,18 +257,18 @@ export const VehiclesPage: React.FC = () => {
               <div key={v.id} className="p-4 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <PlateChip plate={v.plate_current} />
-                  <span className="font-mono text-[12px] leading-4 text-[#6B6B6B] tabular-nums">
+                  <span className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)] tabular-nums">
                     {Number(v.odometer_last).toLocaleString('id-ID')} km
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[14px] leading-5 text-[#111111] truncate">
+                  <span className="text-[14px] leading-5 text-[var(--ba-ink)] truncate">
                     {v.brand} {v.model} · {v.customer_name}
                   </span>
                   <button
                     type="button"
                     onClick={() => setSelectedVehicleId(v.id)}
-                    className="text-[12px] leading-4 font-medium text-[#CC4317] hover:underline shrink-0 cursor-pointer"
+                    className="text-[12px] leading-4 font-medium text-[var(--ba-primary-text)] hover:underline shrink-0 cursor-pointer"
                   >
                     Riwayat
                   </button>
@@ -294,7 +294,7 @@ export const VehiclesPage: React.FC = () => {
         maxWidth="max-w-2xl"
       >
         {vehicleHistory.length === 0 ? (
-          <p className="text-[14px] leading-5 text-[#6B6B6B] py-6 text-center">
+          <p className="text-[14px] leading-5 text-[var(--ba-ink-muted)] py-6 text-center">
             Belum ada riwayat servis.
           </p>
         ) : (
@@ -303,12 +303,12 @@ export const VehiclesPage: React.FC = () => {
               <div key={wo.id} className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-semibold text-[14px] leading-5 text-[#111111]">
+                    <span className="font-mono font-semibold text-[14px] leading-5 text-[var(--ba-ink)]">
                       {wo.wo_number}
                     </span>
                     <StatusBadge status={wo.status} kind="wo" />
                   </div>
-                  <div className="text-[12px] leading-4 text-[#6B6B6B] mt-1">
+                  <div className="text-[12px] leading-4 text-[var(--ba-ink-muted)] mt-1">
                     {formatDateId(wo.received_at)} · {Number(wo.odometer_in).toLocaleString('id-ID')} km
                   </div>
                 </div>
@@ -350,7 +350,7 @@ export const VehiclesPage: React.FC = () => {
           className="space-y-4"
         >
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Plat nomor baru *
             </label>
             <input
@@ -383,7 +383,7 @@ export const VehiclesPage: React.FC = () => {
           className="space-y-4"
         >
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Pelanggan *
             </label>
             <select
@@ -400,7 +400,7 @@ export const VehiclesPage: React.FC = () => {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Plat nomor *
               </label>
               <input
@@ -413,7 +413,7 @@ export const VehiclesPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Merek *
               </label>
               <select
@@ -428,7 +428,7 @@ export const VehiclesPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Model *
               </label>
               <input
@@ -441,7 +441,7 @@ export const VehiclesPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Tahun *
               </label>
               <input
@@ -453,7 +453,7 @@ export const VehiclesPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Nomor rangka (VIN)
               </label>
               <input
@@ -464,7 +464,7 @@ export const VehiclesPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Odometer awal (km) *
               </label>
               <input
@@ -539,7 +539,7 @@ export const CustomersPage: React.FC = () => {
       }
       toolbar={
         <div className="relative max-w-sm">
-          <Search className="w-4 h-4 stroke-[1.5] text-[#6B6B6B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 stroke-[1.5] text-[var(--ba-ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={q}
@@ -580,12 +580,12 @@ export const CustomersPage: React.FC = () => {
               <tbody>
                 {pagedCustomers.map((c: any) => (
                   <tr key={c.id}>
-                    <td className="font-medium text-[#111111]">{c.name}</td>
+                    <td className="font-medium text-[var(--ba-ink)]">{c.name}</td>
                     {canSeePhone && (
                       <td className="font-mono text-[14px] leading-5 tabular-nums">{c.phone}</td>
                     )}
-                    <td className="text-[14px] leading-5 text-[#6B6B6B]">{c.email || '-'}</td>
-                    <td className="text-[14px] leading-5 text-[#6B6B6B] max-w-xs truncate">
+                    <td className="text-[14px] leading-5 text-[var(--ba-ink-muted)]">{c.email || '-'}</td>
+                    <td className="text-[14px] leading-5 text-[var(--ba-ink-muted)] max-w-xs truncate">
                       {c.address || '-'}
                     </td>
                     <td className="text-right font-mono tabular-nums">{c.vehicle_count}</td>
@@ -599,13 +599,13 @@ export const CustomersPage: React.FC = () => {
             {pagedCustomers.map((c: any) => (
               <div key={c.id} className="p-4 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-[14px] leading-5 text-[#111111]">{c.name}</span>
-                  <span className="font-mono text-[12px] leading-4 text-[#6B6B6B]">
+                  <span className="font-semibold text-[14px] leading-5 text-[var(--ba-ink)]">{c.name}</span>
+                  <span className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                     {c.vehicle_count} mobil
                   </span>
                 </div>
                 {canSeePhone && (
-                  <div className="font-mono text-[12px] leading-4 text-[#6B6B6B]">{c.phone}</div>
+                  <div className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)]">{c.phone}</div>
                 )}
               </div>
             ))}
@@ -629,7 +629,7 @@ export const CustomersPage: React.FC = () => {
           className="space-y-4"
         >
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Nama lengkap *
             </label>
             <input
@@ -641,7 +641,7 @@ export const CustomersPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Telepon *
             </label>
             <input
@@ -653,7 +653,7 @@ export const CustomersPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Email
             </label>
             <input
@@ -664,14 +664,14 @@ export const CustomersPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Alamat
             </label>
             <textarea
               rows={2}
               value={form.address}
               onChange={e => setForm(f => ({ ...f, address: e.target.value }))}
-              className="w-full p-3 rounded-[8px] border border-[#8A8A8A] bg-white text-[14px] leading-5"
+              className="w-full p-3 rounded-[8px] border border-[var(--ba-border)] bg-white text-[14px] leading-5"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">

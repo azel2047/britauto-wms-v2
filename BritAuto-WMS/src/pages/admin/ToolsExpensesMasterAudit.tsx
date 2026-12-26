@@ -111,7 +111,7 @@ export const ToolsPage: React.FC = () => {
       ) : (
         <div className="space-y-6">
           <div className="wc-card p-0 overflow-hidden">
-            <div className="px-6 py-4 border-b border-[#E7E5E2]">
+            <div className="px-6 py-4 border-b border-[var(--ba-border)]">
               <h2 className="text-h3">Daftar Alat</h2>
             </div>
             <div className="overflow-x-auto">
@@ -129,10 +129,10 @@ export const ToolsPage: React.FC = () => {
                     const available = t.qty - t.borrowed_qty;
                     return (
                       <tr key={t.id}>
-                        <td className="font-mono text-[12px] leading-4 text-[#6B6B6B]">
+                        <td className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                           {t.code}
                         </td>
-                        <td className="font-medium text-[#111111]">{t.name}</td>
+                        <td className="font-medium text-[var(--ba-ink)]">{t.name}</td>
                         <td className="text-right font-mono tabular-nums">
                           {available} / {t.qty}
                         </td>
@@ -157,7 +157,7 @@ export const ToolsPage: React.FC = () => {
           </div>
 
           <div className="wc-card p-0 overflow-hidden">
-            <div className="px-6 py-4 border-b border-[#E7E5E2]">
+            <div className="px-6 py-4 border-b border-[var(--ba-border)]">
               <h2 className="text-h3">Riwayat Peminjaman</h2>
             </div>
             <div className="overflow-x-auto">
@@ -175,13 +175,13 @@ export const ToolsPage: React.FC = () => {
                   {loans.map((l: any) => (
                     <tr key={l.id}>
                       <td>
-                        <span className="font-mono text-[12px] text-[#6B6B6B]">
+                        <span className="font-mono text-[12px] text-[var(--ba-ink-muted)]">
                           {l.tool_code}
                         </span>{' '}
                         — {l.tool_name}
                       </td>
-                      <td className="font-medium text-[#111111]">{l.technician_name}</td>
-                      <td className="text-[12px] leading-4 text-[#6B6B6B] tabular-nums">
+                      <td className="font-medium text-[var(--ba-ink)]">{l.technician_name}</td>
+                      <td className="text-[12px] leading-4 text-[var(--ba-ink-muted)] tabular-nums">
                         {formatDateTimeId(l.loaned_at)}
                       </td>
                       <td>
@@ -227,7 +227,7 @@ export const ToolsPage: React.FC = () => {
           className="space-y-4"
         >
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Kondisi alat *
             </label>
             <input
@@ -258,7 +258,7 @@ export const ToolsPage: React.FC = () => {
           className="space-y-4"
         >
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Kode *
             </label>
             <input
@@ -270,7 +270,7 @@ export const ToolsPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Nama alat *
             </label>
             <input
@@ -282,7 +282,7 @@ export const ToolsPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Jumlah *
             </label>
             <input
@@ -381,12 +381,12 @@ export const ExpensesPage: React.FC = () => {
               <tbody>
                 {expenses.map((e: any) => (
                   <tr key={e.id}>
-                    <td className="text-[12px] leading-4 text-[#6B6B6B] tabular-nums">
+                    <td className="text-[12px] leading-4 text-[var(--ba-ink-muted)] tabular-nums">
                       {formatDateId(e.spent_at)}
                     </td>
-                    <td className="font-medium text-[#111111]">{e.category}</td>
-                    <td className="text-[14px] leading-5 text-[#111111]">{e.description}</td>
-                    <td className="text-[12px] leading-4 text-[#6B6B6B]">
+                    <td className="font-medium text-[var(--ba-ink)]">{e.category}</td>
+                    <td className="text-[14px] leading-5 text-[var(--ba-ink)]">{e.description}</td>
+                    <td className="text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                       {e.created_by_name}
                     </td>
                     <td className="text-right font-semibold tabular-nums whitespace-nowrap">
@@ -409,7 +409,7 @@ export const ExpensesPage: React.FC = () => {
           className="space-y-4"
         >
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Kategori *
             </label>
             <select
@@ -424,7 +424,7 @@ export const ExpensesPage: React.FC = () => {
             </select>
           </div>
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Deskripsi *
             </label>
             <input
@@ -437,7 +437,7 @@ export const ExpensesPage: React.FC = () => {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Nominal (Rp) *
               </label>
               <input
@@ -450,7 +450,7 @@ export const ExpensesPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Tanggal *
               </label>
               <input
@@ -600,16 +600,16 @@ export const MasterAdminPage: React.FC = () => {
                   {jobRates.slice(0, 30).map((r: any) => (
                     <tr key={r.id}>
                       <td>
-                        <div className="font-medium text-[#111111]">{r.job_name}</div>
-                        <div className="font-mono text-[12px] leading-4 text-[#6B6B6B]">
+                        <div className="font-medium text-[var(--ba-ink)]">{r.job_name}</div>
+                        <div className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                           {r.job_type_id}
                         </div>
                       </td>
                       <td>{r.brand}</td>
-                      <td className="text-[14px] leading-5 text-[#6B6B6B]">
+                      <td className="text-[14px] leading-5 text-[var(--ba-ink-muted)]">
                         {r.model || 'Semua model'}
                       </td>
-                      <td className="font-mono text-[12px] leading-4 text-[#6B6B6B] tabular-nums">
+                      <td className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)] tabular-nums">
                         {r.valid_from}
                       </td>
                       <td className="text-right font-semibold tabular-nums whitespace-nowrap">
@@ -640,8 +640,8 @@ export const MasterAdminPage: React.FC = () => {
               <tbody>
                 {users.map((u: any) => (
                   <tr key={u.id}>
-                    <td className="font-medium text-[#111111]">{u.name}</td>
-                    <td className="font-mono text-[12px] leading-4 text-[#6B6B6B]">
+                    <td className="font-medium text-[var(--ba-ink)]">{u.name}</td>
+                    <td className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)]">
                       {u.username}
                     </td>
                     <td>{ROLE_LABELS[u.role as Role]}</td>
@@ -687,7 +687,7 @@ export const MasterAdminPage: React.FC = () => {
           className="space-y-4"
         >
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Pekerjaan *
             </label>
             <select
@@ -704,7 +704,7 @@ export const MasterAdminPage: React.FC = () => {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Merek *
               </label>
               <select
@@ -719,7 +719,7 @@ export const MasterAdminPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Model
               </label>
               <input
@@ -731,7 +731,7 @@ export const MasterAdminPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Tarif (Rp) *
               </label>
               <input
@@ -743,7 +743,7 @@ export const MasterAdminPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Berlaku mulai *
               </label>
               <input
@@ -775,7 +775,7 @@ export const MasterAdminPage: React.FC = () => {
           className="space-y-4"
         >
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Nama lengkap *
             </label>
             <input
@@ -787,7 +787,7 @@ export const MasterAdminPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+            <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
               Username *
             </label>
             <input
@@ -800,7 +800,7 @@ export const MasterAdminPage: React.FC = () => {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Peran *
               </label>
               <select
@@ -816,7 +816,7 @@ export const MasterAdminPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-[12px] leading-4 font-medium text-[#111111] mb-1.5">
+              <label className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
                 Sandi awal *
               </label>
               <input
@@ -879,10 +879,10 @@ export const AuditLogsPage: React.FC = () => {
                   const isDenied = l.action === 'AKSES_DITOLAK' || l.action === 'LOGIN_FAILED';
                   return (
                     <tr key={l.id}>
-                      <td className="font-mono text-[12px] leading-4 text-[#6B6B6B] tabular-nums whitespace-nowrap">
+                      <td className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)] tabular-nums whitespace-nowrap">
                         {formatDateTimeId(l.created_at)}
                       </td>
-                      <td className="font-medium text-[#111111]">
+                      <td className="font-medium text-[var(--ba-ink)]">
                         {l.user_name ? `${l.user_name} (${l.user_role})` : 'Sistem'}
                       </td>
                       <td>
@@ -892,15 +892,15 @@ export const AuditLogsPage: React.FC = () => {
                             <span>{l.action}</span>
                           </span>
                         ) : (
-                          <span className="font-mono text-[12px] leading-4 text-[#111111]">
+                          <span className="font-mono text-[12px] leading-4 text-[var(--ba-ink)]">
                             {l.action}
                           </span>
                         )}
                       </td>
-                      <td className="font-mono text-[12px] leading-4 text-[#111111]">
+                      <td className="font-mono text-[12px] leading-4 text-[var(--ba-ink)]">
                         {l.entity} {l.entity_id ? `#${l.entity_id}` : ''}
                       </td>
-                      <td className="font-mono text-[12px] leading-4 text-[#6B6B6B] max-w-md truncate">
+                      <td className="font-mono text-[12px] leading-4 text-[var(--ba-ink-muted)] max-w-md truncate">
                         {l.after_json || l.before_json || '-'}
                       </td>
                     </tr>

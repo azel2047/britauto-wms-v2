@@ -28,23 +28,23 @@ export const WaitingRoomDisplayPage: React.FC = () => {
   const items = data?.items || [];
 
   return (
-    <div className="min-h-screen bg-[#F4F3F1] text-[#111111] p-6 sm:p-10 flex flex-col justify-between">
+    <div className="min-h-screen bg-[var(--ba-canvas)] text-[var(--ba-ink)] p-6 sm:p-10 flex flex-col justify-between">
       <div className="max-w-[1440px] w-full mx-auto space-y-8">
-        <header className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#E7E5E2]">
+        <header className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[var(--ba-border)]">
           <div className="flex items-center gap-4">
             <BritLogo size={44} showText={false} />
             <div>
-              <h1 className="text-[28px] sm:text-[34px] font-bold text-[#111111] tracking-tight">
+              <h1 className="text-[28px] sm:text-[34px] font-bold text-[var(--ba-ink)] tracking-tight">
                 Status Servis Kendaraan
               </h1>
-              <p className="text-[14px] font-medium text-[#5B5B5B]">
+              <p className="text-[14px] font-medium text-[var(--ba-ink-secondary)]">
                 Layar Informasi Ruang Tunggu
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="font-mono text-[16px] text-[#5B5B5B] tabular-nums">
+            <span className="font-mono text-[16px] text-[var(--ba-ink-secondary)] tabular-nums">
               {data?.updatedAt ? formatDateTimeId(data.updatedAt) : '-'}
             </span>
             <Link
@@ -58,7 +58,7 @@ export const WaitingRoomDisplayPage: React.FC = () => {
         </header>
 
         {items.length === 0 ? (
-          <div className="rounded-[12px] bg-[var(--ba-surface)] border border-[var(--ba-border)] p-16 text-center text-[22px] font-semibold text-[var(--ba-ink-muted)]">
+          <div className="rounded-[8px] bg-[var(--ba-surface)] border border-[var(--ba-border)] p-16 text-center text-[22px] font-semibold text-[var(--ba-ink-muted)]">
             Belum ada antrean servis aktif.
           </div>
         ) : (
@@ -69,28 +69,28 @@ export const WaitingRoomDisplayPage: React.FC = () => {
               return (
                 <div
                   key={item.id}
-                  className={`rounded-[12px] bg-[var(--ba-surface)] p-6 border transition-all flex flex-col justify-between gap-5 shadow-[var(--shadow-xs)] ${
+                  className={`rounded-[8px] bg-[var(--ba-surface)] p-6 border transition-all flex flex-col justify-between gap-5 shadow-[var(--shadow-xs)] ${
                     isHighlighted ? 'border-[var(--ba-primary)] ring-2 ring-[var(--ba-accent-soft)]' : 'border-[var(--ba-border)]'
                   }`}
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="font-mono text-[28px] sm:text-[32px] font-bold text-[#111111] tracking-wider tabular-nums px-3.5 py-1 rounded-[12px] bg-[#F3F2F0] border-l-4 border-l-[#F25C2A]">
+                      <span className="font-mono text-[28px] sm:text-[32px] font-bold text-[var(--ba-ink)] tracking-wider tabular-nums px-3.5 py-1 rounded-[8px] bg-[var(--ba-inset)] border-l-4 border-l-[var(--ba-accent)]">
                         {item.plateMasked}
                       </span>
-                      <span className="font-mono text-[14px] font-semibold text-[#6B6B6B] tabular-nums">
+                      <span className="font-mono text-[14px] font-semibold text-[var(--ba-ink-muted)] tabular-nums">
                         {item.woNumber}
                       </span>
                     </div>
-                    <div className="text-[20px] font-bold text-[#111111]">
+                    <div className="text-[20px] font-bold text-[var(--ba-ink)]">
                       {item.brand} {item.model} ({item.year})
                     </div>
                   </div>
 
-                  <div className="space-y-4 pt-4 border-t border-[#E7E5E2]">
+                  <div className="space-y-4 pt-4 border-t border-[var(--ba-border)]">
                     <div className="flex items-center justify-between">
-                      <span className="text-[14px] font-medium text-[#5B5B5B]">Tahap</span>
-                      <span className="text-[18px] font-bold text-[#CC4317]">
+                      <span className="text-[14px] font-medium text-[var(--ba-ink-secondary)]">Tahap</span>
+                      <span className="text-[18px] font-bold text-[var(--ba-primary-text)]">
                         {PROGRESS_LABELS[stepIdx]}
                       </span>
                     </div>
@@ -105,21 +105,21 @@ export const WaitingRoomDisplayPage: React.FC = () => {
                               <span
                                 className={`w-3.5 h-3.5 rounded-full shrink-0 transition-colors ${
                                   current
-                                    ? 'bg-[#F25C2A] ring-2 ring-[#FDE6DD]'
+                                    ? 'bg-[var(--ba-accent)] ring-2 ring-[var(--ba-accent-soft)]'
                                     : active
-                                    ? 'bg-[#166534]'
-                                    : 'bg-[#E7E5E2]'
+                                    ? 'bg-[var(--ba-success)]'
+                                    : 'bg-[var(--ba-border)]'
                                 }`}
                               />
                               <div
                                 className={`h-1.5 flex-1 rounded-full ${
-                                  active ? 'bg-[#166534]' : 'bg-[#E7E5E2]'
+                                  active ? 'bg-[var(--ba-success)]' : 'bg-[var(--ba-border)]'
                                 }`}
                               />
                             </div>
                             <div
                               className={`text-[12px] font-semibold ${
-                                current ? 'text-[#CC4317]' : active ? 'text-[#111111]' : 'text-[#8A8A8A]'
+                                current ? 'text-[var(--ba-primary-text)]' : active ? 'text-[var(--ba-ink)]' : 'text-[var(--ba-ink-muted)]'
                               }`}
                             >
                               {lbl}
@@ -136,7 +136,7 @@ export const WaitingRoomDisplayPage: React.FC = () => {
         )}
       </div>
 
-      <footer className="mt-8 pt-4 border-t border-[#E7E5E2] text-center text-[13px] font-medium text-[#6B6B6B]">
+      <footer className="mt-8 pt-4 border-t border-[var(--ba-border)] text-center text-[13px] font-medium text-[var(--ba-ink-muted)]">
         Data diperbarui secara langsung (real-time). Privasi pemilik kendaraan terlindungi.
       </footer>
     </div>

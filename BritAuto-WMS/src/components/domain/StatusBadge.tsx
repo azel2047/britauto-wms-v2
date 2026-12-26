@@ -54,7 +54,7 @@ export const PlateChip: React.FC<{
     >
       <span>{displayPlate}</span>
       {isOld && (
-        <span className="ml-1.5 px-1 py-0.2 rounded bg-[#E7E5E2] text-[10px] text-[#5B5B5B] uppercase font-sans font-medium">
+        <span className="ml-1.5 px-1 py-0.2 rounded bg-[var(--ba-inset)] text-[10px] text-[var(--ba-ink-secondary)] uppercase font-sans font-medium">
           Lama
         </span>
       )}
@@ -112,50 +112,50 @@ export function getWorkOrderBadgeConfig(status?: string, workOrder?: WorkOrderSt
 
   const map: Record<string, { cls: string; dotColor: string; Icon: React.ElementType }> = {
     MENUNGGU_PENUGASAN: {
-      cls: 'bg-[#FBF0D9] text-[#854D0E]',
-      dotColor: 'bg-[#854D0E]',
+      cls: 'bg-[var(--ba-warning-bg)] text-[var(--ba-warning)]',
+      dotColor: 'bg-[var(--ba-warning)]',
       Icon: Inbox,
     },
     DITUGASKAN: {
-      cls: 'bg-[#EFF6FF] text-[#1D4ED8]',
-      dotColor: 'bg-[#1D4ED8]',
+      cls: 'bg-[var(--ba-info-bg)] text-[var(--ba-info)]',
+      dotColor: 'bg-[var(--ba-info)]',
       Icon: UserCheck,
     },
     DIKERJAKAN: {
-      cls: 'bg-[#E7F5EC] text-[#166534]',
-      dotColor: 'bg-[#166534]',
+      cls: 'bg-[var(--ba-success-bg)] text-[var(--ba-success)]',
+      dotColor: 'bg-[var(--ba-success)]',
       Icon: Wrench,
     },
     MENUNGGU_PART: {
-      cls: 'bg-[#FBF0D9] text-[#854D0E]',
-      dotColor: 'bg-[#854D0E]',
+      cls: 'bg-[var(--ba-warning-bg)] text-[var(--ba-warning)]',
+      dotColor: 'bg-[var(--ba-warning)]',
       Icon: AlertTriangle,
     },
     SELESAI_DIKERJAKAN: {
-      cls: 'bg-[#EFF6FF] text-[#1D4ED8]',
-      dotColor: 'bg-[#1D4ED8]',
+      cls: 'bg-[var(--ba-info-bg)] text-[var(--ba-info)]',
+      dotColor: 'bg-[var(--ba-info)]',
       Icon: ClipboardCheck,
     },
     DIPERIKSA: {
-      cls: 'bg-[#E7F5EC] text-[#166534]',
-      dotColor: 'bg-[#166534]',
+      cls: 'bg-[var(--ba-success-bg)] text-[var(--ba-success)]',
+      dotColor: 'bg-[var(--ba-success)]',
       Icon: CheckCircle2,
     },
     DITUTUP: {
-      cls: 'bg-[#F3F2F0] text-[#111111]',
-      dotColor: 'bg-[#111111]',
+      cls: 'bg-[var(--ba-inset)] text-[var(--ba-ink)]',
+      dotColor: 'bg-[var(--ba-ink)]',
       Icon: Lock,
     },
     DIBATALKAN: {
-      cls: 'bg-[#FCE8E6] text-[#B42318]',
-      dotColor: 'bg-[#B42318]',
+      cls: 'bg-[var(--ba-error-bg)] text-[var(--ba-error)]',
+      dotColor: 'bg-[var(--ba-error)]',
       Icon: XCircle,
     },
   };
 
   const cfg = map[resolved] || {
-    cls: 'bg-[#F3F2F0] text-[#5B5B5B]',
-    dotColor: 'bg-[#5B5B5B]',
+    cls: 'bg-[var(--ba-inset)] text-[var(--ba-ink-secondary)]',
+    dotColor: 'bg-[var(--ba-ink-secondary)]',
     Icon: Clock,
   };
   const label = labelMap[resolved] || resolved;
@@ -248,8 +248,8 @@ export const TimerChip: React.FC<{ baseMinutes?: number; active?: boolean }> = (
   const formatted = `${h > 0 ? `${h}:` : ''}${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 
   return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#111111] text-white font-mono text-[12px] font-semibold tabular-nums">
-      <span className="w-1.5 h-1.5 rounded-full bg-[#F25C2A] animate-pulse" />
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] bg-[var(--ba-ink)] text-[var(--ba-surface)] font-mono text-[12px] font-semibold tabular-nums">
+      <span className="w-1.5 h-1.5 rounded-full bg-[var(--ba-accent)] animate-pulse" />
       <span>{formatted}</span>
     </span>
   );

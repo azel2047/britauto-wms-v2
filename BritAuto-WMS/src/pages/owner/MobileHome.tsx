@@ -161,10 +161,10 @@ export const OwnerMobileHomePage: React.FC = () => {
                   className="p-3.5 rounded-[8px] bg-[var(--ba-inset)] border border-[var(--ba-border-subtle)] flex flex-wrap items-center justify-between gap-3"
                 >
                   <div className="space-y-1">
-                    <div className="text-[14px] font-bold text-[#111111]">
+                    <div className="text-[14px] font-bold text-[var(--ba-ink)]">
                       Periode {op.period} · Oleh {op.created_by_name}
                     </div>
-                    <div className="text-[12px] font-medium text-[#5B5B5B]">
+                    <div className="text-[12px] font-medium text-[var(--ba-ink-secondary)]">
                       {op.items?.map((it: any) => `${it.part_name} (${it.diff > 0 ? `+${it.diff}` : it.diff})`).join(', ')}
                     </div>
                   </div>
@@ -246,7 +246,7 @@ export const OwnerMobileHomePage: React.FC = () => {
                   leading={<PlateChip plate={wo.plate_current} />}
                   title={`${wo.brand} ${wo.model}`}
                   subtitle={`${wo.wo_number} · ${wo.technician_names || 'Belum ditugaskan'}`}
-                  trailing={<span className="text-[12px] font-semibold text-[#111111]">{wo.status}</span>}
+                  trailing={<span className="text-[12px] font-semibold text-[var(--ba-ink)]">{wo.status}</span>}
                 />
               ))}
             </div>

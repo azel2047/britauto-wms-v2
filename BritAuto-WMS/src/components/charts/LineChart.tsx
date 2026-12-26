@@ -38,24 +38,20 @@ export const LineChart: React.FC<LineChartProps> = ({
   return (
     <div className="w-full relative" aria-label={ariaLabel} role="img">
       <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto overflow-visible">
-        {/* Sparkline path */}
         <path
           d={pathD}
           fill="none"
-          stroke="#F25C2A"
+          stroke="var(--ba-accent)"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-
-        {/* End dot */}
-        <circle cx={lastPoint.x} cy={lastPoint.y} r="4" fill="#CC4317" />
+        <circle cx={lastPoint.x} cy={lastPoint.y} r="4" fill="var(--ba-primary)" />
       </svg>
 
-      {/* Trailing black pill tooltip */}
-      <div className="flex items-center justify-between text-[11px] font-semibold text-[#6B6B6B] mt-2 px-1">
+      <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--ba-ink-muted)] mt-2 px-1">
         <span>{data[0].label}</span>
-        <span className="px-2 py-0.5 rounded-full bg-[#111111] text-white font-mono text-[10px]">
+        <span className="px-2 py-0.5 rounded-[4px] bg-[var(--ba-ink)] text-[var(--ba-surface)] font-mono text-[10.5px] tabular-nums">
           {lastPoint.value}
         </span>
         <span>{lastPoint.label}</span>
@@ -76,20 +72,20 @@ export const SegmentedProgress: React.FC<{
 
   return (
     <div className="w-full flex flex-col gap-2" aria-label={ariaLabel} role="progressbar">
-      <div className="flex items-center gap-1.5 w-full">
+      <div className="flex items-center gap-1 w-full">
         {Array.from({ length: segments }).map((_, idx) => {
           const isFilled = idx < filledSegments;
           return (
             <div
               key={idx}
-              className={`h-3.5 flex-1 rounded-full transition-colors ${
-                isFilled ? 'bg-[#F25C2A]' : 'bg-[#FDE6DD]'
+              className={`h-2.5 flex-1 rounded-[3px] transition-colors ${
+                isFilled ? 'bg-[var(--ba-accent)]' : 'bg-[var(--ba-accent-soft)]'
               }`}
             />
           );
         })}
       </div>
-      <div className="flex items-center justify-between text-[12px] font-medium text-[#5B5B5B]">
+      <div className="flex items-center justify-between text-[11.5px] font-medium text-[var(--ba-ink-secondary)]">
         <span>{percent}% tercapai</span>
         <span>Target: {threshold}%</span>
       </div>
