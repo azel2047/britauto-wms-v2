@@ -30,7 +30,7 @@ export const Modal: React.FC<{
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111111]/40 backdrop-blur-xs overflow-y-auto no-print"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/35 backdrop-blur-[2px] overflow-y-auto no-print"
       onClick={e => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -39,22 +39,22 @@ export const Modal: React.FC<{
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className={`w-full ${maxWidth} bg-white rounded-[24px] border border-[#E7E5E2] shadow-[0_12px_32px_rgba(17,17,17,0.12)] overflow-hidden flex flex-col max-h-[90vh]`}
+        className={`w-full ${maxWidth} bg-[var(--ba-surface)] rounded-[12px] border border-[var(--ba-border)] shadow-[var(--shadow-overlay)] overflow-hidden flex flex-col max-h-[90vh]`}
       >
-        <div className="flex items-center justify-between gap-3 px-6 py-4 border-b border-[#E7E5E2]">
-          <h2 id="modal-title" className="text-[17px] font-bold text-[#111111]">
+        <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[var(--ba-border-subtle)]">
+          <h2 id="modal-title" className="text-[15px] font-semibold text-[var(--ba-ink)]">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup dialog"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#6B6B6B] hover:bg-[#F3F2F0] hover:text-[#111111] transition-colors shrink-0 cursor-pointer"
+            className="w-7 h-7 rounded-[6px] flex items-center justify-center text-[var(--ba-ink-muted)] hover:bg-[var(--ba-inset)] hover:text-[var(--ba-ink)] transition-colors shrink-0 cursor-pointer"
           >
-            <X className="w-5 h-5 stroke-[2]" />
+            <X className="w-4 h-4 stroke-[2]" />
           </button>
         </div>
-        <div className="p-6 overflow-y-auto">{children}</div>
+        <div className="p-5 overflow-y-auto">{children}</div>
       </div>
     </div>
   );
@@ -84,9 +84,9 @@ export const ConfirmModal: React.FC<{
   isDanger = false,
 }) => (
   <Modal open={open ?? isOpen} onClose={onClose} title={title} maxWidth="max-w-md">
-    <div className="space-y-6">
-      <p className="text-[14px] leading-relaxed text-[#5B5B5B]">{message}</p>
-      <div className="flex items-center justify-end gap-2.5 pt-2">
+    <div className="space-y-5">
+      <p className="text-[13.5px] leading-relaxed text-[var(--ba-ink-secondary)]">{message}</p>
+      <div className="flex items-center justify-end gap-2 pt-1">
         <Button variant="secondary" onClick={onClose}>
           {cancelLabel}
         </Button>
@@ -120,17 +120,17 @@ export const EmptyState: React.FC<{
   const label = action?.label || actionLabel;
 
   return (
-    <div className="rounded-[24px] bg-white border border-[#E7E5E2] p-8 sm:p-12 text-center flex flex-col items-center justify-center my-4">
-      <div className="w-12 h-12 rounded-full bg-[#F3F2F0] flex items-center justify-center text-[#111111] mb-3">
-        <Icon className="w-6 h-6 stroke-[1.8]" aria-hidden="true" />
+    <div className="rounded-[10px] bg-[var(--ba-surface)] border border-[var(--ba-border)] p-8 sm:p-10 text-center flex flex-col items-center justify-center my-3">
+      <div className="w-10 h-10 rounded-[8px] bg-[var(--ba-inset)] border border-[var(--ba-border-subtle)] flex items-center justify-center text-[var(--ba-ink-muted)] mb-3">
+        <Icon className="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
       </div>
-      <h3 className="text-[16px] font-bold text-[#111111]">{displayTitle}</h3>
+      <h3 className="text-[14px] font-semibold text-[var(--ba-ink)]">{displayTitle}</h3>
       {displayDesc && (
-        <p className="text-[14px] text-[#5B5B5B] mt-1 max-w-sm">{displayDesc}</p>
+        <p className="text-[13px] text-[var(--ba-ink-secondary)] mt-1 max-w-sm">{displayDesc}</p>
       )}
       {label && clickHandler && (
-        <div className="mt-5">
-          <Button variant="primary" onClick={clickHandler}>
+        <div className="mt-4">
+          <Button variant="primary" size="sm" onClick={clickHandler}>
             {label}
           </Button>
         </div>
@@ -145,10 +145,10 @@ export const ErrorCard: React.FC<{
 }> = ({ message = 'Gagal memuat data dari server. Periksa koneksi lalu coba lagi.', onRetry }) => (
   <div
     role="alert"
-    className="rounded-[24px] border border-[#B42318] bg-[#FCE8E6] p-5 flex items-center justify-between gap-4 my-4"
+    className="rounded-[10px] border border-[var(--ba-error)]/40 bg-[var(--ba-error-bg)] p-4 flex items-center justify-between gap-4 my-3"
   >
-    <div className="flex items-start gap-2.5 text-[#B42318] text-[14px] leading-5">
-      <AlertCircle className="w-5 h-5 stroke-[2] shrink-0 mt-0.5" aria-hidden="true" />
+    <div className="flex items-start gap-2.5 text-[var(--ba-error)] text-[13px] leading-5">
+      <AlertCircle className="w-4 h-4 stroke-[2] shrink-0 mt-0.5" aria-hidden="true" />
       <span>{message}</span>
     </div>
     {onRetry && (
@@ -161,15 +161,15 @@ export const ErrorCard: React.FC<{
 
 export const TableSkeleton: React.FC<{ rows?: number }> = ({ rows = 5 }) => (
   <div
-    className="rounded-[24px] bg-white border border-[#E7E5E2] p-0 overflow-hidden divide-y divide-[#E7E5E2]"
+    className="rounded-[10px] bg-[var(--ba-surface)] border border-[var(--ba-border)] p-0 overflow-hidden divide-y divide-[var(--ba-border-subtle)]"
     aria-busy="true"
     aria-label="Memuat data"
   >
     {Array.from({ length: rows }).map((_, i) => (
-      <div key={i} className="h-14 px-6 flex items-center justify-between gap-4 animate-pulse">
-        <div className="h-4 w-28 rounded-full bg-[#F3F2F0]" />
-        <div className="h-4 w-48 rounded-full bg-[#F3F2F0] hidden sm:block" />
-        <div className="h-4 w-20 rounded-full bg-[#F3F2F0]" />
+      <div key={i} className="h-12 px-4 flex items-center justify-between gap-4 animate-pulse">
+        <div className="h-3.5 w-24 rounded bg-[var(--ba-inset)]" />
+        <div className="h-3.5 w-44 rounded bg-[var(--ba-inset)] hidden sm:block" />
+        <div className="h-3.5 w-20 rounded bg-[var(--ba-inset)]" />
       </div>
     ))}
   </div>
@@ -193,7 +193,7 @@ export const PaginationBar: React.FC<{
   const end = totalItems !== undefined ? Math.min(totalItems, activePage * pageSize) : activePage * pageSize;
 
   return (
-    <div className="flex items-center justify-between gap-4 px-6 py-3.5 border-t border-[#E7E5E2] bg-white text-[13px] text-[#5B5B5B] rounded-b-[24px]">
+    <div className="flex items-center justify-between gap-4 px-4 py-2.5 border-t border-[var(--ba-border-subtle)] bg-[var(--ba-surface)] text-[12.5px] text-[var(--ba-ink-secondary)]">
       <span className="tabular-nums">
         {totalItems !== undefined
           ? `Menampilkan ${start}–${end} dari ${totalItems}`
@@ -205,11 +205,11 @@ export const PaginationBar: React.FC<{
           disabled={activePage <= 1}
           onClick={() => onPageChange(activePage - 1)}
           aria-label="Halaman sebelumnya"
-          className="w-8 h-8 rounded-full border border-[#8A8A8A] bg-white flex items-center justify-center text-[#111111] disabled:opacity-40 cursor-pointer"
+          className="w-7 h-7 rounded-[6px] border border-[var(--ba-border)] bg-[var(--ba-surface)] flex items-center justify-center text-[var(--ba-ink)] hover:bg-[var(--ba-inset)] disabled:opacity-40 cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4 stroke-[2]" />
         </button>
-        <span className="px-2 font-mono tabular-nums text-[#111111] font-semibold text-[13px]">
+        <span className="px-2 font-mono tabular-nums text-[var(--ba-ink)] font-semibold text-[12.5px]">
           {activePage} / {calculatedTotalPages}
         </span>
         <button
@@ -217,7 +217,7 @@ export const PaginationBar: React.FC<{
           disabled={activePage >= calculatedTotalPages}
           onClick={() => onPageChange(activePage + 1)}
           aria-label="Halaman berikutnya"
-          className="w-8 h-8 rounded-full border border-[#8A8A8A] bg-white flex items-center justify-center text-[#111111] disabled:opacity-40 cursor-pointer"
+          className="w-7 h-7 rounded-[6px] border border-[var(--ba-border)] bg-[var(--ba-surface)] flex items-center justify-center text-[var(--ba-ink)] hover:bg-[var(--ba-inset)] disabled:opacity-40 cursor-pointer"
         >
           <ChevronRight className="w-4 h-4 stroke-[2]" />
         </button>
@@ -239,17 +239,17 @@ export const FilterChip: React.FC<{
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-1.5 rounded-full text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+      className={`inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-[8px] text-[12.5px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
         active
-          ? 'bg-[#111111] text-white'
-          : 'bg-white text-[#5B5B5B] border border-[#E7E5E2] hover:border-[#8A8A8A] hover:text-[#111111]'
+          ? 'bg-[var(--ba-ink)] text-[var(--ba-surface)] border-[var(--ba-ink)]'
+          : 'bg-[var(--ba-surface)] text-[var(--ba-ink-secondary)] border-[var(--ba-border)] hover:border-[var(--ba-border-strong)] hover:text-[var(--ba-ink)]'
       }`}
     >
       <span>{content}</span>
       {typeof count === 'number' && (
         <span
-          className={`font-mono text-[11px] px-1.5 py-0.2 rounded-full tabular-nums ${
-            active ? 'bg-white text-[#111111]' : 'bg-[#F3F2F0] text-[#5B5B5B]'
+          className={`font-mono text-[10.5px] px-1.5 py-0.5 rounded-[4px] tabular-nums leading-none ${
+            active ? 'bg-white/20 text-[var(--ba-surface)]' : 'bg-[var(--ba-inset)] text-[var(--ba-ink-secondary)]'
           }`}
         >
           {count}

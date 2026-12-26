@@ -150,15 +150,15 @@ export const OwnerMobileHomePage: React.FC = () => {
 
         {/* Persetujuan Opname (BR-11) */}
         {submittedOpnames.length > 0 && (
-          <section className="rounded-[24px] bg-white border border-[#E7E5E2] p-6 space-y-4">
-            <h2 className="text-[17px] font-bold text-[#111111]">
+          <section className="wc-card space-y-3">
+            <h2 className="text-[14px] font-semibold text-[var(--ba-ink)]">
               Persetujuan Opname ({submittedOpnames.length})
             </h2>
-            <div className="space-y-3">
+            <div className="space-y-2">
               {submittedOpnames.map(op => (
                 <div
                   key={op.id}
-                  className="p-4 rounded-[16px] bg-[#F3F2F0] flex flex-wrap items-center justify-between gap-4"
+                  className="p-3.5 rounded-[8px] bg-[var(--ba-inset)] border border-[var(--ba-border-subtle)] flex flex-wrap items-center justify-between gap-3"
                 >
                   <div className="space-y-1">
                     <div className="text-[14px] font-bold text-[#111111]">
@@ -193,15 +193,15 @@ export const OwnerMobileHomePage: React.FC = () => {
         )}
 
         {/* Daftar Perlu Perhatian */}
-        <section className="rounded-[24px] bg-white border border-[#E7E5E2] p-6 space-y-4">
+        <section className="wc-card space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-[17px] font-bold text-[#111111]">Perlu Perhatian</h2>
-            <span className="text-[12px] font-semibold text-[#6B6B6B]">Maksimal 5</span>
+            <h2 className="text-[14px] font-semibold text-[var(--ba-ink)]">Perlu Perhatian</h2>
+            <span className="text-[11.5px] font-medium text-[var(--ba-ink-muted)]">Maksimal 5</span>
           </div>
 
           {topFiveAttention.length === 0 ? (
-            <div className="p-4 rounded-[16px] bg-[#E7F5EC] flex items-center gap-2 text-[14px] font-semibold text-[#166534]">
-              <CheckCircle2 className="w-5 h-5 stroke-[2]" />
+            <div className="p-3 rounded-[8px] bg-[var(--ba-success-bg)] flex items-center gap-2 text-[13px] font-semibold text-[var(--ba-success)]">
+              <CheckCircle2 className="w-4 h-4 stroke-[2]" />
               <span>Semua operasional berjalan lancar</span>
             </div>
           ) : (
@@ -220,21 +220,21 @@ export const OwnerMobileHomePage: React.FC = () => {
         </section>
 
         {/* Daftar WO Aktif (FR-17) */}
-        <section className="rounded-[24px] bg-white border border-[#E7E5E2] p-6 space-y-4">
+        <section className="wc-card space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-[17px] font-bold text-[#111111]">Daftar WO Aktif ({activeWorkOrders.length})</h2>
+            <h2 className="text-[14px] font-semibold text-[var(--ba-ink)]">Daftar WO Aktif ({activeWorkOrders.length})</h2>
             <button
               type="button"
               onClick={() => navigate('/work-orders')}
-              className="text-[13px] font-semibold text-[#CC4317] hover:underline cursor-pointer"
+              className="text-[12px] font-semibold text-[var(--ba-primary-text)] hover:underline cursor-pointer"
             >
               Lihat Semua
             </button>
           </div>
 
           {activeWorkOrders.length === 0 ? (
-            <div className="p-4 rounded-[16px] bg-[#E7F5EC] flex items-center gap-2 text-[14px] font-semibold text-[#166534]">
-              <CheckCircle2 className="w-5 h-5 stroke-[2]" />
+            <div className="p-3 rounded-[8px] bg-[var(--ba-success-bg)] flex items-center gap-2 text-[13px] font-semibold text-[var(--ba-success)]">
+              <CheckCircle2 className="w-4 h-4 stroke-[2]" />
               <span>Tidak ada WO yang sedang berjalan</span>
             </div>
           ) : (

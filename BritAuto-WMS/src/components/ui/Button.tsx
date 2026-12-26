@@ -19,19 +19,23 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const base =
-    'inline-flex items-center justify-center font-semibold rounded-full transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap';
+    'inline-flex items-center justify-center font-semibold rounded-[8px] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap shrink-0';
 
   const sizes = {
-    sm: 'min-h-[36px] px-3.5 text-[13px] gap-1.5',
-    md: 'min-h-[44px] px-5 text-[14px] gap-2',
-    lg: 'min-h-[50px] px-6 text-[15px] gap-2.5',
+    sm: 'h-8 px-3 text-[12.5px] gap-1.5',
+    md: 'h-9 px-3.5 text-[13px] gap-1.5',
+    lg: 'h-11 px-5 text-[14px] gap-2',
   };
 
   const variants = {
-    primary: 'bg-[#CC4317] text-white hover:bg-[#B23A12] border border-[#CC4317]',
-    secondary: 'bg-white text-[#111111] hover:bg-[#F3F2F0] border border-[#8A8A8A]',
-    ghost: 'bg-transparent text-[#111111] hover:bg-[#F3F2F0] border border-transparent',
-    danger: 'bg-[#FCE8E6] text-[#B42318] hover:bg-[#F9B8A3]/30 border border-[#B42318]',
+    primary:
+      'bg-[var(--ba-primary)] text-[var(--ba-on-primary)] hover:bg-[var(--ba-primary-text)] border border-[var(--ba-primary)] hover:border-[var(--ba-primary-text)]',
+    secondary:
+      'bg-[var(--ba-surface)] text-[var(--ba-ink)] hover:bg-[var(--ba-inset)] border border-[var(--ba-border)] hover:border-[var(--ba-border-strong)]',
+    ghost:
+      'bg-transparent text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] hover:bg-[var(--ba-inset)] border border-transparent',
+    danger:
+      'bg-[var(--ba-error-bg)] text-[var(--ba-error)] hover:border-[var(--ba-error)] border border-[var(--ba-error)]/30',
   };
 
   return (
@@ -40,9 +44,9 @@ export const Button: React.FC<ButtonProps> = ({
       className={`${base} ${sizes[size]} ${variants[variant]} ${className}`}
       {...props}
     >
-      {Icon && <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />}
+      {Icon && <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
       {children}
-      {TrailingIcon && <TrailingIcon className="w-4 h-4 shrink-0" aria-hidden="true" />}
+      {TrailingIcon && <TrailingIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
     </button>
   );
 };
@@ -53,16 +57,16 @@ export const IconCircleButton: React.FC<{
   size?: number;
   className?: string;
   icon?: React.ElementType;
-}> = ({ onClick, ariaLabel, size = 40, className = '', icon: Icon = ArrowUpRight }) => {
+}> = ({ onClick, ariaLabel, size = 32, className = '', icon: Icon = ArrowUpRight }) => {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={ariaLabel}
       style={{ width: size, height: size }}
-      className={`rounded-full bg-[#F25C2A] text-white flex items-center justify-center hover:bg-[#CC4317] transition-transform hover:scale-105 cursor-pointer shrink-0 ${className}`}
+      className={`rounded-[8px] bg-[var(--ba-accent-soft)] text-[var(--ba-primary-text)] flex items-center justify-center hover:bg-[var(--ba-primary)] hover:text-[var(--ba-on-primary)] transition-colors cursor-pointer shrink-0 ${className}`}
     >
-      <Icon className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
+      <Icon className="w-4 h-4 stroke-[2]" aria-hidden="true" />
     </button>
   );
 };

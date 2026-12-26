@@ -73,11 +73,11 @@ export const AssignmentBoardPage: React.FC = () => {
           onAction={() => setFilterMode('ALL')}
         />
       ) : (
-        <div className="rounded-[24px] bg-white border border-[#E7E5E2] p-0 overflow-hidden divide-y divide-[#E7E5E2]">
+        <div className="rounded-[10px] bg-[var(--ba-surface)] border border-[var(--ba-border)] p-0 overflow-hidden divide-y divide-[var(--ba-border-subtle)] shadow-[var(--shadow-xs)]">
           {displayedWos.map((wo: any) => (
             <div
               key={wo.id}
-              className="px-6 py-4 flex flex-wrap items-center justify-between gap-4 hover:bg-[#FDE6DD]/30 transition-colors"
+              className="px-4 py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-[var(--ba-inset)] transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <PlateChip plate={wo.plate_current} />
@@ -203,7 +203,7 @@ export const TechnicianJobsPage: React.FC = () => {
               id="tech-select"
               value={selectedTechId}
               onChange={e => setSelectedTechId(e.target.value)}
-              className="h-10 px-4 rounded-full border border-[#8A8A8A] bg-white text-[13px] font-medium"
+              className="h-9 px-3 rounded-[8px] border border-[var(--ba-border)] bg-[var(--ba-surface)] text-[13px] font-medium"
             >
               <option value="">Semua teknisi</option>
               {technicians.map((t: any) => (
@@ -229,8 +229,8 @@ export const TechnicianJobsPage: React.FC = () => {
             return (
               <div
                 key={j.id}
-                className={`rounded-[24px] bg-white p-6 border transition-all flex flex-col justify-between gap-6 shadow-[0_4px_20px_rgba(17,17,17,0.03)] ${
-                  isRunning ? 'border-[#CC4317] ring-2 ring-[#CC4317]/20' : 'border-[#E7E5E2]'
+                className={`rounded-[10px] bg-[var(--ba-surface)] p-5 border transition-all flex flex-col justify-between gap-4 shadow-[var(--shadow-xs)] ${
+                  isRunning ? 'border-[var(--ba-primary)] ring-2 ring-[var(--ba-accent-soft)]' : 'border-[var(--ba-border)]'
                 }`}
               >
                 <div className="space-y-3">

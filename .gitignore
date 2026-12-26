@@ -9,3 +9,4 @@ dist/
 demo-video/out/
 *.mov
 *.zip
+_ref/

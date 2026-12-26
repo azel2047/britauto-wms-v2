@@ -13,14 +13,24 @@ Monorepo lengkap aplikasi operasional bengkel spesialis mobil Inggris (Jaguar, L
 
 ## Cara Menjalankan Aplikasi
 
+### Mode Lokal (Dev)
+
 ```bash
 cd BritAuto-WMS
 npm install --legacy-peer-deps
 npm run dev
 ```
 
+### Mode Docker Compose (Ringan & Produksi)
+
+```bash
+cp .env.example .env
+# Edit JWT_SECRET di .env sebelum produksi
+docker compose up -d --build
+```
+
 Buka `http://localhost:3000` (layar TV publik: `http://localhost:3000/waiting-room`).
-Akun demo (sandi `demo123`): `sa`, `kr`, `tk1`–`tk4`, `sp`, `admin`, `owner`.
+Akun demo (sandi `Brit2026!`): `sari` (SA), `hasan` (KR), `andi`/`budi`/`candra`/`dedi` (TK), `spare` (SP), `admin` (AD), `agus` (PM).
 
 ## Cara Preview / Render Video Demo
 

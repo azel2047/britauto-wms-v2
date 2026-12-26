@@ -169,6 +169,27 @@ export function getWorkOrderBadgeConfig(status?: string, workOrder?: WorkOrderSt
   };
 }
 
+export function getWorkOrderRailClass(status?: string, workOrder?: WorkOrderStateInput): string {
+  const resolved = resolveWorkOrderStatus(status, workOrder);
+  switch (resolved) {
+    case 'MENUNGGU_PENUGASAN':
+    case 'MENUNGGU_PART':
+      return 'row-rail-warning';
+    case 'DITUGASKAN':
+    case 'SELESAI_DIKERJAKAN':
+      return 'row-rail-info';
+    case 'DIKERJAKAN':
+    case 'DIPERIKSA':
+      return 'row-rail-success';
+    case 'DIBATALKAN':
+      return 'row-rail-error';
+    case 'DITUTUP':
+      return 'row-rail-muted';
+    default:
+      return '';
+  }
+}
+
 export const StatusChip: React.FC<{
   status?: string;
   label?: string;
@@ -180,11 +201,13 @@ export const StatusChip: React.FC<{
     const isLow = status === 'LOW' || status === 'KRITIS';
     return (
       <span
-        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold whitespace-nowrap ${
-          isLow ? 'bg-[#FCE8E6] text-[#B42318]' : 'bg-[#E7F5EC] text-[#166534]'
+        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11.5px] font-semibold whitespace-nowrap ${
+          isLow
+            ? 'bg-[var(--ba-error-bg)] text-[var(--ba-error)]'
+            : 'bg-[var(--ba-success-bg)] text-[var(--ba-success)]'
         } ${className}`}
       >
-        <span className={`w-1.5 h-1.5 rounded-full ${isLow ? 'bg-[#B42318]' : 'bg-[#166534]'}`} />
+        <span className={`w-1.5 h-1.5 rounded-full ${isLow ? 'bg-[var(--ba-error)]' : 'bg-[var(--ba-success)]'}`} />
         <span>{customLabel || (isLow ? 'Stok Menipis' : 'Cukup')}</span>
       </span>
     );
@@ -196,10 +219,10 @@ export const StatusChip: React.FC<{
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold whitespace-nowrap ${badge.cls} ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11.5px] font-semibold whitespace-nowrap ${badge.cls} ${className}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${badge.dotColor}`} />
-      <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <Icon className="w-3 h-3 shrink-0" aria-hidden="true" />
       <span>{label}</span>
     </span>
   );

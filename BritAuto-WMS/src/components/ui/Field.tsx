@@ -18,25 +18,25 @@ export const Input: React.FC<InputProps> = ({
   const inputId = id || props.name;
 
   return (
-    <div className="flex flex-col gap-1.5 w-full">
+    <div className="flex flex-col gap-1 w-full">
       {label && (
-        <label htmlFor={inputId} className="text-[13px] font-semibold text-[#111111]">
+        <label htmlFor={inputId} className="text-[12.5px] font-semibold text-[var(--ba-ink)]">
           {label}
         </label>
       )}
       <div className="relative flex items-center">
         {Icon && (
-          <Icon className="w-4 h-4 text-[#6B6B6B] absolute left-4 pointer-events-none" aria-hidden="true" />
+          <Icon className="w-4 h-4 text-[var(--ba-ink-muted)] absolute left-3 pointer-events-none" aria-hidden="true" />
         )}
         <input
           id={inputId}
-          className={`h-11 w-full rounded-full border border-[#8A8A8A] bg-white px-4 text-[14px] text-[#111111] placeholder:text-[#6B6B6B] transition-colors focus:border-[#CC4317] focus:outline-none focus:ring-2 focus:ring-[#CC4317]/20 disabled:bg-[#F3F2F0] ${
-            Icon ? 'pl-11' : ''
-          } ${error ? 'border-[#B42318] focus:border-[#B42318]' : ''} ${className}`}
+          className={`h-9 w-full rounded-[8px] border border-[var(--ba-border)] bg-[var(--ba-surface)] px-3 text-[13.5px] text-[var(--ba-ink)] placeholder:text-[var(--ba-ink-muted)] transition-colors hover:border-[var(--ba-border-strong)] focus:border-[var(--ba-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ba-primary)]/15 disabled:bg-[var(--ba-inset)] ${
+            Icon ? 'pl-9' : ''
+          } ${error ? 'border-[var(--ba-error)] focus:border-[var(--ba-error)]' : ''} ${className}`}
           {...props}
         />
       </div>
-      {error && <span className="text-[12px] font-medium text-[#B42318]">{error}</span>}
+      {error && <span className="text-[12px] font-medium text-[var(--ba-error)]">{error}</span>}
     </div>
   );
 };
@@ -57,22 +57,22 @@ export const Select: React.FC<SelectProps> = ({
   const selectId = id || props.name;
 
   return (
-    <div className="flex flex-col gap-1.5 w-full">
+    <div className="flex flex-col gap-1 w-full">
       {label && (
-        <label htmlFor={selectId} className="text-[13px] font-semibold text-[#111111]">
+        <label htmlFor={selectId} className="text-[12.5px] font-semibold text-[var(--ba-ink)]">
           {label}
         </label>
       )}
       <select
         id={selectId}
-        className={`h-11 w-full rounded-full border border-[#8A8A8A] bg-white px-4 text-[14px] text-[#111111] transition-colors focus:border-[#CC4317] focus:outline-none focus:ring-2 focus:ring-[#CC4317]/20 disabled:bg-[#F3F2F0] cursor-pointer ${
-          error ? 'border-[#B42318]' : ''
+        className={`h-9 w-full rounded-[8px] border border-[var(--ba-border)] bg-[var(--ba-surface)] px-3 text-[13.5px] text-[var(--ba-ink)] transition-colors hover:border-[var(--ba-border-strong)] focus:border-[var(--ba-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ba-primary)]/15 disabled:bg-[var(--ba-inset)] cursor-pointer ${
+          error ? 'border-[var(--ba-error)]' : ''
         } ${className}`}
         {...props}
       >
         {children}
       </select>
-      {error && <span className="text-[12px] font-medium text-[#B42318]">{error}</span>}
+      {error && <span className="text-[12px] font-medium text-[var(--ba-error)]">{error}</span>}
     </div>
   );
 };
@@ -94,16 +94,14 @@ export const SearchPill: React.FC<{
   inputRef,
   ariaLabel = 'Pencarian',
 }) => {
-  const formRef = React.useRef<HTMLFormElement>(null);
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (onSubmit) onSubmit(e);
   };
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className={`relative flex items-center ${className}`}>
-      <Search className="w-4 h-4 text-[#6B6B6B] absolute left-4 pointer-events-none" aria-hidden="true" />
+    <form onSubmit={handleSubmit} className={`relative flex items-center ${className}`}>
+      <Search className="w-3.5 h-3.5 text-[var(--ba-ink-muted)] absolute left-3 pointer-events-none" aria-hidden="true" />
       <input
         ref={inputRef}
         type="search"
@@ -111,8 +109,11 @@ export const SearchPill: React.FC<{
         onChange={e => onChange(e.target.value)}
         aria-label={ariaLabel}
         placeholder={placeholder}
-        className="w-full h-11 pl-11 pr-4 rounded-full border border-[#E7E5E2] bg-white focus:bg-white text-[14px] text-[#111111] placeholder:text-[#6B6B6B] transition-colors focus:border-[#8A8A8A] focus:outline-none focus:ring-2 focus:ring-[#CC4317]/20"
+        className="w-full h-8 pl-8.5 pr-12 rounded-[8px] border border-[var(--ba-border)] bg-[var(--ba-inset)] focus:bg-[var(--ba-surface)] text-[13px] text-[var(--ba-ink)] placeholder:text-[var(--ba-ink-muted)] transition-colors hover:border-[var(--ba-border-strong)] focus:border-[var(--ba-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ba-primary)]/15"
       />
+      <kbd className="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded bg-[var(--ba-surface)] border border-[var(--ba-border)] text-[10px] font-mono text-[var(--ba-ink-muted)] absolute right-2 pointer-events-none">
+        ⌘K
+      </kbd>
     </form>
   );
 };

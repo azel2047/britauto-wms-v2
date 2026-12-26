@@ -17,8 +17,18 @@ async function startServer() {
   const app = express();
   app.use(express.json({ limit: '5mb' }));
 
+  // Healthcheck endpoint for Docker / monitoring
+  app.get('/api/health', (_req, res) => {
+    res.json({ ok: true, ts: new Date().toISOString() });
+  });
+
   // Mount API routes
   app.use('/api', apiRouter);
+
+  // Return JSON 404 for unknown /api routes instead of falling through to SPA HTML
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Endpoint API tidak ditemukan.' } });
+  });
 
   // Centralized error handler for /api
   app.use('/api', errorHandler);

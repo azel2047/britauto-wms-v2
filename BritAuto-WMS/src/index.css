@@ -1,79 +1,171 @@
 @import "tailwindcss";
 
-@theme {
-  --color-canvas: #F4F3F1;
-  --color-surface: #FFFFFF;
-  --color-surface-inset: #F3F2F0;
-  --color-ink: #111111;
-  --color-ink-secondary: #5B5B5B;
-  --color-ink-muted: #6B6B6B;
-  --color-accent: #F25C2A;
-  --color-primary: #CC4317;
-  --color-primary-text: #B23A12;
-  --color-accent-tint-1: #FDE6DD;
-  --color-accent-tint-2: #F9B8A3;
-  --color-border: #E7E5E2;
-  --color-border-strong: #8A8A8A;
-  --color-success: #166534;
-  --color-success-bg: #E7F5EC;
-  --color-warning: #854D0E;
-  --color-warning-bg: #FBF0D9;
-  --color-error: #B42318;
-  --color-error-bg: #FCE8E6;
+@custom-variant dark (&:is(.dark *));
 
-  --radius-card: 24px;
-  --radius-inset: 16px;
-  --radius-plate: 12px;
-  --radius-icon-tile: 12px;
+/*
+ * ============================================================================
+ * Brit Auto WMS — Semantic Design Tokens
+ * ----------------------------------------------------------------------------
+ * Struktur 2 lapis (terinspirasi dari kerapian _ref, tetap identitas Brit Auto):
+ *   1) Tier Primitif (--ba-*)  → ubah warna, radius, atau font DI SINI saja.
+ *   2) Tier Semantik (--color-*, --bg, --surface, dll) → dipakai komponen.
+ *
+ * Untuk ganti tema/warna brand atau mengaktifkan dark mode di masa depan,
+ * cukup ubah nilai --ba-* di blok :root (atau tambahkan class="dark" di <html>).
+ * ============================================================================
+ */
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --spacing-gutter: 20px;
+
+  --radius-frame: 12px;
+  --radius-card: 10px;
+  --radius-inset: 8px;
+  --radius-control: 8px;
+  --radius-plate: 6px;
+  --radius-icon-tile: 8px;
   --radius-pill: 9999px;
 
-  --shadow-overlay: 0 12px 32px rgba(17, 17, 17, 0.12);
-
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --color-canvas: var(--ba-canvas);
+  --color-sidebar: var(--ba-sidebar);
+  --color-surface: var(--ba-surface);
+  --color-surface-inset: var(--ba-inset);
+  --color-ink: var(--ba-ink);
+  --color-ink-secondary: var(--ba-ink-secondary);
+  --color-ink-muted: var(--ba-ink-muted);
+  --color-accent: var(--ba-accent);
+  --color-primary: var(--ba-primary);
+  --color-primary-text: var(--ba-primary-text);
+  --color-accent-tint-1: var(--ba-accent-soft);
+  --color-accent-tint-2: var(--ba-accent-soft-strong);
+  --color-border: var(--ba-border);
+  --color-border-subtle: var(--ba-border-subtle);
+  --color-border-strong: var(--ba-border-strong);
+  --color-success: var(--ba-success);
+  --color-success-bg: var(--ba-success-bg);
+  --color-warning: var(--ba-warning);
+  --color-warning-bg: var(--ba-warning-bg);
+  --color-info: var(--ba-info);
+  --color-info-bg: var(--ba-info-bg);
+  --color-error: var(--ba-error);
+  --color-error-bg: var(--ba-error-bg);
 }
 
 :root {
-  --bg: var(--color-canvas);
-  --surface: var(--color-surface);
-  --surface-inset: var(--color-surface-inset);
-  --border: var(--color-border);
-  --border-strong: var(--color-border-strong);
-  --text: var(--color-ink);
-  --text-muted: var(--color-ink-muted);
-  --text-secondary: var(--color-ink-secondary);
+  color-scheme: light;
 
-  --primary: var(--color-primary);
-  --primary-text: var(--color-primary-text);
-  --on-primary: #FFFFFF;
-  --primary-hover: #B23A12;
-  --primary-subtle: var(--color-accent-tint-1);
+  /* 1. Surface Ladder (3 tingkat hangat: sidebar → canvas → panel) */
+  --ba-sidebar: #ECEAE4;
+  --ba-canvas: #F4F3F1;
+  --ba-surface: #FFFFFF;
+  --ba-inset: #F1EFEA;
 
-  --accent: var(--color-accent);
-  --accent-tint-1: var(--color-accent-tint-1);
-  --accent-tint-2: var(--color-accent-tint-2);
+  /* 2. Borders (hairline tegas & bersih) */
+  --ba-border-subtle: #EAE7E1;
+  --ba-border: #DCD8D0;
+  --ba-border-strong: #B5AFA4;
 
-  --success: var(--color-success);
-  --success-bg: var(--color-success-bg);
-  --warning: var(--color-warning);
-  --warning-bg: var(--color-warning-bg);
-  --info: #1D4ED8;
-  --info-bg: #EFF6FF;
-  --danger: var(--color-error);
-  --danger-bg: var(--color-error-bg);
-  --error: var(--color-error);
-  --error-bg: var(--color-error-bg);
+  /* 3. Typography Colors (WCAG AA terverifikasi) */
+  --ba-ink: #141413;
+  --ba-ink-secondary: #524F49;
+  --ba-ink-muted: #68645C;
 
-  --background: var(--bg);
-  --surface-muted: var(--surface-inset);
-  --text-primary: var(--text);
-  --on-primary-subtle: var(--primary-text);
-  --accent-chart: var(--accent);
+  /* 4. Brand Accent (ganti 4 baris ini untuk ubah warna utama se-aplikasi) */
+  --ba-accent: #F25C2A;
+  --ba-primary: #CC4317;
+  --ba-primary-text: #A83510;
+  --ba-accent-soft: #FBE9E1;
+  --ba-accent-soft-strong: #F4C4B2;
+  --ba-on-primary: #FFFFFF;
 
-  --radius-card: 24px;
-  --radius-control: 9999px;
+  /* 5. Status Colors */
+  --ba-success: #166534;
+  --ba-success-bg: #E7F4EC;
+  --ba-warning: #854D0E;
+  --ba-warning-bg: #F8EED8;
+  --ba-info: #1D4ED8;
+  --ba-info-bg: #E8F0FC;
+  --ba-error: #B42318;
+  --ba-error-bg: #FBE7E5;
+
+  /* 6. Elevation (sangat halus — hierarki dibawa oleh surface + hairline) */
+  --shadow-xs: 0 1px 2px rgba(20, 20, 19, 0.04);
+  --shadow-overlay: 0 10px 28px rgba(20, 20, 19, 0.12);
+
+  /* 7. Legacy Semantic Aliases (agar komponen lama tetap selaras) */
+  --bg: var(--ba-canvas);
+  --background: var(--ba-canvas);
+  --surface: var(--ba-surface);
+  --surface-inset: var(--ba-inset);
+  --surface-muted: var(--ba-inset);
+  --border: var(--ba-border);
+  --border-subtle: var(--ba-border-subtle);
+  --border-strong: var(--ba-border-strong);
+  --text: var(--ba-ink);
+  --text-primary: var(--ba-ink);
+  --text-secondary: var(--ba-ink-secondary);
+  --text-muted: var(--ba-ink-muted);
+
+  --primary: var(--ba-primary);
+  --primary-text: var(--ba-primary-text);
+  --primary-hover: var(--ba-primary-text);
+  --primary-subtle: var(--ba-accent-soft);
+  --on-primary: var(--ba-on-primary);
+  --on-primary-subtle: var(--ba-primary-text);
+
+  --accent: var(--ba-accent);
+  --accent-tint-1: var(--ba-accent-soft);
+  --accent-tint-2: var(--ba-accent-soft-strong);
+  --accent-chart: var(--ba-accent);
+
+  --success: var(--ba-success);
+  --success-bg: var(--ba-success-bg);
+  --warning: var(--ba-warning);
+  --warning-bg: var(--ba-warning-bg);
+  --info: var(--ba-info);
+  --info-bg: var(--ba-info-bg);
+  --danger: var(--ba-error);
+  --danger-bg: var(--ba-error-bg);
+  --error: var(--ba-error);
+  --error-bg: var(--ba-error-bg);
+
+  --radius-card: 10px;
+  --radius-inset: 8px;
+  --radius-control: 8px;
   --radius-badge: 9999px;
   --shadow-popover: var(--shadow-overlay);
+}
+
+/* Siap pakai bila suatu saat dark mode ingin diaktifkan (toggle class "dark" di <html>) */
+.dark {
+  color-scheme: dark;
+  --ba-sidebar: #1B1B19;
+  --ba-canvas: #222220;
+  --ba-surface: #2A2A27;
+  --ba-inset: #252522;
+  --ba-border-subtle: #33332F;
+  --ba-border: #3D3D38;
+  --ba-border-strong: #585850;
+  --ba-ink: #EEEDE8;
+  --ba-ink-secondary: #CFCDC6;
+  --ba-ink-muted: #A19E95;
+  --ba-accent: #F47043;
+  --ba-primary: #E05A2B;
+  --ba-primary-text: #F79775;
+  --ba-accent-soft: #3B2821;
+  --ba-accent-soft-strong: #5C3729;
+  --ba-on-primary: #FFFFFF;
+  --ba-success: #6BBD85;
+  --ba-success-bg: #24362A;
+  --ba-warning: #D9A043;
+  --ba-warning-bg: #3D311E;
+  --ba-info: #7CB2E2;
+  --ba-info-bg: #24323F;
+  --ba-error: #E58C82;
+  --ba-error-bg: #3E2826;
 }
 
 *, *::before, *::after {
@@ -86,11 +178,11 @@ html {
 }
 
 body {
-  background-color: var(--color-canvas);
-  color: var(--color-ink);
+  background-color: var(--ba-canvas);
+  color: var(--ba-ink);
   font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 13.5px;
+  line-height: 1.45;
   margin: 0;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -98,32 +190,32 @@ body {
 
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-sans);
-  color: var(--color-ink);
+  color: var(--ba-ink);
   margin: 0;
 }
 
 .text-display {
-  font-size: 36px;
-  line-height: 44px;
-  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .text-h1 {
-  font-size: 28px;
-  line-height: 36px;
+  font-size: 22px;
+  line-height: 1.25;
   font-weight: 600;
 }
 
 .text-h2 {
-  font-size: 20px;
-  line-height: 28px;
+  font-size: 16px;
+  line-height: 1.35;
   font-weight: 600;
 }
 
 .text-h3 {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 1.4;
   font-weight: 600;
 }
 
@@ -136,22 +228,22 @@ h1, h2, h3, h4, .font-display {
   font-variant-numeric: tabular-nums;
 }
 
-/* Signature Component: PlateChip */
+/* Signature Component: PlateChip (compact & crisp) */
 .plate-chip,
 .text-plate {
   display: inline-flex;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 12px;
+  line-height: 16px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  background-color: #FFFFFF;
-  color: #111111;
-  border: 1px solid #111111;
-  border-left: 3px solid var(--color-accent);
-  border-radius: 12px;
-  padding: 3px 10px;
+  background-color: var(--ba-surface);
+  color: var(--ba-ink);
+  border: 1px solid var(--ba-ink);
+  border-left: 3px solid var(--ba-accent);
+  border-radius: var(--radius-plate);
+  padding: 2px 8px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
@@ -161,16 +253,16 @@ h1, h2, h3, h4, .font-display {
   display: inline-flex;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 15px;
+  line-height: 22px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  background-color: #FFFFFF;
-  color: #111111;
-  border: 1.5px solid #111111;
-  border-left: 4px solid var(--color-accent);
-  border-radius: 12px;
-  padding: 6px 14px;
+  background-color: var(--ba-surface);
+  color: var(--ba-ink);
+  border: 1.5px solid var(--ba-ink);
+  border-left: 4px solid var(--ba-accent);
+  border-radius: var(--radius-plate);
+  padding: 5px 12px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
@@ -178,58 +270,60 @@ h1, h2, h3, h4, .font-display {
 
 .plate-chip-old {
   opacity: 0.6;
-  border-left-color: var(--color-ink-muted);
+  border-left-color: var(--ba-ink-muted);
 }
 
-/* Cards & Insets */
+/* Cards & Insets (hairline flat style ala _ref) */
 .wc-card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background-color: var(--ba-surface);
+  border: 1px solid var(--ba-border);
   border-radius: var(--radius-card);
-  padding: 20px;
+  padding: 16px;
+  box-shadow: var(--shadow-xs);
 }
 
 @media (min-width: 640px) {
   .wc-card {
-    padding: 24px;
+    padding: 20px;
   }
 }
 
 .wc-card-hover:hover {
-  border-color: var(--color-border-strong);
+  border-color: var(--ba-border-strong);
 }
 
 .wc-card-selected {
-  border: 2px solid var(--color-primary) !important;
+  border: 1.5px solid var(--ba-primary) !important;
+  box-shadow: 0 0 0 3px var(--ba-accent-soft);
 }
 
 .wc-tile {
-  background-color: var(--color-surface-inset);
-  border: 1px solid var(--color-border);
+  background-color: var(--ba-inset);
+  border: 1px solid var(--ba-border-subtle);
   border-radius: var(--radius-inset);
-  padding: 16px;
+  padding: 12px 14px;
 }
 
-/* Controls */
+/* Controls (radius 8px disiplin) */
 .wc-input {
-  height: 44px;
-  padding: 8px 16px;
-  border-radius: 9999px;
-  border: 1px solid var(--color-border-strong);
-  background-color: var(--color-surface);
-  color: var(--color-ink);
+  height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--ba-border);
+  background-color: var(--ba-surface);
+  color: var(--ba-ink);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 20px;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
 .wc-input::placeholder {
-  color: var(--color-ink-muted);
+  color: var(--ba-ink-muted);
 }
 
 .wc-input:hover:not(:disabled) {
-  border-color: var(--color-ink);
+  border-color: var(--ba-border-strong);
 }
 
 .wc-input:focus,
@@ -239,77 +333,59 @@ textarea:focus-visible,
 button:focus-visible,
 a:focus-visible,
 [role="button"]:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--ba-primary);
   outline-offset: 2px;
 }
 
-.wc-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 20px;
-  border-radius: 9999px;
-  background-color: var(--color-primary);
-  color: #FFFFFF;
-  border: 1px solid var(--color-primary);
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
-  white-space: nowrap;
-  flex-shrink: 0;
-  cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-.wc-btn-primary:hover:not(:disabled) {
-  background-color: var(--color-primary-text);
-  border-color: var(--color-primary-text);
-}
-
-.wc-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 20px;
-  border-radius: 9999px;
-  background-color: var(--color-surface);
-  color: var(--color-ink);
-  border: 1px solid var(--color-border-strong);
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
-  white-space: nowrap;
-  flex-shrink: 0;
-  cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-.wc-btn-secondary:hover:not(:disabled) {
-  background-color: var(--color-surface-inset);
-  border-color: var(--color-ink);
-}
-
+.wc-btn-primary,
+.wc-btn-secondary,
 .wc-btn-danger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 20px;
-  border-radius: 9999px;
-  background-color: var(--color-error-bg);
-  color: var(--color-error);
-  border: 1px solid var(--color-error);
-  font-size: 14px;
-  line-height: 20px;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-control);
+  font-size: 13px;
+  line-height: 18px;
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.wc-btn-primary {
+  background-color: var(--ba-primary);
+  color: var(--ba-on-primary);
+  border: 1px solid var(--ba-primary);
+}
+
+.wc-btn-primary:hover:not(:disabled) {
+  background-color: var(--ba-primary-text);
+  border-color: var(--ba-primary-text);
+}
+
+.wc-btn-secondary {
+  background-color: var(--ba-surface);
+  color: var(--ba-ink);
+  border: 1px solid var(--ba-border);
+}
+
+.wc-btn-secondary:hover:not(:disabled) {
+  background-color: var(--ba-inset);
+  border-color: var(--ba-border-strong);
+}
+
+.wc-btn-danger {
+  background-color: var(--ba-error-bg);
+  color: var(--ba-error);
+  border: 1px solid color-mix(in oklab, var(--ba-error) 35%, transparent);
+}
+
+.wc-btn-danger:hover:not(:disabled) {
+  border-color: var(--ba-error);
 }
 
 .wc-btn-primary:disabled,
@@ -319,59 +395,57 @@ a:focus-visible,
   cursor: not-allowed;
 }
 
-/* Tables */
+/* Dense, Clean Operational Tables (ala _ref) */
 .wc-table {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
+  border-collapse: collapse;
   text-align: left;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 .wc-table thead th {
   position: sticky;
   top: 0;
   z-index: 1;
-  background-color: var(--color-surface-inset);
-  color: var(--color-ink-secondary);
-  font-size: 12px;
+  background-color: var(--ba-inset);
+  color: var(--ba-ink-muted);
+  font-size: 11px;
   line-height: 16px;
   font-weight: 600;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--color-border);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--ba-border);
   white-space: nowrap;
 }
 
-.wc-table thead th:first-child {
-  border-top-left-radius: var(--radius-inset);
-  border-bottom-left-radius: var(--radius-inset);
-}
-
-.wc-table thead th:last-child {
-  border-top-right-radius: var(--radius-inset);
-  border-bottom-right-radius: var(--radius-inset);
-}
-
 .wc-table tbody tr {
-  min-height: 56px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--ba-border-subtle);
   transition: background-color 120ms ease;
+  box-shadow: inset 2px 0 0 transparent;
 }
 
 .wc-table tbody tr:hover {
-  background-color: var(--color-accent-tint-1);
+  background-color: var(--ba-inset);
 }
 
 .wc-table tbody td {
-  padding: 14px 16px;
+  padding: 10px 14px;
   vertical-align: middle;
-  border-bottom: 1px solid var(--color-border);
+  color: var(--ba-ink);
 }
 
-.wc-table tbody tr:last-child td {
+.wc-table tbody tr:last-child {
   border-bottom: none;
 }
+
+/* Optional Left Status Accent Rail (inspired by _ref severity rail) */
+.row-rail-warning { box-shadow: inset 2px 0 0 var(--ba-warning) !important; }
+.row-rail-info { box-shadow: inset 2px 0 0 var(--ba-info) !important; }
+.row-rail-success { box-shadow: inset 2px 0 0 var(--ba-success) !important; }
+.row-rail-error { box-shadow: inset 2px 0 0 var(--ba-error) !important; }
+.row-rail-muted { box-shadow: inset 2px 0 0 var(--ba-border-strong) !important; }
 
 @media (min-width: 1024px) {
   .wc-row-action {
@@ -383,6 +457,25 @@ a:focus-visible,
   .wc-row-action:focus-visible {
     opacity: 1;
   }
+}
+
+/* Minimal Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ba-border);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ba-border-strong);
+  background-clip: content-box;
 }
 
 @media (prefers-reduced-motion: reduce) {

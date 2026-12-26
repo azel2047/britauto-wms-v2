@@ -49,7 +49,7 @@ export const WaitingRoomDisplayPage: React.FC = () => {
             </span>
             <Link
               to="/"
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full border border-[#8A8A8A] bg-white text-[14px] font-semibold text-[#111111] hover:bg-[#F3F2F0] transition-colors"
+              className="inline-flex items-center gap-2 h-9 px-3.5 rounded-[8px] border border-[var(--ba-border)] bg-[var(--ba-surface)] text-[13px] font-semibold text-[var(--ba-ink)] hover:bg-[var(--ba-inset)] transition-colors"
             >
               <ArrowLeft className="w-4 h-4 stroke-[2]" aria-hidden="true" />
               <span>Kembali</span>
@@ -58,19 +58,19 @@ export const WaitingRoomDisplayPage: React.FC = () => {
         </header>
 
         {items.length === 0 ? (
-          <div className="rounded-[24px] bg-white border border-[#E7E5E2] p-16 text-center text-[24px] font-semibold text-[#6B6B6B]">
+          <div className="rounded-[12px] bg-[var(--ba-surface)] border border-[var(--ba-border)] p-16 text-center text-[22px] font-semibold text-[var(--ba-ink-muted)]">
             Belum ada antrean servis aktif.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             {items.map(item => {
               const stepIdx = getProgressIndex(item.status);
               const isHighlighted = lastUpdatedId === item.id;
               return (
                 <div
                   key={item.id}
-                  className={`rounded-[24px] bg-white p-7 border transition-all flex flex-col justify-between gap-6 shadow-[0_4px_20px_rgba(17,17,17,0.04)] ${
-                    isHighlighted ? 'border-[#CC4317] ring-2 ring-[#CC4317]/20' : 'border-[#E7E5E2]'
+                  className={`rounded-[12px] bg-[var(--ba-surface)] p-6 border transition-all flex flex-col justify-between gap-5 shadow-[var(--shadow-xs)] ${
+                    isHighlighted ? 'border-[var(--ba-primary)] ring-2 ring-[var(--ba-accent-soft)]' : 'border-[var(--ba-border)]'
                   }`}
                 >
                   <div className="space-y-3">

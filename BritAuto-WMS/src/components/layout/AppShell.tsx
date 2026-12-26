@@ -23,6 +23,8 @@ import {
   Menu,
   X,
   WifiOff,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from 'lucide-react';
 import { useAuth } from '../../lib/auth';
 import { apiFetch } from '../../lib/api';
@@ -85,6 +87,28 @@ export function getHomeRouteForRole(role: Role): string {
   return '/';
 }
 
+const ROUTE_LABELS: Record<string, string> = {
+  '/': 'Beranda',
+  '/owner/mobile': 'Ringkasan Pemilik',
+  '/work-orders': 'Work Order',
+  '/work-orders/new': 'WO Baru',
+  '/assignments': 'Papan Penugasan',
+  '/my-jobs': 'Pekerjaan Saya',
+  '/vehicles': 'Kendaraan',
+  '/customers': 'Pelanggan',
+  '/parts': 'Suku Cadang',
+  '/opnames': 'Stock Opname',
+  '/invoices': 'Invoice',
+  '/complaints': 'Komplain & Garansi',
+  '/reminders': 'Pengingat Servis',
+  '/performance': 'Kinerja Teknisi',
+  '/reports': 'Laporan Bulanan',
+  '/expenses': 'Pengeluaran',
+  '/tools': 'Inventaris Alat',
+  '/master': 'Master & Pengguna',
+  '/audit-logs': 'Audit Log',
+};
+
 const DEMO_ACCOUNTS: { username: string; label: string; role: Role }[] = [
   { username: 'sari', label: 'Sari (SA)', role: 'SA' },
   { username: 'hasan', label: 'Hasan (KR)', role: 'KR' },
@@ -97,12 +121,22 @@ const DEMO_ACCOUNTS: { username: string; label: string; role: Role }[] = [
   { username: 'agus', label: 'Agus (PM)', role: 'PM' },
 ];
 
+const SIDEBAR_STORAGE_KEY = 'brit_auto_sidebar_open';
+
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, login, logout, showToast } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const queryClient = useQueryClient();
 
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(() => {
+    try {
+      const saved = window.localStorage.getItem(SIDEBAR_STORAGE_KEY);
+      return saved === null ? true : saved === 'true';
+    } catch {
+      return true;
+    }
+  });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [topSearch, setTopSearch] = useState('');
@@ -110,6 +144,18 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
   useRealtimeSse();
   const isOnline = useOnlineStatus();
+
+  const toggleSidebar = () => {
+    setSidebarOpen(prev => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(SIDEBAR_STORAGE_KEY, String(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -142,6 +188,16 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const isTechnician = user.role === 'TK';
   const isOwner = user.role === 'PM';
   const hasMobileBottomNav = isTechnician || isOwner;
+  const canOpenWaitingRoom =
+    user.role === 'SA' || user.role === 'KR' || user.role === 'AD' || user.role === 'PM';
+
+  const currentCrumb =
+    ROUTE_LABELS[location.pathname] ||
+    (location.pathname.startsWith('/work-orders/')
+      ? 'Detail Work Order'
+      : location.pathname.startsWith('/invoices/')
+      ? 'Detail Invoice'
+      : 'Halaman');
 
   const handleQuickSwitch = async (username: string) => {
     try {
@@ -172,18 +228,56 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   });
 
   return (
-    <div className="min-h-screen flex bg-[#F4F3F1] text-[#111111]">
-      {/* 88px Icon Rail Sidebar (desktop/tablet >=768px) */}
+    <div className="min-h-screen flex bg-[var(--ba-canvas)] text-[var(--ba-ink)]">
+      {/* Collapsible Sidebar (ala _ref, sunken plane) */}
       <aside
         aria-label="Navigasi Utama"
-        className="hidden md:flex flex-col w-[88px] shrink-0 bg-white border-r border-[#E7E5E2] sticky top-0 h-screen z-30 no-print select-none items-center py-5 justify-between"
+        className={`hidden md:flex flex-col shrink-0 bg-[var(--ba-sidebar)] border-r border-[var(--ba-border)] sticky top-0 h-screen z-30 no-print select-none transition-[width] duration-200 ${
+          sidebarOpen ? 'w-[228px]' : 'w-[60px]'
+        }`}
       >
-        <div className="flex flex-col items-center gap-6 w-full">
-          <NavLink to="/" title="Brit Auto" aria-label="Beranda Brit Auto">
-            <BritLogo size={36} showText={false} />
+        {/* Brand header */}
+        <div
+          className={`h-12 border-b border-[var(--ba-border-subtle)] flex items-center shrink-0 ${
+            sidebarOpen ? 'px-3.5 justify-between' : 'px-2 justify-center'
+          }`}
+        >
+          <NavLink
+            to="/"
+            title="Brit Auto WMS"
+            aria-label="Beranda Brit Auto"
+            className="min-w-0"
+          >
+            <BritLogo
+              size={28}
+              showText={sidebarOpen}
+              subtitle={sidebarOpen ? 'Workshop WMS' : undefined}
+            />
           </NavLink>
+          {sidebarOpen && (
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              title="Perkecil sidebar"
+              aria-label="Perkecil sidebar"
+              className="w-7 h-7 rounded-[6px] flex items-center justify-center text-[var(--ba-ink-muted)] hover:text-[var(--ba-ink)] hover:bg-black/5 cursor-pointer shrink-0"
+            >
+              <PanelLeftClose className="w-4 h-4 stroke-[1.8]" aria-hidden="true" />
+            </button>
+          )}
+        </div>
 
-          <nav className="flex flex-col items-center gap-3 w-full px-2" aria-label="Menu Peran">
+        {/* Navigation links */}
+        <nav
+          className="flex-1 overflow-y-auto px-2 py-3 space-y-4"
+          aria-label="Menu Peran"
+        >
+          <div className="space-y-0.5">
+            {sidebarOpen && (
+              <div className="px-2.5 pb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[var(--ba-ink-muted)]">
+                Operasional
+              </div>
+            )}
             {visibleNav.map(item => {
               const Icon = item.icon;
               return (
@@ -194,66 +288,87 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   title={item.label}
                   aria-label={item.label}
                   className={({ isActive }) =>
-                    `flex flex-col items-center justify-center gap-1 w-16 h-14 rounded-[16px] transition-all group ${
+                    `flex items-center gap-2.5 rounded-[8px] text-[13px] font-medium transition-colors ${
+                      sidebarOpen ? 'h-8.5 px-2.5' : 'h-9 w-9 mx-auto justify-center'
+                    } ${
                       isActive
-                        ? 'text-[#CC4317]'
-                        : 'text-[#6B6B6B] hover:text-[#111111] hover:bg-[#F3F2F0]'
+                        ? 'bg-[var(--ba-accent-soft)] text-[var(--ba-primary-text)] font-semibold'
+                        : 'text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] hover:bg-black/[0.04]'
                     }`
                   }
                 >
-                  {({ isActive }) => (
-                    <>
-                      <div
-                        className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${
-                          isActive
-                            ? 'bg-[#F25C2A] text-white shadow-sm'
-                            : 'bg-transparent text-inherit'
-                        }`}
-                      >
-                        <Icon className="w-4 h-4 stroke-[2]" aria-hidden="true" />
-                      </div>
-                      <span className="text-[11px] font-semibold tracking-tight text-center truncate max-w-full leading-none">
-                        {item.label}
-                      </span>
-                    </>
-                  )}
+                  <Icon className="w-4 h-4 stroke-[1.9] shrink-0" aria-hidden="true" />
+                  {sidebarOpen && <span className="truncate">{item.label}</span>}
                 </NavLink>
               );
             })}
+          </div>
 
-            {(user.role === 'SA' || user.role === 'KR' || user.role === 'AD' || user.role === 'PM') && (
+          {canOpenWaitingRoom && (
+            <div className="space-y-0.5 pt-2 border-t border-[var(--ba-border-subtle)]">
+              {sidebarOpen && (
+                <div className="px-2.5 pb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[var(--ba-ink-muted)]">
+                  Publik
+                </div>
+              )}
               <NavLink
                 to="/waiting-room"
-                title="Layar Tunggu"
-                aria-label="Layar Tunggu"
-                className="flex flex-col items-center justify-center gap-1 w-16 h-14 rounded-[16px] text-[#6B6B6B] hover:text-[#111111] hover:bg-[#F3F2F0] transition-all"
+                title="Layar Ruang Tunggu"
+                aria-label="Layar Ruang Tunggu"
+                className={`flex items-center gap-2.5 rounded-[8px] text-[13px] font-medium text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] hover:bg-black/[0.04] transition-colors ${
+                  sidebarOpen ? 'h-8.5 px-2.5' : 'h-9 w-9 mx-auto justify-center'
+                }`}
               >
-                <div className="w-9 h-9 rounded-full flex items-center justify-center">
-                  <Tv className="w-4 h-4 stroke-[2]" aria-hidden="true" />
-                </div>
-                <span className="text-[11px] font-semibold tracking-tight text-center truncate max-w-full leading-none">
-                  Layar
-                </span>
+                <Tv className="w-4 h-4 stroke-[1.9] shrink-0" aria-hidden="true" />
+                {sidebarOpen && <span className="truncate">Layar Tunggu</span>}
               </NavLink>
-            )}
-          </nav>
-        </div>
+            </div>
+          )}
+        </nav>
 
-        {/* Bottom Rail Actions: Role Switch & Logout */}
-        <div className="flex flex-col items-center gap-3 w-full px-2 pt-3 border-t border-[#E7E5E2]">
-          <select
-            id="sidebar-role-switch"
-            aria-label="Ganti Peran Demo"
-            value={user.username}
-            onChange={e => handleQuickSwitch(e.target.value)}
-            className="w-16 h-7 rounded-full bg-[#F3F2F0] text-[#111111] text-[11px] font-bold px-1 text-center border-none cursor-pointer"
-          >
-            {DEMO_ACCOUNTS.map(acc => (
-              <option key={acc.username} value={acc.username}>
-                {acc.role}
-              </option>
-            ))}
-          </select>
+        {/* Bottom sidebar controls */}
+        <div className="p-2 border-t border-[var(--ba-border-subtle)] space-y-1.5">
+          {!sidebarOpen && (
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              title="Perlebar sidebar"
+              aria-label="Perlebar sidebar"
+              className="w-9 h-8 mx-auto rounded-[6px] flex items-center justify-center text-[var(--ba-ink-muted)] hover:text-[var(--ba-ink)] hover:bg-black/5 cursor-pointer"
+            >
+              <PanelLeftOpen className="w-4 h-4 stroke-[1.8]" aria-hidden="true" />
+            </button>
+          )}
+
+          {sidebarOpen ? (
+            <select
+              id="sidebar-role-switch"
+              aria-label="Ganti Peran Demo"
+              value={user.username}
+              onChange={e => handleQuickSwitch(e.target.value)}
+              className="w-full h-8 rounded-[6px] bg-[var(--ba-surface)] border border-[var(--ba-border)] text-[var(--ba-ink)] text-[12px] font-medium px-2 cursor-pointer"
+            >
+              {DEMO_ACCOUNTS.map(acc => (
+                <option key={acc.username} value={acc.username}>
+                  Demo: {acc.label}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <select
+              id="sidebar-role-switch"
+              aria-label="Ganti Peran Demo"
+              value={user.username}
+              onChange={e => handleQuickSwitch(e.target.value)}
+              className="w-10 mx-auto block h-7 rounded-[6px] bg-[var(--ba-surface)] border border-[var(--ba-border)] text-[var(--ba-ink)] text-[10.5px] font-bold text-center cursor-pointer"
+            >
+              {DEMO_ACCOUNTS.map(acc => (
+                <option key={acc.username} value={acc.username}>
+                  {acc.role}
+                </option>
+              ))}
+            </select>
+          )}
 
           <button
             type="button"
@@ -263,34 +378,44 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             }}
             title="Keluar"
             aria-label="Keluar"
-            className="w-10 h-10 rounded-full flex items-center justify-center text-[#6B6B6B] hover:text-[#B42318] hover:bg-[#FCE8E6] transition-colors cursor-pointer"
+            className={`w-full rounded-[8px] flex items-center gap-2 text-[12.5px] font-medium text-[var(--ba-ink-secondary)] hover:text-[var(--ba-error)] hover:bg-[var(--ba-error-bg)] transition-colors cursor-pointer ${
+              sidebarOpen ? 'h-8 px-2.5' : 'h-8 w-9 mx-auto justify-center'
+            }`}
           >
-            <LogOut className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+            <LogOut className="w-4 h-4 stroke-[1.9] shrink-0" aria-hidden="true" />
+            {sidebarOpen && <span>Keluar</span>}
           </button>
         </div>
       </aside>
 
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Topbar: Logo (mobile) / Search Pill / Date Chip / Notif / Avatar */}
-        <header className="h-16 bg-[#F4F3F1] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20 no-print">
-          <div className="flex items-center gap-3 min-w-0 flex-1">
+        {/* Compact Topbar (h-12, crisp hairline border ala _ref) */}
+        <header className="h-12 bg-[var(--ba-surface)] border-b border-[var(--ba-border)] px-4 sm:px-5 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20 no-print">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
             {!isTechnician && (
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Buka menu"
-                className="md:hidden w-10 h-10 rounded-full flex items-center justify-center text-[#111111] hover:bg-white shrink-0 cursor-pointer"
+                className="md:hidden w-8 h-8 rounded-[6px] flex items-center justify-center text-[var(--ba-ink)] hover:bg-[var(--ba-inset)] shrink-0 cursor-pointer"
               >
-                <Menu className="w-5 h-5 stroke-[2]" aria-hidden="true" />
+                <Menu className="w-4.5 h-4.5 stroke-[2]" aria-hidden="true" />
               </button>
             )}
 
             <div className="md:hidden">
-              <BritLogo size={30} showText={false} />
+              <BritLogo size={26} showText={false} />
             </div>
 
-            <div className="w-full max-w-md hidden sm:block">
+            {/* Breadcrumb context */}
+            <div className="hidden lg:flex items-center gap-1.5 text-[12.5px] text-[var(--ba-ink-muted)] shrink-0 pr-3 border-r border-[var(--ba-border-subtle)]">
+              <span className="font-medium">Brit Auto</span>
+              <span>/</span>
+              <span className="font-semibold text-[var(--ba-ink)]">{currentCrumb}</span>
+            </div>
+
+            <div className="w-full max-w-sm hidden sm:block">
               <SearchPill
                 value={topSearch}
                 onChange={setTopSearch}
@@ -300,12 +425,12 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
-            {/* Date Chip */}
-            <div className="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E7E5E2] text-[13px] font-semibold text-[#111111]">
-              <span className="w-2 h-2 rounded-full bg-[#F25C2A]" />
-              <span>{todayStr}</span>
-            </div>
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Compact date */}
+            <span className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[var(--ba-inset)] text-[11.5px] font-medium text-[var(--ba-ink-secondary)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--ba-accent)]" />
+              {todayStr}
+            </span>
 
             {/* Notification Bell */}
             <div className="relative">
@@ -314,11 +439,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 onClick={() => setNotifOpen(o => !o)}
                 aria-label={`Notifikasi (${unreadCount} belum dibaca)`}
                 aria-expanded={notifOpen}
-                className="relative w-10 h-10 rounded-full bg-white border border-[#E7E5E2] flex items-center justify-center text-[#111111] hover:bg-[#F3F2F0] transition-colors cursor-pointer"
+                className="relative w-8 h-8 rounded-[8px] border border-transparent hover:border-[var(--ba-border)] hover:bg-[var(--ba-inset)] flex items-center justify-center text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] transition-colors cursor-pointer"
               >
-                <Bell className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+                <Bell className="w-4 h-4 stroke-[1.9]" aria-hidden="true" />
                 {unreadCount > 0 && (
-                  <span className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-[#F25C2A] ring-2 ring-white" />
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[var(--ba-accent)] ring-2 ring-[var(--ba-surface)]" />
                 )}
               </button>
 
@@ -326,30 +451,30 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 <div
                   role="region"
                   aria-label="Notifikasi"
-                  className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-sm bg-white border border-[#E7E5E2] rounded-[24px] shadow-[0_12px_32px_rgba(17,17,17,0.12)] z-50 overflow-hidden"
+                  className="absolute right-0 mt-1.5 w-[calc(100vw-2rem)] max-w-sm bg-[var(--ba-surface)] border border-[var(--ba-border)] rounded-[10px] shadow-[var(--shadow-overlay)] z-50 overflow-hidden"
                 >
-                  <div className="px-5 py-3.5 border-b border-[#E7E5E2] flex items-center justify-between">
-                    <span className="font-bold text-[14px] text-[#111111]">Notifikasi</span>
-                    <span className="text-[12px] font-medium text-[#6B6B6B] tabular-nums">
+                  <div className="px-4 py-2.5 border-b border-[var(--ba-border-subtle)] flex items-center justify-between">
+                    <span className="font-semibold text-[13px] text-[var(--ba-ink)]">Notifikasi</span>
+                    <span className="text-[11.5px] font-medium text-[var(--ba-ink-muted)] tabular-nums">
                       {unreadCount} baru
                     </span>
                   </div>
-                  <div className="max-h-72 overflow-y-auto divide-y divide-[#E7E5E2]">
+                  <div className="max-h-72 overflow-y-auto divide-y divide-[var(--ba-border-subtle)]">
                     {safeNotifications.length === 0 ? (
-                      <div className="p-6 text-center text-[13px] text-[#6B6B6B]">
+                      <div className="p-6 text-center text-[12.5px] text-[var(--ba-ink-muted)]">
                         Tidak ada notifikasi.
                       </div>
                     ) : (
                       safeNotifications.map((n: any) => (
                         <div
                           key={n.id}
-                          className={`p-3.5 text-[13px] flex items-start justify-between gap-3 ${
-                            !n.read_at ? 'bg-[#FDE6DD]/40' : ''
+                          className={`p-3 text-[12.5px] flex items-start justify-between gap-3 ${
+                            !n.read_at ? 'bg-[var(--ba-accent-soft)]/45' : ''
                           }`}
                         >
-                          <div className="space-y-1">
-                            <p className="font-medium text-[#111111]">{n.message}</p>
-                            <p className="text-[11px] text-[#6B6B6B] tabular-nums">
+                          <div className="space-y-0.5 min-w-0">
+                            <p className="font-medium text-[var(--ba-ink)]">{n.message}</p>
+                            <p className="text-[11px] text-[var(--ba-ink-muted)] tabular-nums">
                               {formatDateTimeId(n.created_at)}
                             </p>
                           </div>
@@ -357,7 +482,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                             <button
                               type="button"
                               onClick={() => markReadMutation.mutate(n.id)}
-                              className="text-[12px] font-semibold text-[#CC4317] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                              className="text-[11.5px] font-semibold text-[var(--ba-primary-text)] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                             >
                               Tandai
                             </button>
@@ -370,16 +495,16 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               )}
             </div>
 
-            {/* User Pill / Avatar */}
-            <div className="flex items-center gap-2 pl-2 border-l border-[#E7E5E2]">
-              <div className="w-9 h-9 rounded-full bg-[#111111] text-white flex items-center justify-center font-bold text-[13px]">
+            {/* User Avatar */}
+            <div className="flex items-center gap-2 pl-2 border-l border-[var(--ba-border-subtle)]">
+              <div className="w-7 h-7 rounded-[6px] bg-[var(--ba-ink)] text-[var(--ba-surface)] flex items-center justify-center font-bold text-[12px]">
                 {user.name.charAt(0).toUpperCase()}
               </div>
-              <div className="hidden sm:flex flex-col text-left">
-                <span className="text-[13px] font-bold text-[#111111] leading-none truncate max-w-[120px]">
+              <div className="hidden sm:flex flex-col text-left leading-tight">
+                <span className="text-[12.5px] font-semibold text-[var(--ba-ink)] truncate max-w-[120px]">
                   {user.name}
                 </span>
-                <span className="text-[11px] font-medium text-[#6B6B6B] mt-0.5 leading-none">
+                <span className="text-[10.5px] text-[var(--ba-ink-muted)]">
                   {ROLE_LABELS[user.role]}
                 </span>
               </div>
@@ -387,10 +512,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           </div>
         </header>
 
-        {/* Content area: max-width 1440px */}
+        {/* Main Workspace Canvas */}
         <main
-          className={`flex-1 w-full max-w-[1440px] mx-auto p-4 sm:p-6 lg:p-8 overflow-x-hidden ${
-            hasMobileBottomNav ? 'pb-24 md:pb-8' : 'pb-10'
+          className={`flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-5 lg:px-6 py-4 sm:py-5 overflow-x-hidden ${
+            hasMobileBottomNav ? 'pb-24 md:pb-6' : 'pb-8'
           }`}
         >
           {children}
@@ -405,21 +530,21 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           aria-modal="true"
           aria-label="Menu Navigasi"
         >
-          <div className="fixed inset-0 bg-[#111111]/40 backdrop-blur-xs" onClick={() => setMobileMenuOpen(false)} />
-          <div className="relative w-72 max-w-[85vw] bg-white text-[#111111] flex flex-col h-full z-10 shadow-2xl">
-            <div className="h-16 px-5 flex items-center justify-between border-b border-[#E7E5E2]">
-              <BritLogo size={32} showText={true} />
+          <div className="fixed inset-0 bg-black/35 backdrop-blur-[2px]" onClick={() => setMobileMenuOpen(false)} />
+          <div className="relative w-64 max-w-[82vw] bg-[var(--ba-sidebar)] text-[var(--ba-ink)] flex flex-col h-full z-10 border-r border-[var(--ba-border)] shadow-xl">
+            <div className="h-12 px-4 flex items-center justify-between border-b border-[var(--ba-border-subtle)]">
+              <BritLogo size={26} showText={true} subtitle="Workshop WMS" />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Tutup menu"
-                className="w-9 h-9 rounded-full flex items-center justify-center text-[#6B6B6B] hover:text-[#111111] hover:bg-[#F3F2F0] cursor-pointer"
+                className="w-8 h-8 rounded-[6px] flex items-center justify-center text-[var(--ba-ink-muted)] hover:text-[var(--ba-ink)] hover:bg-black/5 cursor-pointer"
               >
-                <X className="w-5 h-5 stroke-[2]" aria-hidden="true" />
+                <X className="w-4 h-4 stroke-[2]" aria-hidden="true" />
               </button>
             </div>
 
-            <nav className="flex-1 overflow-y-auto p-4 space-y-1.5" aria-label="Menu Mobile">
+            <nav className="flex-1 overflow-y-auto p-3 space-y-0.5" aria-label="Menu Mobile">
               {visibleNav.map(item => {
                 const Icon = item.icon;
                 return (
@@ -429,24 +554,24 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                     end={item.to === '/'}
                     onClick={() => setMobileMenuOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center gap-3.5 h-11 px-4 rounded-full text-[14px] font-semibold transition-colors ${
+                      `flex items-center gap-2.5 h-9 px-3 rounded-[8px] text-[13px] font-medium transition-colors ${
                         isActive
-                          ? 'bg-[#F25C2A] text-white shadow-sm'
-                          : 'text-[#5B5B5B] hover:text-[#111111] hover:bg-[#F3F2F0]'
+                          ? 'bg-[var(--ba-accent-soft)] text-[var(--ba-primary-text)] font-semibold'
+                          : 'text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] hover:bg-black/[0.04]'
                       }`
                     }
                   >
-                    <Icon className="w-4 h-4 stroke-[2] shrink-0" aria-hidden="true" />
+                    <Icon className="w-4 h-4 stroke-[1.9] shrink-0" aria-hidden="true" />
                     <span>{item.label}</span>
                   </NavLink>
                 );
               })}
             </nav>
 
-            <div className="p-4 border-t border-[#E7E5E2] space-y-3">
+            <div className="p-3 border-t border-[var(--ba-border-subtle)] space-y-2.5">
               <div className="px-1">
-                <div className="text-[14px] font-bold text-[#111111]">{user.name}</div>
-                <div className="text-[12px] font-medium text-[#6B6B6B]">{ROLE_LABELS[user.role]}</div>
+                <div className="text-[13px] font-semibold text-[var(--ba-ink)]">{user.name}</div>
+                <div className="text-[11.5px] text-[var(--ba-ink-muted)]">{ROLE_LABELS[user.role]}</div>
               </div>
               <select
                 aria-label="Ganti Peran Demo"
@@ -455,7 +580,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   setMobileMenuOpen(false);
                   handleQuickSwitch(e.target.value);
                 }}
-                className="w-full h-10 px-3 rounded-full bg-[#F3F2F0] text-[#111111] text-[13px] font-semibold border-none"
+                className="w-full h-9 px-2.5 rounded-[8px] bg-[var(--ba-surface)] border border-[var(--ba-border)] text-[var(--ba-ink)] text-[12.5px] font-medium"
               >
                 {DEMO_ACCOUNTS.map(acc => (
                   <option key={acc.username} value={acc.username}>
@@ -470,7 +595,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   await logout();
                   navigate('/login');
                 }}
-                className="w-full h-10 flex items-center justify-center gap-2 rounded-full text-[13px] font-semibold text-[#B42318] bg-[#FCE8E6] cursor-pointer"
+                className="w-full h-9 flex items-center justify-center gap-2 rounded-[8px] text-[12.5px] font-semibold text-[var(--ba-error)] bg-[var(--ba-error-bg)] cursor-pointer"
               >
                 <LogOut className="w-4 h-4 stroke-[2]" aria-hidden="true" />
                 <span>Keluar</span>
@@ -484,7 +609,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       {hasMobileBottomNav && (
         <nav
           aria-label="Navigasi Bawah"
-          className={`md:hidden fixed bottom-0 inset-x-0 h-16 bg-white border-t border-[#E7E5E2] grid z-40 no-print ${
+          className={`md:hidden fixed bottom-0 inset-x-0 h-16 bg-[var(--ba-surface)] border-t border-[var(--ba-border)] grid z-40 no-print ${
             isTechnician ? 'grid-cols-3' : 'grid-cols-4'
           }`}
         >
@@ -497,11 +622,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 end={item.to === '/'}
                 className={({ isActive }) =>
                   `flex flex-col items-center justify-center gap-1 min-h-[44px] px-1 text-[11px] font-semibold transition-colors ${
-                    isActive ? 'text-[#CC4317]' : 'text-[#6B6B6B]'
+                    isActive ? 'text-[var(--ba-primary-text)]' : 'text-[var(--ba-ink-muted)]'
                   }`
                 }
               >
-                <Icon className="w-5 h-5 stroke-[2]" aria-hidden="true" />
+                <Icon className="w-5 h-5 stroke-[1.9]" aria-hidden="true" />
                 <span className="truncate max-w-full">{item.label}</span>
               </NavLink>
             );
@@ -513,9 +638,9 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 await logout();
                 navigate('/login');
               }}
-              className="flex flex-col items-center justify-center gap-1 min-h-[44px] px-1 text-[11px] font-semibold text-[#6B6B6B] cursor-pointer"
+              className="flex flex-col items-center justify-center gap-1 min-h-[44px] px-1 text-[11px] font-semibold text-[var(--ba-ink-muted)] cursor-pointer"
             >
-              <LogOut className="w-5 h-5 stroke-[2]" aria-hidden="true" />
+              <LogOut className="w-5 h-5 stroke-[1.9]" aria-hidden="true" />
               <span>Keluar</span>
             </button>
           )}
@@ -526,9 +651,9 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       {!isOnline && (
         <div
           role="status"
-          className="fixed bottom-20 md:bottom-6 left-6 z-50 flex items-center gap-2 rounded-full bg-[#FBF0D9] text-[#854D0E] border border-[#E7E5E2] px-4 py-2 text-[12px] font-bold shadow-md no-print"
+          className="fixed bottom-20 md:bottom-5 left-5 z-50 flex items-center gap-2 rounded-[8px] bg-[var(--ba-warning-bg)] text-[var(--ba-warning)] border border-[var(--ba-border)] px-3.5 py-2 text-[12px] font-semibold shadow-sm no-print"
         >
-          <WifiOff className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+          <WifiOff className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
           <span>Mode Offline</span>
         </div>
       )}

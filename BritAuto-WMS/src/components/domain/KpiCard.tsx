@@ -1,5 +1,4 @@
 import React from 'react';
-import { IconCircleButton } from '../ui/Button';
 
 export interface KpiCardProps {
   label: string;
@@ -23,47 +22,56 @@ export const KpiCard: React.FC<KpiCardProps> = ({
   onNavigate,
   className = '',
 }) => {
+  const interactive = Boolean(onNavigate);
+
   return (
     <div
-      className={`rounded-[24px] bg-white border border-[#E7E5E2] p-5 sm:p-6 flex flex-col justify-between transition-all relative ${className}`}
+      onClick={onNavigate}
+      role={interactive ? 'button' : undefined}
+      tabIndex={interactive ? 0 : undefined}
+      onKeyDown={
+        interactive
+          ? e => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onNavigate?.();
+              }
+            }
+          : undefined
+      }
+      className={`rounded-[10px] bg-[var(--ba-surface)] border border-[var(--ba-border)] p-4 flex items-start justify-between gap-3 transition-colors shadow-[var(--shadow-xs)] ${
+        interactive ? 'cursor-pointer hover:border-[var(--ba-border-strong)] hover:bg-[var(--ba-inset)]/35' : ''
+      } ${className}`}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          {Icon && (
-            <div className="w-9 h-9 rounded-[12px] bg-[#F3F2F0] flex items-center justify-center text-[#111111] shrink-0">
-              <Icon className="w-5 h-5 stroke-[1.8]" aria-hidden="true" />
-            </div>
-          )}
-          <span className="text-[14px] font-semibold text-[#5B5B5B]">{label}</span>
+      <div className="min-w-0 flex-1">
+        <span className="text-[12px] font-medium text-[var(--ba-ink-secondary)] block truncate">
+          {label}
+        </span>
+        <div className="text-[24px] sm:text-[26px] font-bold text-[var(--ba-ink)] leading-tight tracking-tight tabular-nums mt-1">
+          {value}
         </div>
-        {onNavigate && (
-          <IconCircleButton
-            size={36}
-            ariaLabel={`Lihat daftar ${label}`}
-            onClick={onNavigate}
-          />
+        {(delta || caption) && (
+          <div className="flex items-center flex-wrap gap-1.5 mt-1.5">
+            {delta && (
+              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-[4px] bg-[var(--ba-inset)] text-[var(--ba-ink)] font-mono text-[10.5px] font-semibold tabular-nums">
+                <span>{delta.trend === 'up' ? '↗' : delta.trend === 'down' ? '↘' : '→'}</span>
+                <span>{delta.text}</span>
+              </span>
+            )}
+            {caption && (
+              <span className="text-[11.5px] text-[var(--ba-ink-muted)] truncate">
+                {caption}
+              </span>
+            )}
+          </div>
         )}
       </div>
 
-      <div className="mt-4">
-        <div className="text-[32px] sm:text-[36px] font-bold text-[#111111] font-sans tracking-tight tabular-nums">
-          {value}
+      {Icon && (
+        <div className="w-9 h-9 rounded-[8px] bg-[var(--ba-accent-soft)] text-[var(--ba-primary)] flex items-center justify-center shrink-0">
+          <Icon className="w-4.5 h-4.5 stroke-[1.9]" aria-hidden="true" />
         </div>
-
-        <div className="flex items-center flex-wrap gap-2 mt-2">
-          {delta && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#111111] text-white font-mono text-[11px] font-semibold tabular-nums">
-              <span>{delta.trend === 'up' ? '↗' : delta.trend === 'down' ? '↘' : '→'}</span>
-              <span>{delta.text}</span>
-            </span>
-          )}
-          {caption && (
-            <span className="text-[12px] font-medium text-[#6B6B6B] truncate">
-              {caption}
-            </span>
-          )}
-        </div>
-      </div>
+      )}
     </div>
   );
 };
