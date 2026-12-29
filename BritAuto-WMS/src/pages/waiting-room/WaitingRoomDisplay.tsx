@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
@@ -17,6 +17,7 @@ function getProgressIndex(status: string): number {
 }
 
 export const WaitingRoomDisplayPage: React.FC = () => {
+  const navigate = useNavigate();
   const { lastUpdatedId } = useRealtimeSse();
 
   const { data } = useQuery<{ updatedAt: string; items: any[] }>({
@@ -47,13 +48,14 @@ export const WaitingRoomDisplayPage: React.FC = () => {
             <span className="font-mono text-[16px] text-[var(--ba-ink-secondary)] tabular-nums">
               {data?.updatedAt ? formatDateTimeId(data.updatedAt) : '-'}
             </span>
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 h-9 px-3.5 rounded-[8px] border border-[var(--ba-border)] bg-[var(--ba-surface)] text-[13px] font-semibold text-[var(--ba-ink)] hover:bg-[var(--ba-inset)] transition-colors"
+            <button
+              type="button"
+              onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
+              className="inline-flex items-center gap-2 h-9 px-3.5 rounded-[8px] border border-[var(--ba-border)] bg-[var(--ba-surface)] text-[13px] font-semibold text-[var(--ba-ink)] hover:bg-[var(--ba-inset)] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4 stroke-[2]" aria-hidden="true" />
               <span>Kembali</span>
-            </Link>
+            </button>
           </div>
         </header>
 

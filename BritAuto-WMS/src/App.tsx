@@ -1,5 +1,5 @@
-import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, useAuth } from './lib/auth';
 import { AppShell } from './components/layout/AppShell';
@@ -112,25 +112,19 @@ function ProtectedLayout() {
   );
 }
 
-function HomeRoute() {
-  const { user, loading } = useAuth();
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[var(--ba-canvas)] text-[var(--ba-ink)] text-[13px] font-medium">
-        Memuat Brit Auto WMS...
-      </div>
-    );
-  }
-  if (!user) {
-    return <LandingPage />;
-  }
-  return (
-    <AppShell>
-      <Suspense fallback={<RouteFallback />}>
-        <DashboardPage />
-      </Suspense>
-    </AppShell>
-  );
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [pathname, hash]);
+  return null;
 }
 
 export default function App() {
@@ -138,13 +132,15 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <BrowserRouter>
+          <ScrollManager />
           <Suspense fallback={<RouteFallback />}>
             <Routes>
-              <Route path="/" element={<HomeRoute />} />
+              <Route path="/" element={<LandingPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/waiting-room" element={<WaitingRoomDisplayPage />} />
 
               <Route element={<ProtectedLayout />}>
+                <Route path="/dashboard" element={<DashboardPage />} />
                 <Route path="/owner/mobile" element={<OwnerMobileHomePage />} />
 
                 <Route path="/work-orders" element={<WorkOrderListPage />} />

@@ -109,7 +109,7 @@ export const SearchPill: React.FC<{
         onChange={e => onChange(e.target.value)}
         aria-label={ariaLabel}
         placeholder={placeholder}
-        className="w-full h-8 pl-8.5 pr-12 rounded-[8px] border border-[var(--ba-border)] bg-[var(--ba-inset)] focus:bg-[var(--ba-surface)] text-[13px] text-[var(--ba-ink)] placeholder:text-[var(--ba-ink-muted)] transition-colors hover:border-[var(--ba-border-strong)] focus:border-[var(--ba-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ba-primary)]/15"
+        className="w-full h-8 pl-9 pr-12 rounded-[8px] border border-[var(--ba-border)] bg-[var(--ba-inset)] focus:bg-[var(--ba-surface)] text-[13px] text-[var(--ba-ink)] placeholder:text-[var(--ba-ink-muted)] transition-colors hover:border-[var(--ba-border-strong)] focus:border-[var(--ba-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ba-primary)]/15"
       />
       <kbd className="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded bg-[var(--ba-surface)] border border-[var(--ba-border)] text-[10px] font-mono text-[var(--ba-ink-muted)] absolute right-2 pointer-events-none">
         ⌘K

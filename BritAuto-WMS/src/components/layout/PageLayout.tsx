@@ -1,4 +1,5 @@
 import React from 'react';
+import { Reveal } from '../ui/Reveal';
 
 export interface PageLayoutProps {
   title: string;
@@ -47,7 +48,9 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
       {toolbar && <div className="no-print">{toolbar}</div>}
 
       {/* Main Content */}
-      <div>{children}</div>
+      <Reveal direction="up" delay={30}>
+        {children}
+      </Reveal>
 
       {/* Sticky Form Action Bar */}
       {stickyFooter && (

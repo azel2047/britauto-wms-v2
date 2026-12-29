@@ -5,6 +5,7 @@ import {
   Home,
   ClipboardList,
   Car,
+  Users,
   UserCheck,
   Wrench,
   Package,
@@ -33,6 +34,7 @@ import { useRealtimeSse } from '../../lib/sse';
 import { useOnlineStatus } from '../../lib/usePWAInstall';
 import { BritLogo } from '../domain/BritLogo';
 import { SearchPill } from '../ui/Field';
+import { CommandPalette } from '../ui/CommandPalette';
 import type { Role } from '../../../server/domain/src/auth';
 
 export interface RoleNavItem {
@@ -43,15 +45,16 @@ export interface RoleNavItem {
 
 export const ROLE_NAVIGATION: Record<Role, RoleNavItem[]> = {
   SA: [
-    { to: '/', label: 'Beranda', icon: Home },
+    { to: '/dashboard', label: 'Beranda', icon: Home },
     { to: '/work-orders', label: 'Work Order', icon: ClipboardList },
     { to: '/vehicles', label: 'Kendaraan', icon: Car },
+    { to: '/customers', label: 'Pelanggan', icon: Users },
     { to: '/invoices', label: 'Invoice', icon: FileText },
     { to: '/reminders', label: 'Pengingat', icon: BellRing },
     { to: '/complaints', label: 'Komplain', icon: ShieldAlert },
   ],
   KR: [
-    { to: '/', label: 'Beranda', icon: Home },
+    { to: '/dashboard', label: 'Beranda', icon: Home },
     { to: '/assignments', label: 'Tugaskan', icon: UserCheck },
     { to: '/work-orders', label: 'Work Order', icon: ClipboardList },
     { to: '/tools', label: 'Alat', icon: Hammer },
@@ -61,21 +64,24 @@ export const ROLE_NAVIGATION: Record<Role, RoleNavItem[]> = {
     { to: '/tools', label: 'Alat', icon: Hammer },
   ],
   SP: [
-    { to: '/', label: 'Beranda', icon: Home },
+    { to: '/dashboard', label: 'Beranda', icon: Home },
     { to: '/work-orders', label: 'Pakai Part', icon: ClipboardList },
     { to: '/parts', label: 'Stok', icon: Package },
     { to: '/opnames', label: 'Opname', icon: ClipboardCheck },
   ],
   AD: [
-    { to: '/', label: 'Beranda', icon: Home },
+    { to: '/dashboard', label: 'Beranda', icon: Home },
+    { to: '/work-orders', label: 'Work Order', icon: ClipboardList },
+    { to: '/customers', label: 'Pelanggan', icon: Users },
+    { to: '/invoices', label: 'Invoice', icon: FileText },
     { to: '/master', label: 'Pengguna', icon: Settings },
     { to: '/expenses', label: 'Pengeluaran', icon: Wallet },
     { to: '/reports', label: 'Laporan', icon: BarChart3 },
-    { to: '/work-orders', label: 'Work Order', icon: ClipboardList },
     { to: '/audit-logs', label: 'Audit Log', icon: History },
   ],
   PM: [
-    { to: '/', label: 'Ringkasan', icon: Home },
+    { to: '/dashboard', label: 'Ringkasan', icon: Home },
+    { to: '/work-orders', label: 'Work Order', icon: ClipboardList },
     { to: '/performance', label: 'Kinerja', icon: BarChart3 },
     { to: '/reports', label: 'Laporan', icon: FileText },
     { to: '/parts', label: 'Stok', icon: Package },
@@ -84,11 +90,12 @@ export const ROLE_NAVIGATION: Record<Role, RoleNavItem[]> = {
 
 export function getHomeRouteForRole(role: Role): string {
   if (role === 'TK') return '/my-jobs';
-  return '/';
+  return '/dashboard';
 }
 
 const ROUTE_LABELS: Record<string, string> = {
   '/': 'Beranda',
+  '/dashboard': 'Dashboard',
   '/owner/mobile': 'Ringkasan Pemilik',
   '/work-orders': 'Work Order',
   '/work-orders/new': 'WO Baru',
@@ -139,6 +146,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [topSearch, setTopSearch] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -161,7 +169,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        searchInputRef.current?.focus();
+        setPaletteOpen(prev => !prev);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -340,35 +348,17 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             </button>
           )}
 
-          {sidebarOpen ? (
-            <select
-              id="sidebar-role-switch"
-              aria-label="Ganti Peran Demo"
-              value={user.username}
-              onChange={e => handleQuickSwitch(e.target.value)}
-              className="w-full h-8 rounded-[6px] bg-[var(--ba-surface)] border border-[var(--ba-border)] text-[var(--ba-ink)] text-[12px] font-medium px-2 cursor-pointer"
-            >
-              {DEMO_ACCOUNTS.map(acc => (
-                <option key={acc.username} value={acc.username}>
-                  Demo: {acc.label}
-                </option>
-              ))}
-            </select>
-          ) : (
-            <select
-              id="sidebar-role-switch"
-              aria-label="Ganti Peran Demo"
-              value={user.username}
-              onChange={e => handleQuickSwitch(e.target.value)}
-              className="w-10 mx-auto block h-7 rounded-[6px] bg-[var(--ba-surface)] border border-[var(--ba-border)] text-[var(--ba-ink)] text-[10.5px] font-bold text-center cursor-pointer"
-            >
-              {DEMO_ACCOUNTS.map(acc => (
-                <option key={acc.username} value={acc.username}>
-                  {acc.role}
-                </option>
-              ))}
-            </select>
-          )}
+          <NavLink
+            to="/"
+            title="Halaman Utama"
+            aria-label="Kembali ke Halaman Utama"
+            className={`w-full rounded-[8px] flex items-center gap-2 text-[12.5px] font-medium text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] hover:bg-black/[0.04] transition-colors ${
+              sidebarOpen ? 'h-8 px-2.5' : 'h-8 w-9 mx-auto justify-center'
+            }`}
+          >
+            <Home className="w-4 h-4 stroke-[1.9] shrink-0" aria-hidden="true" />
+            {sidebarOpen && <span>Landing Page</span>}
+          </NavLink>
 
           <button
             type="button"
@@ -390,9 +380,9 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Compact Topbar (h-12, crisp hairline border ala _ref) */}
+        {/* Compact Topbar (3-zone: breadcrumb left | search center | user right) */}
         <header className="h-12 bg-[var(--ba-surface)] border-b border-[var(--ba-border)] px-4 sm:px-5 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20 no-print">
-          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+          <div className="flex items-center gap-2.5 min-w-0 shrink-0">
             {!isTechnician && (
               <button
                 type="button"
@@ -409,18 +399,22 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             </div>
 
             {/* Breadcrumb context */}
-            <div className="hidden lg:flex items-center gap-1.5 text-[12.5px] text-[var(--ba-ink-muted)] shrink-0 pr-3 border-r border-[var(--ba-border-subtle)]">
+            <div className="hidden lg:flex items-center gap-1.5 text-[12.5px] text-[var(--ba-ink-muted)] shrink-0">
               <span className="font-medium">Brit Auto</span>
               <span>/</span>
               <span className="font-semibold text-[var(--ba-ink)]">{currentCrumb}</span>
             </div>
+          </div>
 
-            <div className="w-full max-w-sm hidden sm:block">
+          {/* Centered Search Bar (clicks open global Command Palette) */}
+          <div className="flex-1 flex justify-center min-w-0 px-2">
+            <div className="w-full max-w-md hidden sm:block" onClick={() => setPaletteOpen(true)}>
               <SearchPill
                 value={topSearch}
                 onChange={setTopSearch}
                 onSubmit={handleTopSearchSubmit}
                 inputRef={searchInputRef}
+                placeholder="Cari halaman atau plat nomor..."
               />
             </div>
           </div>
@@ -495,12 +489,26 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               )}
             </div>
 
-            {/* User Avatar */}
+            {/* Demo Role Switcher + User Avatar (Top-Right) */}
             <div className="flex items-center gap-2 pl-2 border-l border-[var(--ba-border-subtle)]">
-              <div className="w-7 h-7 rounded-[6px] bg-[var(--ba-ink)] text-[var(--ba-surface)] flex items-center justify-center font-bold text-[12px]">
+              <select
+                id="topbar-role-switch"
+                aria-label="Ganti User Demo"
+                title="Ganti User Demo"
+                value={user.username}
+                onChange={e => handleQuickSwitch(e.target.value)}
+                className="hidden sm:block h-8 rounded-[6px] bg-[var(--ba-inset)] border border-[var(--ba-border)] text-[var(--ba-ink)] text-[12px] font-medium px-2 cursor-pointer hover:border-[var(--ba-border-strong)]"
+              >
+                {DEMO_ACCOUNTS.map(acc => (
+                  <option key={acc.username} value={acc.username}>
+                    {acc.label}
+                  </option>
+                ))}
+              </select>
+              <div className="w-7 h-7 rounded-[6px] bg-[var(--ba-ink)] text-[var(--ba-surface)] flex items-center justify-center font-bold text-[12px] shrink-0">
                 {user.name.charAt(0).toUpperCase()}
               </div>
-              <div className="hidden sm:flex flex-col text-left leading-tight">
+              <div className="hidden lg:flex flex-col text-left leading-tight">
                 <span className="text-[12.5px] font-semibold text-[var(--ba-ink)] truncate max-w-[120px]">
                   {user.name}
                 </span>
@@ -512,9 +520,9 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           </div>
         </header>
 
-        {/* Main Workspace Canvas */}
+        {/* Main Workspace Canvas (full width) */}
         <main
-          className={`flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-5 lg:px-6 py-4 sm:py-5 overflow-x-hidden ${
+          className={`flex-1 w-full px-4 sm:px-5 lg:px-6 py-4 sm:py-5 overflow-x-hidden ${
             hasMobileBottomNav ? 'pb-24 md:pb-6' : 'pb-8'
           }`}
         >
@@ -657,6 +665,19 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           <span>Mode Offline</span>
         </div>
       )}
+
+      {/* Global Command Palette (Ctrl+K / ⌘K) */}
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        navItems={visibleNav}
+        extraItems={[
+          ...(canOpenWaitingRoom
+            ? [{ to: '/waiting-room', label: 'Layar Ruang Tunggu', icon: Tv }]
+            : []),
+          { to: '/', label: 'Landing Page', icon: Home },
+        ]}
+      />
     </div>
   );
 };

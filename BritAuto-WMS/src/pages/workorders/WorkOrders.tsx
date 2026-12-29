@@ -19,6 +19,8 @@ import { apiFetch } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { formatRupiah, formatDateId, formatDateTimeId, WO_STATUS_LABELS } from '../../lib/format';
 import { StatusBadge, PlateChip } from '../../components/domain/StatusBadge';
+import { CarBay3D } from '../../components/domain/CarBay3D';
+import { SearchSelect } from '../../components/ui/SearchSelect';
 import { PageLayout } from '../../components/layout/PageLayout';
 import {
   EmptyState,
@@ -360,7 +362,7 @@ export const WorkOrderNewPage: React.FC = () => {
         </>
       }
     >
-      <div className="max-w-2xl space-y-6">
+      <div className="w-full max-w-4xl space-y-6">
         {/* Stepper 3 langkah */}
         <div className="grid grid-cols-3 gap-2">
           {[
@@ -390,46 +392,24 @@ export const WorkOrderNewPage: React.FC = () => {
           })}
         </div>
 
-        {/* LANGKAH 1: KENDARAAN (maks 4 field) */}
+        {/* LANGKAH 1: KENDARAAN (1 combobox filter + pilih) */}
         {step === 1 && (
           <div className="wc-card space-y-4">
             <h2 className="text-h3">Identitas Kendaraan</h2>
 
-            <div>
-              <label htmlFor="penerimaan-cari" className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
-                Cari plat nomor / pelanggan
-              </label>
-              <div className="relative">
-                <Search className="w-4 h-4 stroke-[1.5] text-[var(--ba-ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  ref={plateInputRef}
-                  id="penerimaan-cari"
-                  type="search"
-                  value={plateSearch}
-                  onChange={e => setPlateSearch(e.target.value)}
-                  placeholder="Ketik plat lama/baru (mis: B 128 XL)..."
-                  className="w-full wc-input pl-9"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label htmlFor="penerimaan-pilih" className="block text-[12px] leading-4 font-medium text-[var(--ba-ink)] mb-1.5">
-                Kendaraan terdaftar *
-              </label>
-              <select
-                id="penerimaan-pilih"
-                value={selectedVehicle?.id || ''}
-                onChange={e => setSelectedVehicleId(Number(e.target.value))}
-                className="w-full wc-input font-medium"
-              >
-                {vehicles.map((v: any) => (
-                  <option key={v.id} value={v.id}>
-                    {v.plate_current} : {v.brand} {v.model} ({v.customer_name})
-                  </option>
-                ))}
-              </select>
-            </div>
+            <SearchSelect
+              label="Kendaraan terdaftar (ketik plat / nama pelanggan) *"
+              placeholder="Pilih atau cari plat nomor..."
+              searchPlaceholder="Ketik plat lama/baru (mis: B 128 XL)..."
+              emptyText="Kendaraan tidak ditemukan."
+              value={selectedVehicle?.id ? String(selectedVehicle.id) : ''}
+              onChange={val => setSelectedVehicleId(val ? Number(val) : 0)}
+              options={vehicles.map((v: any) => ({
+                value: String(v.id),
+                label: `${v.plate_current} — ${v.brand} ${v.model}`,
+                sublabel: `${v.customer_name}${v.year ? ` (${v.year})` : ''}`,
+              }))}
+            />
 
             {selectedVehicle && (
               <div className="wc-tile flex flex-wrap items-center justify-between gap-3">
@@ -828,6 +808,12 @@ export const WorkOrderDetailPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start no-print">
         {/* Kanan 4 kolom (Mobile: di atas / order-first, Desktop: kanan / lg:order-last) */}
         <aside className="lg:col-span-4 order-first lg:order-last space-y-6">
+          <CarBay3D
+            compact
+            label={`${wo.brand || ''} ${wo.model || 'Kendaraan'} — ${wo.wo_number || ''}`.trim()}
+            activeZones={['mesin', 'rem']}
+          />
+
           {/* Kartu "Langkah Berikutnya" */}
           <div className="wc-card space-y-4">
             <h2 className="text-h3">Langkah Berikutnya</h2>
@@ -1254,14 +1240,222 @@ export const WorkOrderDetailPage: React.FC = () => {
       </div>
 
       {/* Printable Job Card A4 */}
-      <div className="hidden print-only print-container space-y-6">
-        <div className="flex items-start justify-between border-b border-[var(--text)] pb-4">
+      <div className="hidden print-only print-container space-y-5 text-[12px] text-[#111111]">
+        {/* Header */}
+        <div className="flex items-start justify-between border-b-2 border-[#111111] pb-4">
           <div className="flex items-center gap-3">
-            <BritLogo size={36} showText={true} />
+            <BritLogo size={40} showText={true} subtitle="Workshop Spesialis Mobil Inggris" />
           </div>
-          <div className="text-right">
-            <div className="font-mono text-[16px] font-semibold">{wo.wo_number}</div>
-            <div className="text-[12px]">{formatDateTimeId(wo.received_at)}</div>
+          <div className="text-right space-y-0.5">
+            <div className="text-[11px] font-bold uppercase tracking-widest text-[#555555]">
+              Job Card / Work Order
+            </div>
+            <div className="font-mono text-[17px] font-bold">{wo.wo_number}</div>
+            <div className="text-[11px] text-[#444444]">
+              Masuk: {formatDateTimeId(wo.received_at)}
+            </div>
+            <div className="text-[11px] font-semibold">
+              Status: {WO_STATUS_LABELS[wo.status] || wo.status}
+              {wo.is_warranty_wo ? ' · KLAIM GARANSI' : ''}
+            </div>
+          </div>
+        </div>
+
+        {/* Info Kendaraan & Pelanggan */}
+        <div className="grid grid-cols-2 gap-6 border-b border-[#CCCCCC] pb-4">
+          <div className="space-y-1">
+            <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#555555] mb-1">
+              Data Kendaraan
+            </div>
+            <div>
+              <span className="text-[#555555]">Plat Nomor:</span>{' '}
+              <span className="font-mono font-bold text-[13px]">{wo.plate_current || '-'}</span>
+            </div>
+            <div>
+              <span className="text-[#555555]">Kendaraan:</span>{' '}
+              <span className="font-semibold">
+                {wo.brand} {wo.model} {wo.year ? `(${wo.year})` : ''}
+              </span>
+            </div>
+            <div>
+              <span className="text-[#555555]">Odometer Masuk:</span>{' '}
+              <span className="font-mono">
+                {wo.odometer_in != null ? `${Number(wo.odometer_in).toLocaleString('id-ID')} km` : '-'}
+              </span>
+            </div>
+          </div>
+          <div className="space-y-1">
+            <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#555555] mb-1">
+              Pelanggan & Penugasan
+            </div>
+            <div>
+              <span className="text-[#555555]">Nama:</span>{' '}
+              <span className="font-semibold">{wo.customer_name || '-'}</span>
+            </div>
+            <div>
+              <span className="text-[#555555]">Telepon:</span>{' '}
+              <span className="font-mono">{wo.customer_phone || '-'}</span>
+            </div>
+            <div>
+              <span className="text-[#555555]">Teknisi:</span>{' '}
+              <span>{wo.technician_names || 'Belum ditugaskan'}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Keluhan & Kondisi Masuk */}
+        <div className="grid grid-cols-2 gap-6 border-b border-[#CCCCCC] pb-4">
+          <div>
+            <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#555555] mb-1">
+              Keluhan Pelanggan
+            </div>
+            {Array.isArray(wo.issues) && wo.issues.length > 0 ? (
+              <ul className="list-disc list-inside space-y-0.5">
+                {wo.issues.map((iss: any, i: number) => (
+                  <li key={iss.id || i}>{iss.description || iss.note || iss}</li>
+                ))}
+              </ul>
+            ) : (
+              <div className="text-[#666666]">-</div>
+            )}
+          </div>
+          <div>
+            <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#555555] mb-1">
+              Catatan Kondisi Masuk
+            </div>
+            <div>{wo.condition_note || '-'}</div>
+          </div>
+        </div>
+
+        {/* Daftar Pekerjaan */}
+        <div>
+          <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#555555] mb-1.5">
+            Daftar Pekerjaan ({Array.isArray(wo.jobs) ? wo.jobs.length : 0})
+          </div>
+          <table className="w-full border-collapse border border-[#999999] text-[11.5px]">
+            <thead>
+              <tr className="bg-[#F2F2F2]">
+                <th className="border border-[#999999] px-2 py-1.5 text-left w-8">No</th>
+                <th className="border border-[#999999] px-2 py-1.5 text-left">Pekerjaan</th>
+                <th className="border border-[#999999] px-2 py-1.5 text-left">Teknisi</th>
+                <th className="border border-[#999999] px-2 py-1.5 text-left">Status</th>
+                <th className="border border-[#999999] px-2 py-1.5 text-right">Biaya Jasa</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Array.isArray(wo.jobs) && wo.jobs.length > 0 ? (
+                wo.jobs.map((job: any, idx: number) => (
+                  <tr key={job.id || idx}>
+                    <td className="border border-[#999999] px-2 py-1.5 text-center">{idx + 1}</td>
+                    <td className="border border-[#999999] px-2 py-1.5 font-medium">
+                      {job.name || job.job_name || job.description || '-'}
+                    </td>
+                    <td className="border border-[#999999] px-2 py-1.5">
+                      {job.technician_name || '-'}
+                    </td>
+                    <td className="border border-[#999999] px-2 py-1.5">
+                      {job.status || '-'}
+                    </td>
+                    <td className="border border-[#999999] px-2 py-1.5 text-right font-mono tabular-nums">
+                      {formatRupiah(Number(job.rate_applied ?? job.price ?? job.labor_price ?? 0))}
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={5} className="border border-[#999999] px-2 py-3 text-center text-[#666666]">
+                    Belum ada pekerjaan tercatat.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Suku Cadang */}
+        <div>
+          <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#555555] mb-1.5">
+            Suku Cadang Terpakai ({Array.isArray(wo.parts) ? wo.parts.length : 0})
+          </div>
+          <table className="w-full border-collapse border border-[#999999] text-[11.5px]">
+            <thead>
+              <tr className="bg-[#F2F2F2]">
+                <th className="border border-[#999999] px-2 py-1.5 text-left w-8">No</th>
+                <th className="border border-[#999999] px-2 py-1.5 text-left">Nama Part</th>
+                <th className="border border-[#999999] px-2 py-1.5 text-right w-14">Qty</th>
+                <th className="border border-[#999999] px-2 py-1.5 text-right">Harga Satuan</th>
+                <th className="border border-[#999999] px-2 py-1.5 text-right">Jumlah</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Array.isArray(wo.parts) && wo.parts.length > 0 ? (
+                wo.parts.map((p: any, idx: number) => {
+                  const qty = Number(p.qty || 0) - Number(p.returned_qty || 0);
+                  const unit = Number(p.unit_price ?? p.price ?? 0);
+                  return (
+                    <tr key={p.id || idx}>
+                      <td className="border border-[#999999] px-2 py-1.5 text-center">{idx + 1}</td>
+                      <td className="border border-[#999999] px-2 py-1.5 font-medium">
+                        {p.part_name || p.name || '-'}
+                      </td>
+                      <td className="border border-[#999999] px-2 py-1.5 text-right font-mono tabular-nums">
+                        {qty}
+                      </td>
+                      <td className="border border-[#999999] px-2 py-1.5 text-right font-mono tabular-nums">
+                        {formatRupiah(unit)}
+                      </td>
+                      <td className="border border-[#999999] px-2 py-1.5 text-right font-mono tabular-nums">
+                        {formatRupiah(qty * unit)}
+                      </td>
+                    </tr>
+                  );
+                })
+              ) : (
+                <tr>
+                  <td colSpan={5} className="border border-[#999999] px-2 py-3 text-center text-[#666666]">
+                    {wo.no_parts_required ? 'Tidak memerlukan suku cadang.' : 'Belum ada suku cadang terpakai.'}
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Ringkasan Total */}
+        <div className="flex justify-end pt-2">
+          <div className="w-64 space-y-1 text-[12px]">
+            <div className="flex justify-between">
+              <span className="text-[#555555]">Subtotal Jasa</span>
+              <span className="font-mono tabular-nums">{formatRupiah(laborTotal)}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-[#555555]">Subtotal Part</span>
+              <span className="font-mono tabular-nums">{formatRupiah(partsTotal)}</span>
+            </div>
+            <div className="flex justify-between border-t border-[#111111] pt-1.5 text-[13.5px] font-bold">
+              <span>Total Estimasi</span>
+              <span className="font-mono tabular-nums">{formatRupiah(grandPreview)}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Tanda Tangan */}
+        <div className="grid grid-cols-3 gap-6 pt-10 text-center text-[11px]">
+          <div className="space-y-12">
+            <div className="font-semibold">Service Advisor</div>
+            <div className="border-t border-[#555555] pt-1">( ...................... )</div>
+          </div>
+          <div className="space-y-12">
+            <div className="font-semibold">Kepala Regu / Teknisi</div>
+            <div className="border-t border-[#555555] pt-1">
+              ({wo.reviewed_by_name || ' ...................... '})
+            </div>
+          </div>
+          <div className="space-y-12">
+            <div className="font-semibold">Pelanggan</div>
+            <div className="border-t border-[#555555] pt-1">
+              ({wo.customer_name || ' ...................... '})
+            </div>
           </div>
         </div>
       </div>

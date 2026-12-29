@@ -8,12 +8,12 @@ export const BritLogo: React.FC<{
 }> = ({ size = 32, showText = true, subtitle, inverted = false }) => {
   return (
     <div className="inline-flex items-center gap-2.5 shrink-0 select-none">
-      <div
+      <img
+        src="/logo-brit.png"
+        alt="Brit Auto"
         style={{ width: size, height: size }}
-        className="rounded-[8px] bg-[var(--ba-primary)] flex items-center justify-center shrink-0"
-      >
-        <div className="w-[46%] h-[46%] rounded-full border-[2.5px] border-white" />
-      </div>
+        className="rounded-[8px] object-contain shrink-0"
+      />
       {showText && (
         <div className="flex flex-col leading-tight min-w-0">
           <span

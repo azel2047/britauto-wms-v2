@@ -201,13 +201,13 @@ export const StatusChip: React.FC<{
     const isLow = status === 'LOW' || status === 'KRITIS';
     return (
       <span
-        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11.5px] font-semibold whitespace-nowrap ${
+        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] border text-[11.5px] font-semibold whitespace-nowrap ${
           isLow
-            ? 'bg-[var(--ba-error-bg)] text-[var(--ba-error)]'
-            : 'bg-[var(--ba-success-bg)] text-[var(--ba-success)]'
+            ? 'bg-[var(--ba-error-bg)] text-[var(--ba-error)] border-[var(--ba-error)]/20'
+            : 'bg-[var(--ba-success-bg)] text-[var(--ba-success)] border-[var(--ba-success)]/20'
         } ${className}`}
       >
-        <span className={`w-1.5 h-1.5 rounded-full ${isLow ? 'bg-[var(--ba-error)]' : 'bg-[var(--ba-success)]'}`} />
+        <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isLow ? 'bg-[var(--ba-error)]' : 'bg-[var(--ba-success)]'}`} />
         <span>{customLabel || (isLow ? 'Stok Menipis' : 'Cukup')}</span>
       </span>
     );
@@ -219,9 +219,8 @@ export const StatusChip: React.FC<{
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11.5px] font-semibold whitespace-nowrap ${badge.cls} ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] border border-current/15 text-[11.5px] font-semibold whitespace-nowrap ${badge.cls} ${className}`}
     >
-      <span className={`w-1.5 h-1.5 rounded-full ${badge.dotColor}`} />
       <Icon className="w-3 h-3 shrink-0" aria-hidden="true" />
       <span>{label}</span>
     </span>

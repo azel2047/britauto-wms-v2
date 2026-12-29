@@ -41,7 +41,7 @@ export const LoginPage: React.FC = () => {
       } else if (res.user.role === 'PM' && window.innerWidth < 768) {
         navigate('/owner/mobile');
       } else {
-        navigate('/');
+        navigate('/dashboard');
       }
     } catch (err: any) {
       setError(err.message || 'Login gagal');
