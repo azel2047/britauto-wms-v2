@@ -5,7 +5,7 @@ import { isLocked, registerFailedLogin, type Role } from '../domain/src/auth.ts'
 import { normalizePlate, findVehicleByPlate } from '../domain/src/plates.ts';
 import { isUnderWarranty, classifyComplaint } from '../domain/src/warranty.ts';
 import { isBelowMin } from '../domain/src/stock.ts';
-import { findRate } from '../domain/src/invoice.ts';
+import { findRate, wibDateIso } from '../domain/src/invoice.ts';
 import { requireAuth, signToken } from '../middleware/auth.ts';
 import { requireRole, checkAccess } from '../middleware/rbac.ts';
 import { validateBody } from '../middleware/validate.ts';
@@ -459,6 +459,7 @@ apiRouter.patch('/customers/:id', requireAuth, validateBody(customerSchema.parti
 // BR-01: Search vehicles by old/new plate, customer name, or phone
 apiRouter.get('/vehicles/search', requireAuth, (req, res, next) => {
   try {
+    checkAccess(req.user!, 'customer_vehicle', 'read');
     const qRaw = typeof req.query.q === 'string' ? req.query.q.trim() : '';
     const qNorm = normalizePlate(qRaw);
 
@@ -577,6 +578,7 @@ apiRouter.post('/vehicles', requireAuth, validateBody(createVehicleSchema), (req
 
 apiRouter.get('/vehicles/:id', requireAuth, (req, res, next) => {
   try {
+    checkAccess(req.user!, 'customer_vehicle', 'read');
     const id = Number(req.params.id);
     const v = db
       .prepare(`
@@ -658,6 +660,7 @@ apiRouter.post(
 
 apiRouter.get('/vehicles/:id/history', requireAuth, (req, res, next) => {
   try {
+    checkAccess(req.user!, 'customer_vehicle', 'read');
     const id = Number(req.params.id);
     const workOrders = db
       .prepare(`
@@ -700,8 +703,13 @@ apiRouter.get('/vehicles/:id/history', requireAuth, (req, res, next) => {
 // ============================================================================
 // 5. MASTER DATA (JOB TYPES, JOB RATES, SERVICE INTERVALS)
 // ============================================================================
-apiRouter.get('/job-types', requireAuth, (_req, res) => {
-  res.json(db.prepare('SELECT * FROM job_types ORDER BY category, name').all());
+apiRouter.get('/job-types', requireAuth, (req, res, next) => {
+  try {
+    checkAccess(req.user!, 'rate_master', 'read');
+    res.json(db.prepare('SELECT * FROM job_types ORDER BY category, name').all());
+  } catch (err) {
+    next(err);
+  }
 });
 
 const jobTypeSchema = z.object({
@@ -727,10 +735,15 @@ apiRouter.post('/job-types', requireAuth, requireRole('AD', 'PM'), validateBody(
   }
 });
 
-apiRouter.patch('/job-types/:id', requireAuth, requireRole('AD', 'PM'), (req, res, next) => {
+apiRouter.patch(
+  '/job-types/:id',
+  requireAuth,
+  requireRole('AD', 'PM'),
+  validateBody(jobTypeSchema.omit({ id: true }).partial()),
+  (req, res, next) => {
   try {
     const id = req.params.id;
-    const b = req.body;
+    const b = req.body as Partial<Omit<z.infer<typeof jobTypeSchema>, 'id'>>;
     db.prepare(`
       UPDATE job_types
       SET name = COALESCE(?, name),
@@ -748,10 +761,12 @@ apiRouter.patch('/job-types/:id', requireAuth, requireRole('AD', 'PM'), (req, re
   }
 });
 
-apiRouter.get('/job-rates', requireAuth, (req, res) => {
+apiRouter.get('/job-rates', requireAuth, (req, res, next) => {
+  try {
+  checkAccess(req.user!, 'rate_master', 'read');
   const brand = typeof req.query.brand === 'string' ? req.query.brand : undefined;
   const model = typeof req.query.model === 'string' ? req.query.model : undefined;
-  const onDate = typeof req.query.onDate === 'string' ? req.query.onDate : new Date().toISOString().slice(0, 10);
+  const onDate = typeof req.query.onDate === 'string' ? req.query.onDate : wibDateIso();
 
   const rows = db
     .prepare(`
@@ -786,6 +801,9 @@ apiRouter.get('/job-rates', requireAuth, (req, res) => {
   }
 
   res.json(rows);
+  } catch (err) {
+    next(err);
+  }
 });
 
 const jobRateSchema = z.object({
@@ -816,7 +834,12 @@ apiRouter.post('/job-rates', requireAuth, requireRole('AD', 'PM'), validateBody(
   }
 });
 
-apiRouter.patch('/job-rates/:id', requireAuth, requireRole('AD', 'PM'), (req, res, next) => {
+apiRouter.patch(
+  '/job-rates/:id',
+  requireAuth,
+  requireRole('AD', 'PM'),
+  validateBody(jobRateSchema.omit({ job_type_id: true, brand: true }).partial()),
+  (req, res, next) => {
   try {
     const id = Number(req.params.id);
     const { rate, valid_from, model } = req.body;
@@ -839,9 +862,16 @@ apiRouter.get('/service-intervals', requireAuth, (_req, res) => {
   res.json(db.prepare('SELECT * FROM service_intervals ORDER BY brand, model').all());
 });
 
-apiRouter.post('/service-intervals', requireAuth, requireRole('AD', 'PM'), (req, res, next) => {
+const serviceIntervalSchema = z.object({
+  brand: z.string().min(1, 'Merek wajib diisi'),
+  model: z.string().nullable().optional(),
+  km_interval: z.coerce.number().int().positive('Interval km harus > 0'),
+  month_interval: z.coerce.number().int().positive('Interval bulan harus > 0'),
+});
+
+apiRouter.post('/service-intervals', requireAuth, requireRole('AD', 'PM'), validateBody(serviceIntervalSchema), (req, res, next) => {
   try {
-    const { brand, model, km_interval, month_interval } = req.body;
+    const { brand, model, km_interval, month_interval } = req.body as z.infer<typeof serviceIntervalSchema>;
     const r = db
       .prepare('INSERT INTO service_intervals (brand, model, km_interval, month_interval) VALUES (?, ?, ?, ?)')
       .run(brand, model || null, Number(km_interval), Number(month_interval));
@@ -913,9 +943,22 @@ apiRouter.post('/work-orders', requireAuth, requireRole('SA', 'AD'), validateBod
   }
 });
 
+function assertCanReadWorkOrder(user: { id: number; role: Role }, woId: number) {
+  if (user.role === 'TK') {
+    const assigned = db
+      .prepare('SELECT 1 FROM wo_jobs WHERE work_order_id = ? AND technician_id = ? LIMIT 1')
+      .get(woId, user.id);
+    checkAccess(user, 'work_order', 'read', Boolean(assigned));
+    return;
+  }
+  checkAccess(user, 'work_order', 'read');
+}
+
 apiRouter.get('/work-orders/:id', requireAuth, (req, res, next) => {
   try {
-    res.json(getWorkOrderDetail(Number(req.params.id)));
+    const woId = Number(req.params.id);
+    assertCanReadWorkOrder(req.user!, woId);
+    res.json(getWorkOrderDetail(woId));
   } catch (err) {
     next(err);
   }
@@ -923,7 +966,9 @@ apiRouter.get('/work-orders/:id', requireAuth, (req, res, next) => {
 
 apiRouter.get('/work-orders/:id/summary', requireAuth, (req, res, next) => {
   try {
-    res.json(getWorkOrderDetail(Number(req.params.id)));
+    const woId = Number(req.params.id);
+    assertCanReadWorkOrder(req.user!, woId);
+    res.json(getWorkOrderDetail(woId));
   } catch (err) {
     next(err);
   }
@@ -1159,7 +1204,12 @@ apiRouter.post('/parts', requireAuth, requireRole('SP', 'AD'), validateBody(part
   }
 });
 
-apiRouter.patch('/parts/:id', requireAuth, requireRole('SP', 'AD'), (req, res, next) => {
+apiRouter.patch(
+  '/parts/:id',
+  requireAuth,
+  requireRole('SP', 'AD'),
+  validateBody(partSchema.omit({ code: true, stock_qty: true }).partial()),
+  (req, res, next) => {
   try {
     const id = Number(req.params.id);
     const b = req.body;
@@ -1242,7 +1292,9 @@ apiRouter.post(
   }
 );
 
-apiRouter.get('/stock-opnames', requireAuth, (_req, res) => {
+apiRouter.get('/stock-opnames', requireAuth, (req, res, next) => {
+  try {
+  checkAccess(req.user!, 'stock_in_opname', 'read');
   const opnames = db
     .prepare(`
       SELECT so.*, u1.name as created_by_name, u2.name as approved_by_name
@@ -1266,6 +1318,9 @@ apiRouter.get('/stock-opnames', requireAuth, (_req, res) => {
   });
 
   res.json(enriched);
+  } catch (err) {
+    next(err);
+  }
 });
 
 const createOpnameSchema = z.object({
@@ -1323,7 +1378,9 @@ apiRouter.post(
 // ============================================================================
 // 8. INVOICES & PAYMENTS
 // ============================================================================
-apiRouter.get('/invoices', requireAuth, (_req, res) => {
+apiRouter.get('/invoices', requireAuth, (req, res, next) => {
+  try {
+  checkAccess(req.user!, 'invoice', 'read');
   const rows = db
     .prepare(`
       SELECT inv.*,
@@ -1339,10 +1396,14 @@ apiRouter.get('/invoices', requireAuth, (_req, res) => {
     `)
     .all();
   res.json(rows);
+  } catch (err) {
+    next(err);
+  }
 });
 
 apiRouter.get('/invoices/:id', requireAuth, (req, res, next) => {
   try {
+    checkAccess(req.user!, 'invoice', 'read');
     const id = Number(req.params.id);
     const inv = db
       .prepare(`
@@ -1397,18 +1458,30 @@ apiRouter.post(
           | { id: number; total: number; status: string }
           | undefined;
         if (!inv) throw new AppError(404, 'INVOICE_TIDAK_DITEMUKAN', 'Invoice tidak ditemukan.');
+        if (inv.status === 'LUNAS') {
+          throw new AppError(422, 'INVOICE_SUDAH_LUNAS', 'Invoice sudah lunas dan tidak dapat dibayar lagi.');
+        }
 
-        db.prepare('INSERT INTO payments (invoice_id, paid_at, method, amount) VALUES (?, datetime("now"), ?, ?)').run(
+        const beforeRow = db
+          .prepare('SELECT COALESCE(SUM(amount), 0) as total_paid FROM payments WHERE invoice_id = ?')
+          .get(id) as { total_paid: number };
+        const remaining = inv.total - beforeRow.total_paid;
+        if (amount > remaining) {
+          throw new AppError(
+            422,
+            'PEMBAYARAN_MELEBIHI_TAGIHAN',
+            `Nominal pembayaran melebihi sisa tagihan (Rp ${remaining.toLocaleString('id-ID')}).`
+          );
+        }
+
+        db.prepare(`INSERT INTO payments (invoice_id, paid_at, method, amount) VALUES (?, datetime('now'), ?, ?)`).run(
           id,
           method,
           amount
         );
 
-        const sumRow = db
-          .prepare('SELECT COALESCE(SUM(amount), 0) as total_paid FROM payments WHERE invoice_id = ?')
-          .get(id) as { total_paid: number };
-
-        const newStatus = sumRow.total_paid >= inv.total ? 'LUNAS' : 'SEBAGIAN';
+        const totalPaid = beforeRow.total_paid + amount;
+        const newStatus = totalPaid >= inv.total ? 'LUNAS' : 'SEBAGIAN';
         db.prepare('UPDATE invoices SET status = ? WHERE id = ?').run(newStatus, id);
 
         writeAuditLog({
@@ -1430,9 +1503,11 @@ apiRouter.post(
 // ============================================================================
 // 9. WARRANTIES & COMPLAINTS (BR-09)
 // ============================================================================
-apiRouter.get('/vehicles/:id/warranties', requireAuth, (req, res) => {
+apiRouter.get('/vehicles/:id/warranties', requireAuth, (req, res, next) => {
+  try {
+  checkAccess(req.user!, 'customer_vehicle', 'read');
   const id = Number(req.params.id);
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayIso = wibDateIso();
   const rows = db
     .prepare(`
       SELECT w.*, jt.name as job_name, wo.wo_number
@@ -1450,6 +1525,9 @@ apiRouter.get('/vehicles/:id/warranties', requireAuth, (req, res) => {
     return { ...w, active: isUnderWarranty(w.start_date, days, todayIso) };
   });
   res.json(enriched);
+  } catch (err) {
+    next(err);
+  }
 });
 
 apiRouter.get('/complaints', requireAuth, (_req, res) => {
@@ -1481,21 +1559,16 @@ const complaintSchema = z.object({
 apiRouter.post('/complaints', requireAuth, requireRole('SA', 'AD'), validateBody(complaintSchema), (req, res, next) => {
   try {
     const b = req.body as z.infer<typeof complaintSchema>;
-    const todayIso = new Date().toISOString().slice(0, 10);
+    const todayIso = wibDateIso();
 
-    // Check active warranty from DB or passed parameters using domain isUnderWarranty
-    let underWarranty = false;
-    if (b.serviceDate && b.warrantyDays !== undefined) {
-      underWarranty = isUnderWarranty(b.serviceDate, b.warrantyDays, todayIso);
-    } else {
-      const warranties = db
-        .prepare('SELECT start_date, end_date FROM warranties WHERE vehicle_id = ? AND component_key = ?')
-        .all(b.vehicleId, b.prevComponentKey) as { start_date: string; end_date: string }[];
-      underWarranty = warranties.some(w => {
-        const days = Math.round((Date.parse(w.end_date) - Date.parse(w.start_date)) / 86_400_000);
-        return isUnderWarranty(w.start_date, days, todayIso);
-      });
-    }
+    // Always verify active warranty from database (never trust client-supplied warranty dates)
+    const warranties = db
+      .prepare('SELECT start_date, end_date FROM warranties WHERE vehicle_id = ? AND component_key = ?')
+      .all(b.vehicleId, b.prevComponentKey) as { start_date: string; end_date: string }[];
+    const underWarranty = warranties.some(w => {
+      const days = Math.round((Date.parse(w.end_date) - Date.parse(w.start_date)) / 86_400_000);
+      return isUnderWarranty(w.start_date, days, todayIso);
+    });
 
     // BR-09: classifyComplaint domain logic
     const classification = classifyComplaint(b.prevComponentKey, b.faultyComponentKey, underWarranty);
@@ -1538,10 +1611,17 @@ apiRouter.post('/complaints', requireAuth, requireRole('SA', 'AD'), validateBody
   }
 });
 
-apiRouter.patch('/complaints/:id', requireAuth, requireRole('SA', 'AD'), (req, res, next) => {
+apiRouter.patch(
+  '/complaints/:id',
+  requireAuth,
+  requireRole('SA', 'AD'),
+  validateBody(z.object({ status: z.enum(['TERBUKA', 'DALAM_PENANGANAN', 'SELESAI']) })),
+  (req, res, next) => {
   try {
     const id = Number(req.params.id);
     const { status } = req.body;
+    const existing = db.prepare('SELECT id FROM complaints WHERE id = ?').get(id);
+    if (!existing) throw new AppError(404, 'KOMPLAIN_TIDAK_DITEMUKAN', 'Data komplain tidak ditemukan.');
     db.prepare('UPDATE complaints SET status = ? WHERE id = ?').run(status, id);
     res.json(db.prepare('SELECT * FROM complaints WHERE id = ?').get(id));
   } catch (err) {
@@ -1557,6 +1637,7 @@ apiRouter.post('/complaints/:id/create-wo', requireAuth, requireRole('SA', 'AD')
       | {
           id: number;
           vehicle_id: number;
+          work_order_id: number | null;
           description: string;
           faulty_component_key: string;
           type: string;
@@ -1564,6 +1645,9 @@ apiRouter.post('/complaints/:id/create-wo', requireAuth, requireRole('SA', 'AD')
         }
       | undefined;
     if (!cmp) throw new AppError(404, 'KOMPLAIN_TIDAK_DITEMUKAN', 'Data komplain tidak ditemukan.');
+    if (cmp.work_order_id) {
+      throw new AppError(409, 'WO_KOMPLAIN_SUDAH_ADA', 'Work order untuk komplain ini sudah dibuat.');
+    }
 
     const v = db.prepare('SELECT odometer_last FROM vehicles WHERE id = ?').get(cmp.vehicle_id) as {
       odometer_last: number;
@@ -1596,11 +1680,16 @@ apiRouter.post('/complaints/:id/create-wo', requireAuth, requireRole('SA', 'AD')
 // ============================================================================
 // 10. SERVICE REMINDERS (BR-10)
 // ============================================================================
-apiRouter.get('/reminders/due', requireAuth, (_req, res) => {
-  res.json(listRemindersDue());
+apiRouter.get('/reminders/due', requireAuth, (req, res, next) => {
+  try {
+    checkAccess(req.user!, 'reminder', 'read');
+    res.json(listRemindersDue());
+  } catch (err) {
+    next(err);
+  }
 });
 
-apiRouter.post('/reminders/calculate', requireAuth, (_req, res) => {
+apiRouter.post('/reminders/calculate', requireAuth, requireRole('SA', 'AD', 'PM'), (_req, res) => {
   const result = calculateAndSyncReminders();
   res.json({ ...result, items: listRemindersDue() });
 });
@@ -1709,8 +1798,9 @@ apiRouter.get('/reports/monthly.csv', requireAuth, requireRole('AD', 'PM'), (req
 });
 
 apiRouter.get('/dashboard/summary', requireAuth, (req, res) => {
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayIso = wibDateIso();
   const currentPeriod = todayIso.slice(0, 7);
+  const canSeeFinancials = req.user!.role === 'AD' || req.user!.role === 'PM';
 
   const activeWoCount = (
     db
@@ -1775,7 +1865,7 @@ apiRouter.get('/dashboard/summary', requireAuth, (req, res) => {
     currentPeriod,
     activeWoCount,
     doneTodayCount,
-    revenueMonth,
+    revenueMonth: canSeeFinancials ? revenueMonth : null,
     lowStockCount: lowStockParts.length,
     lowStockParts,
     dueRemindersCount: dueReminders.length,
@@ -1789,16 +1879,21 @@ apiRouter.get('/dashboard/summary', requireAuth, (req, res) => {
 // ============================================================================
 // 13. TOOLS & EXPENSES
 // ============================================================================
-apiRouter.get('/tools', requireAuth, (_req, res) => {
-  const tools = db
-    .prepare(`
-      SELECT t.*,
-             (SELECT COUNT(*) FROM tool_loans tl WHERE tl.tool_id = t.id AND tl.returned_at IS NULL) as borrowed_qty
-      FROM tools t
-      ORDER BY t.code
-    `)
-    .all();
-  res.json(tools);
+apiRouter.get('/tools', requireAuth, (req, res, next) => {
+  try {
+    checkAccess(req.user!, 'tools', 'read', req.user!.role === 'TK');
+    const tools = db
+      .prepare(`
+        SELECT t.*,
+               (SELECT COUNT(*) FROM tool_loans tl WHERE tl.tool_id = t.id AND tl.returned_at IS NULL) as borrowed_qty
+        FROM tools t
+        ORDER BY t.code
+      `)
+      .all();
+    res.json(tools);
+  } catch (err) {
+    next(err);
+  }
 });
 
 apiRouter.post(
@@ -1819,18 +1914,23 @@ apiRouter.post(
   }
 );
 
-apiRouter.get('/tool-loans', requireAuth, (req, res) => {
-  const rows = db
-    .prepare(`
-      SELECT tl.*, t.code as tool_code, t.name as tool_name, u.name as technician_name
-      FROM tool_loans tl
-      JOIN tools t ON t.id = tl.tool_id
-      JOIN users u ON u.id = tl.technician_id
-      WHERE (? != 'TK' OR tl.technician_id = ?)
-      ORDER BY CASE WHEN tl.returned_at IS NULL THEN 0 ELSE 1 END, tl.id DESC
-    `)
-    .all(req.user!.role, req.user!.id);
-  res.json(rows);
+apiRouter.get('/tool-loans', requireAuth, (req, res, next) => {
+  try {
+    checkAccess(req.user!, 'tools', 'read', req.user!.role === 'TK');
+    const rows = db
+      .prepare(`
+        SELECT tl.*, t.code as tool_code, t.name as tool_name, u.name as technician_name
+        FROM tool_loans tl
+        JOIN tools t ON t.id = tl.tool_id
+        JOIN users u ON u.id = tl.technician_id
+        WHERE (? != 'TK' OR tl.technician_id = ?)
+        ORDER BY CASE WHEN tl.returned_at IS NULL THEN 0 ELSE 1 END, tl.id DESC
+      `)
+      .all(req.user!.role, req.user!.id);
+    res.json(rows);
+  } catch (err) {
+    next(err);
+  }
 });
 
 apiRouter.post(
@@ -1885,7 +1985,17 @@ apiRouter.post(
 apiRouter.post('/tool-loans/:id/return', requireAuth, requireRole('KR', 'TK', 'AD'), (req, res, next) => {
   try {
     const id = Number(req.params.id);
-    db.prepare(`UPDATE tool_loans SET returned_at = datetime('now') WHERE id = ?`).run(id);
+    const loan = db.prepare('SELECT id, technician_id, returned_at FROM tool_loans WHERE id = ?').get(id) as
+      | { id: number; technician_id: number; returned_at: string | null }
+      | undefined;
+    if (!loan) throw new AppError(404, 'PINJAMAN_TIDAK_DITEMUKAN', 'Data peminjaman alat tidak ditemukan.');
+    if (req.user!.role === 'TK' && loan.technician_id !== req.user!.id) {
+      throw new AppError(403, 'AKSES_DITOLAK', 'Teknisi hanya dapat mengembalikan alat yang dipinjam sendiri.');
+    }
+    if (loan.returned_at) {
+      throw new AppError(422, 'ALAT_SUDAH_DIKEMBALIKAN', 'Alat ini sudah dikembalikan sebelumnya.');
+    }
+    db.prepare(`UPDATE tool_loans SET returned_at = datetime('now') WHERE id = ? AND returned_at IS NULL`).run(id);
     writeAuditLog({ userId: req.user!.id, action: 'RETURN_TOOL', entity: 'tool_loans', entityId: id });
     res.json({ ok: true });
   } catch (err) {
@@ -1950,9 +2060,14 @@ apiRouter.get('/notifications', requireAuth, (req, res) => {
   res.json(listNotificationsForUser(req.user!.id, req.user!.role));
 });
 
-apiRouter.patch('/notifications/:id/read', requireAuth, (req, res) => {
-  markNotificationRead(Number(req.params.id));
-  res.json({ ok: true });
+apiRouter.patch('/notifications/:id/read', requireAuth, (req, res, next) => {
+  try {
+    const updated = markNotificationRead(Number(req.params.id), req.user!.id, req.user!.role);
+    if (!updated) throw new AppError(404, 'NOTIFIKASI_TIDAK_DITEMUKAN', 'Notifikasi tidak ditemukan.');
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
 });
 
 apiRouter.get('/audit-logs', requireAuth, requireRole('AD', 'PM'), (req, res) => {
@@ -2056,21 +2171,16 @@ apiRouter.post('/ai/analyze', requireAuth, async (req, res, next) => {
       'Anda adalah konsultan teknis senior spesialis mobil Inggris (Jaguar, Land Rover, Bentley, Rolls-Royce) untuk Bengkel Brit Auto. Jawab dalam bahasa Indonesia secara terstruktur dan ringkas.';
 
     if (!process.env.GEMINI_API_KEY) {
-      return res.json({ answer: buildLocalTechnicalAnalysis(query) });
+      return res.json({ answer: buildLocalTechnicalAnalysis(query), mode: 'fallback' });
     }
 
     const ai = new GoogleGenAI({
       apiKey: process.env.GEMINI_API_KEY,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        },
-      },
     });
 
     const attempts: Array<{ model: string; thinkingLevel?: ThinkingLevel }> = [
-      { model: 'gemini-3.8-flash', thinkingLevel: ThinkingLevel.LOW },
-      { model: 'gemini-3.8-flash' },
+      { model: 'gemini-2.5-flash', thinkingLevel: ThinkingLevel.LOW },
+      { model: 'gemini-2.5-flash' },
     ];
 
     let lastErr: any = null;
@@ -2086,7 +2196,7 @@ apiRouter.post('/ai/analyze', requireAuth, async (req, res, next) => {
           },
         });
         if (response.text) {
-          return res.json({ answer: response.text });
+          return res.json({ answer: response.text, mode: 'ai', model: attempt.model });
         }
       } catch (err: any) {
         lastErr = err;
@@ -2106,13 +2216,13 @@ apiRouter.post('/ai/analyze', requireAuth, async (req, res, next) => {
           continue;
         }
         if (isTransientOrQuota) {
-          return res.json({ answer: buildLocalTechnicalAnalysis(query) });
+          return res.json({ answer: buildLocalTechnicalAnalysis(query), mode: 'fallback' });
         }
         throw err;
       }
     }
 
-    return res.json({ answer: buildLocalTechnicalAnalysis(query) });
+    return res.json({ answer: buildLocalTechnicalAnalysis(query), mode: 'fallback' });
   } catch (err: any) {
     next(err);
   }

@@ -671,7 +671,7 @@ export const CustomersPage: React.FC = () => {
               rows={2}
               value={form.address}
               onChange={e => setForm(f => ({ ...f, address: e.target.value }))}
-              className="w-full p-3 rounded-[8px] border border-[var(--ba-border)] bg-white text-[14px] leading-5"
+              className="w-full p-3 rounded-[14px] border border-[var(--ba-border)] bg-white text-[14px] leading-5"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">

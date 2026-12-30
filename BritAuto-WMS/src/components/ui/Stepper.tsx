@@ -21,7 +21,7 @@ export const Stepper: React.FC<{
           <React.Fragment key={st.number}>
             <div className="flex items-center gap-2">
               <div
-                className={`w-6 h-6 rounded-[6px] flex items-center justify-center font-mono text-[11.5px] font-semibold transition-colors ${
+                className={`w-6 h-6 rounded-[10px] flex items-center justify-center font-mono text-[11.5px] font-semibold transition-colors ${
                   isDone
                     ? 'bg-[var(--ba-success)] text-white'
                     : isCurrent

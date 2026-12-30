@@ -21,21 +21,21 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   children,
 }) => {
   return (
-    <div className="space-y-4">
-      {/* Compact Header (ala _ref) */}
-      <header className="flex flex-wrap items-center justify-between gap-3 no-print">
-        <div className="flex items-center gap-2.5 min-w-0">
+    <div className="space-y-6">
+      {/* Family-inspired Display Header (Brit Auto palette) */}
+      <header className="flex flex-wrap items-center justify-between gap-4 no-print">
+        <div className="flex items-center gap-3.5 min-w-0">
           {Icon && (
-            <div className="w-8 h-8 rounded-[8px] bg-[var(--ba-accent-soft)] text-[var(--ba-primary)] flex items-center justify-center shrink-0">
-              <Icon className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+            <div className="w-10 h-10 rounded-full bg-[var(--ba-accent-soft)] text-[var(--ba-primary)] flex items-center justify-center shrink-0">
+              <Icon className="w-4.5 h-4.5 stroke-[1.9]" aria-hidden="true" />
             </div>
           )}
           <div className="min-w-0">
-            <h1 className="text-[19px] sm:text-[21px] font-bold text-[var(--ba-ink)] leading-tight tracking-tight truncate">
+            <h1 className="font-display text-[24px] sm:text-[28px] font-medium text-[var(--ba-ink)] leading-tight tracking-[-0.03em] truncate">
               {title}
             </h1>
             {subtitle && (
-              <p className="text-[12.5px] font-normal text-[var(--ba-ink-secondary)] mt-0.5 truncate">
+              <p className="text-[13.5px] font-normal text-[var(--ba-ink-secondary)] mt-0.5 truncate">
                 {subtitle}
               </p>
             )}

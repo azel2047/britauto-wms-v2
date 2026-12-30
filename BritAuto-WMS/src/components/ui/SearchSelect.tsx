@@ -110,7 +110,7 @@ export const SearchSelect: React.FC<SearchSelectProps> = ({
       </button>
 
       {open && (
-        <div className="absolute z-40 mt-1.5 w-full rounded-[10px] border border-[var(--ba-border)] bg-[var(--ba-surface)] shadow-[var(--shadow-overlay)] overflow-hidden">
+        <div className="absolute z-40 mt-1.5 w-full rounded-[20px] border border-[var(--ba-border)] bg-[var(--ba-surface)] shadow-[var(--shadow-overlay)] overflow-hidden">
           <div className="p-2 border-b border-[var(--ba-border-subtle)] relative">
             <Search className="w-3.5 h-3.5 text-[var(--ba-ink-muted)] absolute left-4.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -119,7 +119,7 @@ export const SearchSelect: React.FC<SearchSelectProps> = ({
               value={query}
               onChange={e => setQuery(e.target.value)}
               placeholder={searchPlaceholder}
-              className="w-full h-8 pl-8 pr-2.5 rounded-[6px] border border-[var(--ba-border)] bg-[var(--ba-canvas)] text-[12.5px] text-[var(--ba-ink)] focus:outline-none focus:border-[var(--ba-primary)]"
+              className="w-full h-8 pl-8 pr-2.5 rounded-[10px] border border-[var(--ba-border)] bg-[var(--ba-canvas)] text-[12.5px] text-[var(--ba-ink)] focus:outline-none focus:border-[var(--ba-primary)]"
             />
           </div>
           <ul className="max-h-56 overflow-y-auto divide-y divide-[var(--ba-border-subtle)]" role="listbox">

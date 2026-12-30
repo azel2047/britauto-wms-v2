@@ -2,16 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 
 export interface RevealProps {
   children: React.ReactNode;
-  /** Delay dalam milidetik untuk efek stagger ringan */
   delay?: number;
-  /** Arah muncul */
-  direction?: 'up' | 'fade' | 'none';
+  direction?: 'up' | 'left' | 'right' | 'scale' | 'clip' | 'fade' | 'none';
   className?: string;
 }
 
 /**
- * Komponen animasi muncul halus saat elemen masuk viewport (IntersectionObserver).
- * Ringan, tanpa library tambahan, dan otomatis mematuhi prefers-reduced-motion.
+ * Spring scroll-reveal dengan dukungan arah gerak, scale, dan editorial clip-mask.
+ * Otomatis instan saat prefers-reduced-motion: reduce.
  */
 export const Reveal: React.FC<RevealProps> = ({
   children,
@@ -40,24 +38,49 @@ export const Reveal: React.FC<RevealProps> = ({
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -36px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, [visible]);
 
-  const hiddenTransform =
-    direction === 'up' ? 'translateY(14px)' : 'translateY(0)';
+  const hiddenStyle = (): React.CSSProperties => {
+    switch (direction) {
+      case 'up':
+        return { opacity: 0, transform: 'translate3d(0, 34px, 0) scale(0.975)' };
+      case 'left':
+        return { opacity: 0, transform: 'translate3d(-32px, 0, 0)' };
+      case 'right':
+        return { opacity: 0, transform: 'translate3d(32px, 0, 0)' };
+      case 'scale':
+        return { opacity: 0, transform: 'scale(0.92)' };
+      case 'clip':
+        return { opacity: 0.01, transform: 'translate3d(0, 100%, 0)' };
+      case 'fade':
+        return { opacity: 0, transform: 'none' };
+      default:
+        return {};
+    }
+  };
+
+  const shownStyle: React.CSSProperties = {
+    opacity: 1,
+    transform: 'translate3d(0, 0, 0) scale(1)',
+  };
+
+  const transition =
+    direction === 'none'
+      ? undefined
+      : `opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform 720ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`;
 
   return (
     <div
       ref={ref}
-      className={className}
+      className={direction === 'clip' ? `overflow-hidden ${className}` : className}
       style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'translateY(0)' : hiddenTransform,
-        transition: `opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform 520ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`,
+        ...(visible ? shownStyle : hiddenStyle()),
+        transition,
         willChange: visible ? 'auto' : 'opacity, transform',
       }}
     >

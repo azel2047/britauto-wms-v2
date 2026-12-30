@@ -1,8 +1,9 @@
 import { db } from '../db/connection.ts';
 import { isServiceDue } from '../domain/src/reminder.ts';
+import { wibDateIso } from '../domain/src/invoice.ts';
 import { createNotification } from '../repositories/notifications.ts';
 
-export function calculateAndSyncReminders(todayIso = new Date().toISOString().slice(0, 10)) {
+export function calculateAndSyncReminders(todayIso = wibDateIso()) {
   const vehicles = db.prepare('SELECT * FROM vehicles').all() as {
     id: number;
     plate_current: string;
@@ -50,11 +51,14 @@ export function calculateAndSyncReminders(todayIso = new Date().toISOString().sl
     });
 
     if (due) {
-      const existingPending = db
-        .prepare(`SELECT id FROM service_followups WHERE vehicle_id = ? AND status = 'PENDING'`)
-        .get(v.id);
+      // Avoid recreating reminders for the same service cycle after SA marks CONTACTED or SKIPPED
+      const existingFollowup = db
+        .prepare(
+          `SELECT id FROM service_followups WHERE vehicle_id = ? AND (status = 'PENDING' OR due_date >= ? OR COALESCE(substr(updated_at, 1, 10), '') >= ?)`
+        )
+        .get(v.id, lastWo.last_date, lastWo.last_date);
 
-      if (!existingPending) {
+      if (!existingFollowup) {
         const diffKm = v.odometer_last - lastWo.odometer_in;
         const reason = `Servis terakhir ${lastWo.last_date} (Odometer +${diffKm.toLocaleString('id-ID')} km dari interval ${interval.km_interval.toLocaleString('id-ID')} km / ${interval.month_interval} bln)`;
         db.prepare(`

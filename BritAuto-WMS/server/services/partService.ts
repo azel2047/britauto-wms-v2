@@ -120,10 +120,20 @@ export function receiveStockIn(input: {
 
 export function returnWoPart(woPartId: number, qtyToReturn: number, userId: number) {
   return db.transaction(() => {
-    const wp = db.prepare('SELECT * FROM wo_parts WHERE id = ?').get(woPartId) as
-      | { id: number; work_order_id: number; part_id: number; qty: number; returned_qty: number }
+    const wp = db
+      .prepare(`
+        SELECT wp.*, wo.status as wo_status
+        FROM wo_parts wp
+        JOIN work_orders wo ON wo.id = wp.work_order_id
+        WHERE wp.id = ?
+      `)
+      .get(woPartId) as
+      | { id: number; work_order_id: number; part_id: number; qty: number; returned_qty: number; wo_status: string }
       | undefined;
     if (!wp) throw new AppError(404, 'PEMAKAIAN_PART_TIDAK_DITEMUKAN', 'Data pemakaian part tidak ditemukan.');
+    if (wp.wo_status === 'DITUTUP' || wp.wo_status === 'DIBATALKAN') {
+      throw new AppError(422, 'WO_SUDAH_DITUTUP', 'Tidak dapat meretur part dari WO yang sudah ditutup atau dibatalkan.');
+    }
 
     const remaining = wp.qty - wp.returned_qty;
     if (qtyToReturn <= 0 || qtyToReturn > remaining) {
@@ -310,11 +320,18 @@ export function approveOpname(opnameId: number, approved: boolean, userId: numbe
     if (approved) {
       for (const item of items) {
         if (item.diff !== 0) {
-          db.prepare('UPDATE parts SET stock_qty = ? WHERE id = ?').run(item.physical_qty, item.part_id);
+          // Apply delta so stock movements between opname creation and approval are preserved
+          const current = db.prepare('SELECT stock_qty FROM parts WHERE id = ?').get(item.part_id) as
+            | { stock_qty: number }
+            | undefined;
+          if (!current) continue;
+          const nextStock = Math.max(0, current.stock_qty + item.diff);
+          const appliedDiff = nextStock - current.stock_qty;
+          db.prepare('UPDATE parts SET stock_qty = ? WHERE id = ?').run(nextStock, item.part_id);
           db.prepare(`
             INSERT INTO stock_movements (part_id, type, qty, unit_cost, ref_type, ref_id, created_by, created_at)
             VALUES (?, 'ADJUST', ?, 0, 'OPNAME', ?, ?, datetime('now'))
-          `).run(item.part_id, item.diff, opnameId, userId);
+          `).run(item.part_id, appliedDiff, opnameId, userId);
         }
       }
     }

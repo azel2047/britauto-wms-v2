@@ -19,7 +19,7 @@ import { apiFetch } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { formatRupiah, formatDateId, formatDateTimeId, WO_STATUS_LABELS } from '../../lib/format';
 import { StatusBadge, PlateChip } from '../../components/domain/StatusBadge';
-import { CarBay3D } from '../../components/domain/CarBay3D';
+import { CarBay3D, resolveCarModelId } from '../../components/domain/CarBay3D';
 import { SearchSelect } from '../../components/ui/SearchSelect';
 import { PageLayout } from '../../components/layout/PageLayout';
 import {
@@ -377,7 +377,7 @@ export const WorkOrderNewPage: React.FC = () => {
                 key={s.num}
                 type="button"
                 onClick={() => setStep(s.num as 1 | 2 | 3)}
-                className={`h-10 px-3 rounded-[8px] border text-left text-[14px] leading-5 font-medium flex items-center justify-between cursor-pointer ${
+                className={`h-10 px-3 rounded-[14px] border text-left text-[14px] leading-5 font-medium flex items-center justify-between cursor-pointer ${
                   active
                     ? 'border-[var(--primary)] bg-[var(--primary-subtle)] text-[var(--ba-primary-text)] border-b-[3px] border-b-[var(--ba-accent)]'
                     : passed
@@ -468,7 +468,7 @@ export const WorkOrderNewPage: React.FC = () => {
                 value={issueText}
                 onChange={e => setIssueText(e.target.value)}
                 placeholder="Tulis satu keluhan per baris..."
-                className="w-full p-3 rounded-[8px] border border-[var(--ba-border)] bg-white text-[16px] leading-6 md:text-[14px] md:leading-5"
+                className="w-full p-3 rounded-[14px] border border-[var(--ba-border)] bg-white text-[16px] leading-6 md:text-[14px] md:leading-5"
               />
             </div>
 
@@ -497,7 +497,7 @@ export const WorkOrderNewPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="divide-y divide-[var(--border)] border border-[var(--ba-border)] rounded-[8px]">
+            <div className="divide-y divide-[var(--border)] border border-[var(--ba-border)] rounded-[14px]">
               {resolvedJobs.map(jt => {
                 const checked = selectedJobs.includes(jt.id);
                 return (
@@ -779,7 +779,7 @@ export const WorkOrderDetailPage: React.FC = () => {
               return (
                 <div
                   key={stepKey}
-                  className={`py-2 px-2.5 rounded-[6px] text-[12px] leading-4 flex items-center gap-2 ${
+                  className={`py-2 px-2.5 rounded-[10px] text-[12px] leading-4 flex items-center gap-2 ${
                     active
                       ? 'bg-[var(--primary-subtle)] text-[var(--ba-primary-text)] font-semibold border-b-2 border-[var(--ba-accent)]'
                       : passed
@@ -810,6 +810,8 @@ export const WorkOrderDetailPage: React.FC = () => {
         <aside className="lg:col-span-4 order-first lg:order-last space-y-6">
           <CarBay3D
             compact
+            modelId={resolveCarModelId(wo.brand, wo.model)}
+            showModelPicker={false}
             label={`${wo.brand || ''} ${wo.model || 'Kendaraan'} — ${wo.wo_number || ''}`.trim()}
             activeZones={['mesin', 'rem']}
           />
@@ -819,7 +821,7 @@ export const WorkOrderDetailPage: React.FC = () => {
             <h2 className="text-h3">Langkah Berikutnya</h2>
 
             {wo.status !== 'DITUTUP' && wo.status !== 'DIBATALKAN' && blockerReason && (
-              <div className="text-[12px] leading-4 text-[var(--warning)] bg-[var(--warning-bg)] px-3 py-2 rounded-[6px]">
+              <div className="text-[12px] leading-4 text-[var(--warning)] bg-[var(--warning-bg)] px-3 py-2 rounded-[10px]">
                 {blockerReason}
               </div>
             )}

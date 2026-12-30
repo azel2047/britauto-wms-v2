@@ -3,10 +3,10 @@ import React from 'react';
 export const Card: React.FC<
   React.HTMLAttributes<HTMLDivElement> & { padding?: 'none' | 'sm' | 'md' }
 > = ({ padding = 'md', className = '', children, ...props }) => {
-  const padClass = padding === 'none' ? 'p-0 overflow-hidden' : padding === 'sm' ? 'p-4' : 'p-4 sm:p-5';
+  const padClass = padding === 'none' ? 'p-0 overflow-hidden' : padding === 'sm' ? 'p-4 sm:p-5' : 'p-5 sm:p-6';
   return (
     <div
-      className={`rounded-[10px] bg-[var(--ba-surface)] border border-[var(--ba-border)] shadow-[var(--shadow-xs)] ${padClass} ${className}`}
+      className={`rounded-[20px] bg-[var(--ba-surface)] border border-[var(--ba-border)] shadow-[var(--shadow-xs)] ${padClass} ${className}`}
       {...props}
     >
       {children}
@@ -21,10 +21,10 @@ export const CardHeader: React.FC<{
   className?: string;
 }> = ({ title, subtitle, action, className = '' }) => (
   <div
-    className={`px-4 py-3 border-b border-[var(--ba-border-subtle)] flex items-center justify-between gap-3 ${className}`}
+    className={`px-5 py-4 border-b border-[var(--ba-border-subtle)] flex items-center justify-between gap-3 ${className}`}
   >
     <div className="min-w-0">
-      <h2 className="text-[14px] font-semibold text-[var(--ba-ink)] truncate">{title}</h2>
+      <h2 className="font-display text-[16px] font-medium tracking-[-0.02em] text-[var(--ba-ink)] truncate">{title}</h2>
       {subtitle && (
         <p className="text-[12px] text-[var(--ba-ink-muted)] mt-0.5 truncate">{subtitle}</p>
       )}
@@ -39,7 +39,7 @@ export const InsetPanel: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
   ...props
 }) => (
   <div
-    className={`rounded-[8px] bg-[var(--ba-inset)] border border-[var(--ba-border-subtle)] p-3 ${className}`}
+    className={`rounded-[14px] bg-[var(--ba-inset)] border border-[var(--ba-border-subtle)] p-3.5 ${className}`}
     {...props}
   >
     {children}
@@ -62,7 +62,7 @@ export const StatusCallout: React.FC<{
 
   return (
     <div
-      className={`rounded-[8px] border px-3 py-2.5 flex items-center gap-2 text-[13px] font-medium ${tones[tone]} ${className}`}
+      className={`rounded-[14px] border px-3.5 py-2.5 flex items-center gap-2 text-[13px] font-medium ${tones[tone]} ${className}`}
     >
       {Icon && <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />}
       <div className="min-w-0 flex-1">{children}</div>

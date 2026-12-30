@@ -334,7 +334,7 @@ export const InvoiceDetailPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="overflow-x-auto border border-[var(--ba-border)] rounded-[8px]">
+        <div className="overflow-x-auto border border-[var(--ba-border)] rounded-[14px]">
           <table className="wc-table">
             <thead>
               <tr>
@@ -678,7 +678,7 @@ export const ComplaintsPage: React.FC = () => {
               required
               value={form.description}
               onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-              className="w-full p-3 rounded-[8px] border border-[var(--ba-border)] bg-white text-[14px] leading-5"
+              className="w-full p-3 rounded-[14px] border border-[var(--ba-border)] bg-white text-[14px] leading-5"
             />
           </div>
 

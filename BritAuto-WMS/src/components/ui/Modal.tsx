@@ -1,6 +1,26 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import { X, AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from './Button';
+
+let supportsDisplayTransitionCache: boolean | undefined;
+function canTransitionDisplay(): boolean {
+  if (supportsDisplayTransitionCache !== undefined) return supportsDisplayTransitionCache;
+  if (typeof window === 'undefined' || !window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+    return false;
+  }
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = 'none';
+  supportsDisplayTransitionCache = getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransitionCache;
+}
+
+function supportsTopLayerExit(): boolean {
+  return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+}
 
 export const Modal: React.FC<{
   open?: boolean;
@@ -11,52 +31,79 @@ export const Modal: React.FC<{
   maxWidth?: string;
 }> = ({ open, isOpen, onClose, title, children, maxWidth = 'max-w-md' }) => {
   const visible = open ?? isOpen ?? false;
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    if (visible) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [visible, onClose]);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
 
-  if (!visible) return null;
+    if (visible) {
+      dialog.removeAttribute('data-closing');
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+      return;
+    }
+
+    if (dialog.open) {
+      if (supportsTopLayerExit()) {
+        dialog.close();
+      } else {
+        dialog.setAttribute('data-closing', '');
+        const anims = dialog.getAnimations({ subtree: true });
+        Promise.race([
+          Promise.allSettled(anims.map(a => a.finished)),
+          new Promise(r => setTimeout(r, 350)),
+        ]).finally(() => {
+          if (dialog.hasAttribute('data-closing')) {
+            dialog.removeAttribute('data-closing');
+            if (dialog.open) dialog.close();
+          }
+        });
+      }
+    }
+  }, [visible]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const onCancel = (e: Event) => {
+      e.preventDefault();
+      onClose();
+    };
+    dialog.addEventListener('cancel', onCancel);
+    return () => dialog.removeEventListener('cancel', onCancel);
+  }, [onClose]);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/35 backdrop-blur-[2px] overflow-y-auto no-print"
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      className="ba-dialog no-print"
       onClick={e => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-        className={`w-full ${maxWidth} bg-[var(--ba-surface)] rounded-[12px] border border-[var(--ba-border)] shadow-[var(--shadow-overlay)] overflow-hidden flex flex-col max-h-[90vh]`}
+        className={`w-[calc(100vw-24px)] sm:w-full ${maxWidth} bg-[var(--ba-surface)] rounded-[12px] border border-[var(--ba-border)] shadow-[var(--shadow-overlay)] overflow-hidden flex flex-col max-h-[88dvh]`}
       >
         <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[var(--ba-border-subtle)]">
-          <h2 id="modal-title" className="text-[15px] font-semibold text-[var(--ba-ink)]">
+          <h2 id={titleId} className="text-[15px] font-semibold text-[var(--ba-ink)]">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup dialog"
-            className="w-7 h-7 rounded-[6px] flex items-center justify-center text-[var(--ba-ink-muted)] hover:bg-[var(--ba-inset)] hover:text-[var(--ba-ink)] transition-colors shrink-0 cursor-pointer"
+            className="w-9 h-9 sm:w-8 sm:h-8 rounded-[10px] flex items-center justify-center text-[var(--ba-ink-muted)] hover:bg-[var(--ba-inset)] hover:text-[var(--ba-ink)] spring-press shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4 stroke-[2]" />
           </button>
         </div>
         <div className="p-5 overflow-y-auto">{children}</div>
       </div>
-    </div>
+    </dialog>
   );
 };
 
@@ -120,8 +167,8 @@ export const EmptyState: React.FC<{
   const label = action?.label || actionLabel;
 
   return (
-    <div className="rounded-[10px] bg-[var(--ba-surface)] border border-[var(--ba-border)] p-8 sm:p-10 text-center flex flex-col items-center justify-center my-3">
-      <div className="w-10 h-10 rounded-[8px] bg-[var(--ba-inset)] border border-[var(--ba-border-subtle)] flex items-center justify-center text-[var(--ba-ink-muted)] mb-3">
+    <div className="rounded-[20px] bg-[var(--ba-surface)] border border-[var(--ba-border)] p-8 sm:p-10 text-center flex flex-col items-center justify-center my-3">
+      <div className="w-10 h-10 rounded-[14px] bg-[var(--ba-inset)] border border-[var(--ba-border-subtle)] flex items-center justify-center text-[var(--ba-ink-muted)] mb-3">
         <Icon className="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
       </div>
       <h3 className="text-[14px] font-semibold text-[var(--ba-ink)]">{displayTitle}</h3>
@@ -145,7 +192,7 @@ export const ErrorCard: React.FC<{
 }> = ({ message = 'Gagal memuat data dari server. Periksa koneksi lalu coba lagi.', onRetry }) => (
   <div
     role="alert"
-    className="rounded-[10px] border border-[var(--ba-error)]/40 bg-[var(--ba-error-bg)] p-4 flex items-center justify-between gap-4 my-3"
+    className="rounded-[20px] border border-[var(--ba-error)]/40 bg-[var(--ba-error-bg)] p-4 flex items-center justify-between gap-4 my-3"
   >
     <div className="flex items-start gap-2.5 text-[var(--ba-error)] text-[13px] leading-5">
       <AlertCircle className="w-4 h-4 stroke-[2] shrink-0 mt-0.5" aria-hidden="true" />
@@ -161,7 +208,7 @@ export const ErrorCard: React.FC<{
 
 export const TableSkeleton: React.FC<{ rows?: number }> = ({ rows = 5 }) => (
   <div
-    className="rounded-[10px] bg-[var(--ba-surface)] border border-[var(--ba-border)] p-0 overflow-hidden divide-y divide-[var(--ba-border-subtle)]"
+    className="rounded-[20px] bg-[var(--ba-surface)] border border-[var(--ba-border)] p-0 overflow-hidden divide-y divide-[var(--ba-border-subtle)]"
     aria-busy="true"
     aria-label="Memuat data"
   >
@@ -205,7 +252,7 @@ export const PaginationBar: React.FC<{
           disabled={activePage <= 1}
           onClick={() => onPageChange(activePage - 1)}
           aria-label="Halaman sebelumnya"
-          className="w-7 h-7 rounded-[6px] border border-[var(--ba-border)] bg-[var(--ba-surface)] flex items-center justify-center text-[var(--ba-ink)] hover:bg-[var(--ba-inset)] disabled:opacity-40 cursor-pointer"
+          className="w-7 h-7 rounded-[10px] border border-[var(--ba-border)] bg-[var(--ba-surface)] flex items-center justify-center text-[var(--ba-ink)] hover:bg-[var(--ba-inset)] disabled:opacity-40 cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4 stroke-[2]" />
         </button>
@@ -217,7 +264,7 @@ export const PaginationBar: React.FC<{
           disabled={activePage >= calculatedTotalPages}
           onClick={() => onPageChange(activePage + 1)}
           aria-label="Halaman berikutnya"
-          className="w-7 h-7 rounded-[6px] border border-[var(--ba-border)] bg-[var(--ba-surface)] flex items-center justify-center text-[var(--ba-ink)] hover:bg-[var(--ba-inset)] disabled:opacity-40 cursor-pointer"
+          className="w-7 h-7 rounded-[10px] border border-[var(--ba-border)] bg-[var(--ba-surface)] flex items-center justify-center text-[var(--ba-ink)] hover:bg-[var(--ba-inset)] disabled:opacity-40 cursor-pointer"
         >
           <ChevronRight className="w-4 h-4 stroke-[2]" />
         </button>
@@ -239,7 +286,7 @@ export const FilterChip: React.FC<{
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-[8px] text-[12.5px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
+      className={`inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-[14px] text-[12.5px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
         active
           ? 'bg-[var(--ba-ink)] text-[var(--ba-surface)] border-[var(--ba-ink)]'
           : 'bg-[var(--ba-surface)] text-[var(--ba-ink-secondary)] border-[var(--ba-border)] hover:border-[var(--ba-border-strong)] hover:text-[var(--ba-ink)]'

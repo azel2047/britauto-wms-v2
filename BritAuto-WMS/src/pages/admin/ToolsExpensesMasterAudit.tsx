@@ -186,12 +186,12 @@ export const ToolsPage: React.FC = () => {
                       </td>
                       <td>
                         {l.returned_at ? (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] bg-[var(--success-bg)] text-[var(--success)] text-[12px] leading-4 font-medium">
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[10px] bg-[var(--success-bg)] text-[var(--success)] text-[12px] leading-4 font-medium">
                             <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.5]" />
                             <span>Kembali</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] bg-[var(--warning-bg)] text-[var(--warning)] text-[12px] leading-4 font-medium">
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[10px] bg-[var(--warning-bg)] text-[var(--warning)] text-[12px] leading-4 font-medium">
                             <Clock className="w-3.5 h-3.5 stroke-[1.5]" />
                             <span>Dipinjam</span>
                           </span>
@@ -494,7 +494,7 @@ export const MasterAdminPage: React.FC = () => {
   const [userForm, setUserForm] = useState({
     name: '',
     username: '',
-    password: 'Brit2026!',
+    password: '',
     role: 'TK' as Role,
   });
 
@@ -647,12 +647,12 @@ export const MasterAdminPage: React.FC = () => {
                     <td>{ROLE_LABELS[u.role as Role]}</td>
                     <td>
                       {u.locked_until && u.locked_until > Date.now() ? (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] bg-[var(--danger-bg)] text-[var(--danger)] text-[12px] leading-4 font-medium">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[10px] bg-[var(--danger-bg)] text-[var(--danger)] text-[12px] leading-4 font-medium">
                           <AlertTriangle className="w-3.5 h-3.5 stroke-[1.5]" />
                           <span>Terkunci</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] bg-[var(--success-bg)] text-[var(--success)] text-[12px] leading-4 font-medium">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[10px] bg-[var(--success-bg)] text-[var(--success)] text-[12px] leading-4 font-medium">
                           <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.5]" />
                           <span>Aktif</span>
                         </span>
@@ -887,7 +887,7 @@ export const AuditLogsPage: React.FC = () => {
                       </td>
                       <td>
                         {isDenied ? (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] bg-[var(--danger-bg)] text-[var(--danger)] text-[12px] leading-4 font-medium">
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[10px] bg-[var(--danger-bg)] text-[var(--danger)] text-[12px] leading-4 font-medium">
                             <AlertTriangle className="w-3.5 h-3.5 stroke-[1.5]" />
                             <span>{l.action}</span>
                           </span>

@@ -30,6 +30,13 @@ export function listNotificationsForUser(userId: number, role: string) {
   `).all(userId, role);
 }
 
-export function markNotificationRead(id: number) {
-  db.prepare(`UPDATE notifications SET read_at = datetime('now') WHERE id = ?`).run(id);
+export function markNotificationRead(id: number, userId: number, role: string): boolean {
+  const res = db
+    .prepare(`
+      UPDATE notifications
+      SET read_at = datetime('now')
+      WHERE id = ? AND (user_id = ? OR role = ? OR (user_id IS NULL AND role IS NULL))
+    `)
+    .run(id, userId, role);
+  return res.changes > 0;
 }

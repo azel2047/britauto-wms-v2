@@ -6,6 +6,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   size?: 'sm' | 'md' | 'lg';
   icon?: React.ElementType;
   trailingIcon?: React.ElementType;
+  shimmer?: boolean;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -13,18 +14,19 @@ export const Button: React.FC<ButtonProps> = ({
   size = 'md',
   icon: Icon,
   trailingIcon: TrailingIcon,
+  shimmer = false,
   children,
   className = '',
   disabled,
   ...props
 }) => {
   const base =
-    'inline-flex items-center justify-center font-semibold rounded-[8px] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap shrink-0';
+    'inline-flex items-center justify-center font-semibold tracking-[-0.01em] rounded-full spring-press cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap shrink-0';
 
   const sizes = {
-    sm: 'h-8 px-3 text-[12.5px] gap-1.5',
-    md: 'h-9 px-3.5 text-[13px] gap-1.5',
-    lg: 'h-11 px-5 text-[14px] gap-2',
+    sm: 'min-h-[36px] sm:h-8.5 px-4 text-[12.5px] gap-1.5',
+    md: 'min-h-[40px] sm:h-9.5 px-4.5 text-[13.5px] gap-2',
+    lg: 'min-h-[44px] px-6 text-[14px] gap-2',
   };
 
   const variants = {
@@ -41,7 +43,7 @@ export const Button: React.FC<ButtonProps> = ({
   return (
     <button
       disabled={disabled}
-      className={`${base} ${sizes[size]} ${variants[variant]} ${className}`}
+      className={`${base} ${sizes[size]} ${variants[variant]} ${shimmer ? 'btn-shimmer' : ''} ${className}`}
       {...props}
     >
       {Icon && <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
@@ -64,7 +66,7 @@ export const IconCircleButton: React.FC<{
       onClick={onClick}
       aria-label={ariaLabel}
       style={{ width: size, height: size }}
-      className={`rounded-[8px] bg-[var(--ba-accent-soft)] text-[var(--ba-primary-text)] flex items-center justify-center hover:bg-[var(--ba-primary)] hover:text-[var(--ba-on-primary)] transition-colors cursor-pointer shrink-0 ${className}`}
+      className={`rounded-full bg-[var(--ba-accent-soft)] text-[var(--ba-primary-text)] flex items-center justify-center hover:bg-[var(--ba-primary)] hover:text-[var(--ba-on-primary)] transition-all active:scale-95 cursor-pointer shrink-0 ${className}`}
     >
       <Icon className="w-4 h-4 stroke-[2]" aria-hidden="true" />
     </button>

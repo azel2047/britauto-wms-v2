@@ -41,6 +41,12 @@ export function clockOnJob(woJobId: number, user: { id: number; role: Role }) {
   if (!job.technician_id) {
     throw new AppError(422, 'BELUM_DITUGASKAN', 'Pekerjaan ini belum memiliki teknisi yang ditugaskan.');
   }
+  if (job.status === 'SELESAI') {
+    throw new AppError(422, 'PEKERJAAN_SUDAH_SELESAI', 'Pekerjaan yang sudah selesai tidak dapat di-Clock On kembali.');
+  }
+  if (['SELESAI_DIKERJAKAN', 'DIPERIKSA', 'DITUTUP', 'DIBATALKAN'].includes(job.wo_status)) {
+    throw new AppError(422, 'WO_TIDAK_AKTIF', 'Work order sudah selesai atau ditutup.');
+  }
 
   const isOwner = job.technician_id === user.id;
   checkAccess(user, 'clock', 'write', isOwner);
@@ -88,6 +94,12 @@ export function setWaitingPartJob(woJobId: number, user: { id: number; role: Rol
     | { id: number; work_order_id: number; technician_id: number | null; status: string }
     | undefined;
   if (!job) throw new AppError(404, 'PEKERJAAN_TIDAK_DITEMUKAN', 'Pekerjaan tidak ditemukan.');
+  if (!job.technician_id) {
+    throw new AppError(422, 'BELUM_DITUGASKAN', 'Pekerjaan ini belum memiliki teknisi yang ditugaskan.');
+  }
+  if (job.status === 'SELESAI') {
+    throw new AppError(422, 'PEKERJAAN_SUDAH_SELESAI', 'Pekerjaan yang sudah selesai tidak dapat diubah ke Menunggu Part.');
+  }
 
   const isOwner = job.technician_id === user.id;
   checkAccess(user, 'clock', 'write', isOwner);

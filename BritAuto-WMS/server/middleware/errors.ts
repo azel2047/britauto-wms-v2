@@ -67,6 +67,11 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
     return;
   }
   console.error('[Server Error]', err);
-  const message = err instanceof Error ? err.message : 'Terjadi kesalahan internal pada server';
+  const message =
+    process.env.NODE_ENV === 'production'
+      ? 'Terjadi kesalahan internal pada server'
+      : err instanceof Error
+      ? err.message
+      : 'Terjadi kesalahan internal pada server';
   res.status(500).json({ error: { code: 'SERVER_ERROR', message } });
 }

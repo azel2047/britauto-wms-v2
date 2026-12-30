@@ -1,0 +1,102 @@
+[
+  [
+    {
+      "width": 475,
+      "badge": "SA",
+      "color": "#0088ff",
+      "name": "Service Advisor",
+      "handle": "Peran Operasional · Penerimaan & QC",
+      "text": "Mencatat penerimaan unit, keluhan pelanggan, estimasi Work Order, pemeriksaan QC akhir, penerbitan faktur snapshot, hingga tindak lanjut garansi."
+    },
+    {
+      "width": 475,
+      "badge": "KR",
+      "color": "#00b85c",
+      "name": "Kepala Regu",
+      "handle": "Peran Operasional · Papan Penugasan",
+      "text": "Mengatur pembagian teknisi per bay, memantau durasi clock on/off aktual, menyetujui koreksi jam kerja, serta mengawasi peminjaman alat khusus."
+    },
+    {
+      "width": 450,
+      "badge": "TK",
+      "color": "#ff6a00",
+      "name": "Teknisi Bay",
+      "handle": "Peran Operasional · Eksekusi Servis",
+      "text": "Mengerjakan daftar tugas Work Order langsung dari tablet bay dengan tombol clock on/off, jeda tunggu spare part, dan catatan teknis."
+    },
+    {
+      "width": 475,
+      "badge": "SP",
+      "color": "#7b4dff",
+      "name": "Spare Part",
+      "handle": "Peran Operasional · Gudang OEM",
+      "text": "Mengelola katalog suku cadang, memproses pengeluaran part ke Work Order, menerima retur part batal, dan mengajukan persetujuan stock opname."
+    },
+    {
+      "width": 475,
+      "badge": "AD",
+      "color": "#1c1c1a",
+      "name": "Admin Bengkel",
+      "handle": "Peran Operasional · Master & Audit",
+      "text": "Mengatur master tarif jasa, mengelola akun pengguna 6 peran RBAC, mencatat pengeluaran operasional bengkel, dan meninjau audit log."
+    },
+    {
+      "width": 475,
+      "badge": "PM",
+      "color": "#0099a8",
+      "name": "Pemilik Bengkel",
+      "handle": "Peran Eksekutif · KPI & Persetujuan",
+      "text": "Memantau ringkasan pendapatan, produktivitas dan efisiensi teknisi secara real-time, serta menyetujui penyesuaian opname dan laporan bulanan."
+    }
+  ],
+  [
+    {
+      "width": 460,
+      "badge": "RR",
+      "color": "#2f353b",
+      "name": "Range Rover L460 & L405",
+      "handle": "Standar Inspeksi · Air Suspension",
+      "text": "Kalibrasi ketinggian Electronic Air Suspension, pengecekan pipa pendingin mesin AJ133/Ingenium, dan pemindaian penuh JLR Pathfinder."
+    },
+    {
+      "width": 450,
+      "badge": "JG",
+      "color": "#0e5a43",
+      "name": "Jaguar F-Type & XF",
+      "handle": "Standar Inspeksi · Powertrain & ECU",
+      "text": "Servis transmisi otomatis ZF 8HP, diagnosa sensor kelistrikan, kalibrasi rem performa tinggi, dan pemeliharaan sistem pendingin."
+    },
+    {
+      "width": 460,
+      "badge": "BT",
+      "color": "#6b4f35",
+      "name": "Bentley Continental GT",
+      "handle": "Standar Inspeksi · W12 & V8 Twin-Turbo",
+      "text": "Perawatan berkala mesin W12/V8, pemeriksaan sistem suspensi aktif 48V, serta dokumentasi riwayat servis dan odometer permanen."
+    },
+    {
+      "width": 460,
+      "badge": "RR",
+      "color": "#1a1a2e",
+      "name": "Rolls-Royce Ghost & Cullinan",
+      "handle": "Standar Inspeksi · Kalibrasi Kabin & V12",
+      "text": "Inspeksi menyeluruh sistem suspensi udara Planar, perawatan berkala mesin V12, serta uji QC ketat sebelum serah terima ke pemilik."
+    },
+    {
+      "width": 460,
+      "badge": "TV",
+      "color": "#0084ff",
+      "name": "Layar TV Ruang Tunggu",
+      "handle": "Privasi Pelanggan · UU PDP",
+      "text": "Antrean servis tampil otomatis lewat Server-Sent Events dengan plat nomor tersamar sehingga privasi pelanggan tetap terjaga."
+    },
+    {
+      "width": 460,
+      "badge": "FS",
+      "color": "#d94e1f",
+      "name": "Faktur Snapshot Permanen",
+      "handle": "Integritas Keuangan · Garansi 30 Hari",
+      "text": "Harga suku cadang dan tarif jasa terkunci saat faktur terbit sehingga perubahan master tarif tidak mengubah nilai transaksi historis."
+    }
+  ]
+]

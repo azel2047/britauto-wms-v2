@@ -32,7 +32,7 @@ export const ListRow: React.FC<ListRowProps> = ({
             }
           : undefined
       }
-      className={`rounded-[8px] bg-[var(--ba-inset)]/60 border border-[var(--ba-border-subtle)] px-3 py-2.5 flex items-center justify-between gap-3 transition-colors ${
+      className={`rounded-[14px] bg-[var(--ba-inset)]/60 border border-[var(--ba-border-subtle)] px-3 py-2.5 flex items-center justify-between gap-3 transition-colors ${
         onClick ? 'hover:bg-[var(--ba-accent-soft)]/50 hover:border-[var(--ba-border)] cursor-pointer' : ''
       } ${className}`}
     >

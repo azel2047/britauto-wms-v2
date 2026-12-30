@@ -9,6 +9,7 @@ import { PageLayout } from '../../components/layout/PageLayout';
 import { PlateChip } from '../../components/domain/StatusBadge';
 import { TableSkeleton, ErrorCard } from '../../components/ui/Modal';
 import { KpiCard } from '../../components/domain/KpiCard';
+import { HeroArtworkBackdrop } from '../../components/domain/FamilyCharacters';
 import { ListRow } from '../../components/domain/ListRow';
 import { Button } from '../../components/ui/Button';
 
@@ -123,26 +124,38 @@ export const OwnerMobileHomePage: React.FC = () => {
       }
     >
       <div className="space-y-6">
+        <section className="relative rounded-[28px] bg-[#F8F9FA] border border-[#ECEEF2] px-6 py-7 overflow-hidden no-print">
+          <HeroArtworkBackdrop width={1180} className="opacity-85" />
+          <div className="relative z-10 max-w-[520px] mx-auto text-center space-y-2 bg-white/85 backdrop-blur-[3px] rounded-[24px] px-6 py-4 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+            <h2 className="font-display text-[26px] sm:text-[30px] font-medium text-[#121212] tracking-[-0.03em]">
+              Ringkasan Eksekutif Brit Auto.
+            </h2>
+            <p className="text-[13.5px] text-[#5B616E]">
+              Periode {summary.currentPeriod} · {summary.activeWoCount ?? 0} Work Order aktif dan {summary.doneTodayCount ?? 0} selesai hari ini.
+            </p>
+          </div>
+        </section>
+
         {/* KPI Top 3 cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <KpiCard
             label="WO Aktif"
             value={summary.activeWoCount ?? 0}
-            icon={ClipboardList}
+            character="blue"
             caption={`${summary.doneTodayCount ?? 0} selesai hari ini`}
             onNavigate={() => navigate('/work-orders')}
           />
           <KpiCard
             label="Pendapatan Bulan Ini"
             value={formatRupiah(summary.revenueMonth)}
-            icon={TrendingUp}
+            character="green"
             caption={`Periode ${summary.currentPeriod}`}
             onNavigate={() => navigate('/reports')}
           />
           <KpiCard
             label="Stok Menipis"
             value={summary.lowStockCount ?? 0}
-            icon={AlertTriangle}
+            character="red"
             caption="Perlu pemesanan ulang"
             onNavigate={() => navigate('/parts')}
           />
@@ -158,7 +171,7 @@ export const OwnerMobileHomePage: React.FC = () => {
               {submittedOpnames.map(op => (
                 <div
                   key={op.id}
-                  className="p-3.5 rounded-[8px] bg-[var(--ba-inset)] border border-[var(--ba-border-subtle)] flex flex-wrap items-center justify-between gap-3"
+                  className="p-3.5 rounded-[14px] bg-[var(--ba-inset)] border border-[var(--ba-border-subtle)] flex flex-wrap items-center justify-between gap-3"
                 >
                   <div className="space-y-1">
                     <div className="text-[14px] font-bold text-[var(--ba-ink)]">
@@ -200,7 +213,7 @@ export const OwnerMobileHomePage: React.FC = () => {
           </div>
 
           {topFiveAttention.length === 0 ? (
-            <div className="p-3 rounded-[8px] bg-[var(--ba-success-bg)] flex items-center gap-2 text-[13px] font-semibold text-[var(--ba-success)]">
+            <div className="p-3 rounded-[14px] bg-[var(--ba-success-bg)] flex items-center gap-2 text-[13px] font-semibold text-[var(--ba-success)]">
               <CheckCircle2 className="w-4 h-4 stroke-[2]" />
               <span>Semua operasional berjalan lancar</span>
             </div>
@@ -233,7 +246,7 @@ export const OwnerMobileHomePage: React.FC = () => {
           </div>
 
           {activeWorkOrders.length === 0 ? (
-            <div className="p-3 rounded-[8px] bg-[var(--ba-success-bg)] flex items-center gap-2 text-[13px] font-semibold text-[var(--ba-success)]">
+            <div className="p-3 rounded-[14px] bg-[var(--ba-success-bg)] flex items-center gap-2 text-[13px] font-semibold text-[var(--ba-success)]">
               <CheckCircle2 className="w-4 h-4 stroke-[2]" />
               <span>Tidak ada WO yang sedang berjalan</span>
             </div>

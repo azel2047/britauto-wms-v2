@@ -15,7 +15,7 @@ export const PillTabs: React.FC<{
 }> = ({ tabs, activeTab, onChange, className = '' }) => {
   return (
     <div
-      className={`inline-flex items-center gap-1 p-1 bg-[var(--ba-inset)] border border-[var(--ba-border-subtle)] rounded-[8px] overflow-x-auto max-w-full ${className}`}
+      className={`inline-flex items-center gap-1 p-1 bg-[var(--ba-inset)] border border-[var(--ba-border-subtle)] rounded-[14px] overflow-x-auto max-w-full ${className}`}
     >
       {tabs.map(tab => {
         const isActive = tab.id === activeTab;
@@ -24,7 +24,7 @@ export const PillTabs: React.FC<{
             key={tab.id}
             type="button"
             onClick={() => onChange(tab.id)}
-            className={`inline-flex items-center gap-1.5 h-7.5 px-3 rounded-[6px] text-[12.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-1.5 h-7.5 px-3 rounded-[10px] text-[12.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
               isActive
                 ? 'bg-[var(--ba-surface)] text-[var(--ba-ink)] shadow-[var(--shadow-xs)] border border-[var(--ba-border)]'
                 : 'text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] border border-transparent'

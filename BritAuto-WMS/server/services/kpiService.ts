@@ -1,6 +1,6 @@
 import { db } from '../db/connection.ts';
 import { calcProductivity, calcEfficiency, isBonusEligible } from '../domain/src/kpi.ts';
-import { sumProductiveMinutes } from '../domain/src/clock.ts';
+import { durationMinutes } from '../domain/src/clock.ts';
 
 export function getTechnicianPerformance(period: string, filterTechId?: number) {
   const thresholdRow = db.prepare(`SELECT value FROM settings WHERE key = 'bonus_threshold'`).get() as
@@ -35,13 +35,10 @@ export function getTechnicianPerformance(period: string, filterTechId?: number) 
       duration_minutes: number | null;
     }[];
 
-    // Calculate productive minutes via domain sumProductiveMinutes or stored duration_minutes
-    const domainLogs = rawLogs.map(l => ({
-      clockOn: l.clock_on,
-      clockOff: l.clock_off,
-      waitingPart: Boolean(l.waiting_part),
-    }));
-    const productiveMinutes = sumProductiveMinutes(domainLogs);
+    // Respect KR time corrections stored in duration_minutes; fallback to clock_on..clock_off
+    const productiveMinutes = rawLogs
+      .filter(l => !l.waiting_part)
+      .reduce((acc, l) => acc + (l.duration_minutes ?? durationMinutes(l.clock_on, l.clock_off)), 0);
     const productiveHours = Number((productiveMinutes / 60).toFixed(2));
 
     const productivity = calcProductivity(productiveMinutes, availableMinutes);

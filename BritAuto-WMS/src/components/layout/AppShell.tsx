@@ -194,8 +194,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const unreadCount = safeNotifications.filter(n => !n.read_at).length;
 
   const isTechnician = user.role === 'TK';
-  const isOwner = user.role === 'PM';
-  const hasMobileBottomNav = isTechnician || isOwner;
+  const hasMobileBottomNav = true;
+  const mobileBottomItems = visibleNav.slice(0, isTechnician ? 2 : 4);
   const canOpenWaitingRoom =
     user.role === 'SA' || user.role === 'KR' || user.role === 'AD' || user.role === 'PM';
 
@@ -207,11 +207,15 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       ? 'Detail Invoice'
       : 'Halaman');
 
+  const isDemoMode = import.meta.env.DEV || import.meta.env.VITE_DEMO_MODE === 'true';
+
   const handleQuickSwitch = async (username: string) => {
+    if (!isDemoMode) return;
     try {
+      const demoPassword = import.meta.env.VITE_DEMO_PASSWORD || 'Brit2026!';
       const res = await apiFetch<{ token: string; user: any }>('/auth/login', {
         method: 'POST',
-        body: JSON.stringify({ username, password: 'Brit2026!' }),
+        body: JSON.stringify({ username, password: demoPassword }),
       });
       login(res.token, res.user);
       queryClient.clear();
@@ -241,13 +245,13 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       <aside
         aria-label="Navigasi Utama"
         className={`hidden md:flex flex-col shrink-0 bg-[var(--ba-sidebar)] border-r border-[var(--ba-border)] sticky top-0 h-screen z-30 no-print select-none transition-[width] duration-200 ${
-          sidebarOpen ? 'w-[228px]' : 'w-[60px]'
+          sidebarOpen ? 'w-[240px]' : 'w-[64px]'
         }`}
       >
         {/* Brand header */}
         <div
-          className={`h-12 border-b border-[var(--ba-border-subtle)] flex items-center shrink-0 ${
-            sidebarOpen ? 'px-3.5 justify-between' : 'px-2 justify-center'
+          className={`h-14 border-b border-[var(--ba-border-subtle)] flex items-center shrink-0 ${
+            sidebarOpen ? 'px-4 justify-between' : 'px-2 justify-center'
           }`}
         >
           <NavLink
@@ -268,7 +272,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               onClick={toggleSidebar}
               title="Perkecil sidebar"
               aria-label="Perkecil sidebar"
-              className="w-7 h-7 rounded-[6px] flex items-center justify-center text-[var(--ba-ink-muted)] hover:text-[var(--ba-ink)] hover:bg-black/5 cursor-pointer shrink-0"
+              className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--ba-ink-muted)] hover:text-[var(--ba-ink)] hover:bg-black/5 cursor-pointer shrink-0 transition-colors"
             >
               <PanelLeftClose className="w-4 h-4 stroke-[1.8]" aria-hidden="true" />
             </button>
@@ -296,11 +300,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   title={item.label}
                   aria-label={item.label}
                   className={({ isActive }) =>
-                    `flex items-center gap-2.5 rounded-[8px] text-[13px] font-medium transition-colors ${
-                      sidebarOpen ? 'h-8.5 px-2.5' : 'h-9 w-9 mx-auto justify-center'
+                    `flex items-center gap-2.5 rounded-full text-[13.5px] font-medium transition-all duration-150 ${
+                      sidebarOpen ? 'h-9.5 px-3.5' : 'h-9.5 w-9.5 mx-auto justify-center'
                     } ${
                       isActive
-                        ? 'bg-[var(--ba-accent-soft)] text-[var(--ba-primary-text)] font-semibold'
+                        ? 'bg-[var(--ba-accent-soft)] text-[var(--ba-primary-text)] font-semibold shadow-[var(--shadow-xs)]'
                         : 'text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] hover:bg-black/[0.04]'
                     }`
                   }
@@ -323,8 +327,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 to="/waiting-room"
                 title="Layar Ruang Tunggu"
                 aria-label="Layar Ruang Tunggu"
-                className={`flex items-center gap-2.5 rounded-[8px] text-[13px] font-medium text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] hover:bg-black/[0.04] transition-colors ${
-                  sidebarOpen ? 'h-8.5 px-2.5' : 'h-9 w-9 mx-auto justify-center'
+                className={`flex items-center gap-2.5 rounded-full text-[13.5px] font-medium text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] hover:bg-black/[0.04] transition-colors ${
+                  sidebarOpen ? 'h-9.5 px-3.5' : 'h-9.5 w-9.5 mx-auto justify-center'
                 }`}
               >
                 <Tv className="w-4 h-4 stroke-[1.9] shrink-0" aria-hidden="true" />
@@ -342,7 +346,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               onClick={toggleSidebar}
               title="Perlebar sidebar"
               aria-label="Perlebar sidebar"
-              className="w-9 h-8 mx-auto rounded-[6px] flex items-center justify-center text-[var(--ba-ink-muted)] hover:text-[var(--ba-ink)] hover:bg-black/5 cursor-pointer"
+              className="w-9 h-8 mx-auto rounded-[10px] flex items-center justify-center text-[var(--ba-ink-muted)] hover:text-[var(--ba-ink)] hover:bg-black/5 cursor-pointer"
             >
               <PanelLeftOpen className="w-4 h-4 stroke-[1.8]" aria-hidden="true" />
             </button>
@@ -352,8 +356,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             to="/"
             title="Halaman Utama"
             aria-label="Kembali ke Halaman Utama"
-            className={`w-full rounded-[8px] flex items-center gap-2 text-[12.5px] font-medium text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] hover:bg-black/[0.04] transition-colors ${
-              sidebarOpen ? 'h-8 px-2.5' : 'h-8 w-9 mx-auto justify-center'
+            className={`w-full rounded-full flex items-center gap-2.5 text-[13px] font-medium text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] hover:bg-black/[0.04] transition-colors ${
+              sidebarOpen ? 'h-9 px-3.5' : 'h-9 w-9 mx-auto justify-center'
             }`}
           >
             <Home className="w-4 h-4 stroke-[1.9] shrink-0" aria-hidden="true" />
@@ -368,8 +372,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             }}
             title="Keluar"
             aria-label="Keluar"
-            className={`w-full rounded-[8px] flex items-center gap-2 text-[12.5px] font-medium text-[var(--ba-ink-secondary)] hover:text-[var(--ba-error)] hover:bg-[var(--ba-error-bg)] transition-colors cursor-pointer ${
-              sidebarOpen ? 'h-8 px-2.5' : 'h-8 w-9 mx-auto justify-center'
+            className={`w-full rounded-full flex items-center gap-2.5 text-[13px] font-medium text-[var(--ba-ink-secondary)] hover:text-[var(--ba-error)] hover:bg-[var(--ba-error-bg)] transition-colors cursor-pointer ${
+              sidebarOpen ? 'h-9 px-3.5' : 'h-9 w-9 mx-auto justify-center'
             }`}
           >
             <LogOut className="w-4 h-4 stroke-[1.9] shrink-0" aria-hidden="true" />
@@ -380,15 +384,15 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Compact Topbar (3-zone: breadcrumb left | search center | user right) */}
-        <header className="h-12 bg-[var(--ba-surface)] border-b border-[var(--ba-border)] px-4 sm:px-5 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20 no-print">
+        {/* Topbar (Family airy glass bar, Brit Auto colors) */}
+        <header className="h-14 bg-[var(--ba-surface)]/92 backdrop-blur-md border-b border-[var(--ba-border)] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sticky top-0 z-20 no-print">
           <div className="flex items-center gap-2.5 min-w-0 shrink-0">
             {!isTechnician && (
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Buka menu"
-                className="md:hidden w-8 h-8 rounded-[6px] flex items-center justify-center text-[var(--ba-ink)] hover:bg-[var(--ba-inset)] shrink-0 cursor-pointer"
+                className="md:hidden w-8 h-8 rounded-[10px] flex items-center justify-center text-[var(--ba-ink)] hover:bg-[var(--ba-inset)] shrink-0 cursor-pointer"
               >
                 <Menu className="w-4.5 h-4.5 stroke-[2]" aria-hidden="true" />
               </button>
@@ -421,7 +425,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
           <div className="flex items-center gap-2 shrink-0">
             {/* Compact date */}
-            <span className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[var(--ba-inset)] text-[11.5px] font-medium text-[var(--ba-ink-secondary)]">
+            <span className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--ba-inset)] text-[12px] font-medium text-[var(--ba-ink-secondary)]">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--ba-accent)]" />
               {todayStr}
             </span>
@@ -433,7 +437,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 onClick={() => setNotifOpen(o => !o)}
                 aria-label={`Notifikasi (${unreadCount} belum dibaca)`}
                 aria-expanded={notifOpen}
-                className="relative w-8 h-8 rounded-[8px] border border-transparent hover:border-[var(--ba-border)] hover:bg-[var(--ba-inset)] flex items-center justify-center text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] transition-colors cursor-pointer"
+                className="relative w-9 h-9 rounded-full border border-transparent hover:border-[var(--ba-border)] hover:bg-[var(--ba-inset)] flex items-center justify-center text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] transition-colors cursor-pointer"
               >
                 <Bell className="w-4 h-4 stroke-[1.9]" aria-hidden="true" />
                 {unreadCount > 0 && (
@@ -445,7 +449,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 <div
                   role="region"
                   aria-label="Notifikasi"
-                  className="absolute right-0 mt-1.5 w-[calc(100vw-2rem)] max-w-sm bg-[var(--ba-surface)] border border-[var(--ba-border)] rounded-[10px] shadow-[var(--shadow-overlay)] z-50 overflow-hidden"
+                  className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-sm bg-[var(--ba-surface)] border border-[var(--ba-border)] rounded-[20px] shadow-[var(--shadow-overlay)] z-50 overflow-hidden"
                 >
                   <div className="px-4 py-2.5 border-b border-[var(--ba-border-subtle)] flex items-center justify-between">
                     <span className="font-semibold text-[13px] text-[var(--ba-ink)]">Notifikasi</span>
@@ -489,23 +493,25 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               )}
             </div>
 
-            {/* Demo Role Switcher + User Avatar (Top-Right) */}
+            {/* Demo Role Switcher (dev/demo only) + User Avatar (Top-Right) */}
             <div className="flex items-center gap-2 pl-2 border-l border-[var(--ba-border-subtle)]">
-              <select
-                id="topbar-role-switch"
-                aria-label="Ganti User Demo"
-                title="Ganti User Demo"
-                value={user.username}
-                onChange={e => handleQuickSwitch(e.target.value)}
-                className="hidden sm:block h-8 rounded-[6px] bg-[var(--ba-inset)] border border-[var(--ba-border)] text-[var(--ba-ink)] text-[12px] font-medium px-2 cursor-pointer hover:border-[var(--ba-border-strong)]"
-              >
-                {DEMO_ACCOUNTS.map(acc => (
-                  <option key={acc.username} value={acc.username}>
-                    {acc.label}
-                  </option>
-                ))}
-              </select>
-              <div className="w-7 h-7 rounded-[6px] bg-[var(--ba-ink)] text-[var(--ba-surface)] flex items-center justify-center font-bold text-[12px] shrink-0">
+              {isDemoMode && (
+                <select
+                  id="topbar-role-switch"
+                  aria-label="Ganti User Demo"
+                  title="Ganti User Demo"
+                  value={user.username}
+                  onChange={e => handleQuickSwitch(e.target.value)}
+                  className="hidden sm:block h-8.5 rounded-full bg-[var(--ba-inset)] border border-[var(--ba-border)] text-[var(--ba-ink)] text-[12px] font-medium px-3 cursor-pointer hover:border-[var(--ba-border-strong)]"
+                >
+                  {DEMO_ACCOUNTS.map(acc => (
+                    <option key={acc.username} value={acc.username}>
+                      {acc.label}
+                    </option>
+                  ))}
+                </select>
+              )}
+              <div className="w-8 h-8 rounded-full bg-[var(--ba-ink)] text-[var(--ba-surface)] flex items-center justify-center font-bold text-[12px] shrink-0">
                 {user.name.charAt(0).toUpperCase()}
               </div>
               <div className="hidden lg:flex flex-col text-left leading-tight">
@@ -546,7 +552,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Tutup menu"
-                className="w-8 h-8 rounded-[6px] flex items-center justify-center text-[var(--ba-ink-muted)] hover:text-[var(--ba-ink)] hover:bg-black/5 cursor-pointer"
+                className="w-8 h-8 rounded-[10px] flex items-center justify-center text-[var(--ba-ink-muted)] hover:text-[var(--ba-ink)] hover:bg-black/5 cursor-pointer"
               >
                 <X className="w-4 h-4 stroke-[2]" aria-hidden="true" />
               </button>
@@ -562,7 +568,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                     end={item.to === '/'}
                     onClick={() => setMobileMenuOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center gap-2.5 h-9 px-3 rounded-[8px] text-[13px] font-medium transition-colors ${
+                      `flex items-center gap-2.5 h-9 px-3 rounded-[14px] text-[13px] font-medium transition-colors ${
                         isActive
                           ? 'bg-[var(--ba-accent-soft)] text-[var(--ba-primary-text)] font-semibold'
                           : 'text-[var(--ba-ink-secondary)] hover:text-[var(--ba-ink)] hover:bg-black/[0.04]'
@@ -581,21 +587,23 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 <div className="text-[13px] font-semibold text-[var(--ba-ink)]">{user.name}</div>
                 <div className="text-[11.5px] text-[var(--ba-ink-muted)]">{ROLE_LABELS[user.role]}</div>
               </div>
-              <select
-                aria-label="Ganti Peran Demo"
-                value={user.username}
-                onChange={e => {
-                  setMobileMenuOpen(false);
-                  handleQuickSwitch(e.target.value);
-                }}
-                className="w-full h-9 px-2.5 rounded-[8px] bg-[var(--ba-surface)] border border-[var(--ba-border)] text-[var(--ba-ink)] text-[12.5px] font-medium"
-              >
-                {DEMO_ACCOUNTS.map(acc => (
-                  <option key={acc.username} value={acc.username}>
-                    Peran: {acc.label}
-                  </option>
-                ))}
-              </select>
+              {isDemoMode && (
+                <select
+                  aria-label="Ganti Peran Demo"
+                  value={user.username}
+                  onChange={e => {
+                    setMobileMenuOpen(false);
+                    handleQuickSwitch(e.target.value);
+                  }}
+                  className="w-full h-9 px-2.5 rounded-[14px] bg-[var(--ba-surface)] border border-[var(--ba-border)] text-[var(--ba-ink)] text-[12.5px] font-medium"
+                >
+                  {DEMO_ACCOUNTS.map(acc => (
+                    <option key={acc.username} value={acc.username}>
+                      Peran: {acc.label}
+                    </option>
+                  ))}
+                </select>
+              )}
               <button
                 type="button"
                 onClick={async () => {
@@ -603,7 +611,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   await logout();
                   navigate('/login');
                 }}
-                className="w-full h-9 flex items-center justify-center gap-2 rounded-[8px] text-[12.5px] font-semibold text-[var(--ba-error)] bg-[var(--ba-error-bg)] cursor-pointer"
+                className="w-full h-9 flex items-center justify-center gap-2 rounded-[14px] text-[12.5px] font-semibold text-[var(--ba-error)] bg-[var(--ba-error-bg)] cursor-pointer"
               >
                 <LogOut className="w-4 h-4 stroke-[2]" aria-hidden="true" />
                 <span>Keluar</span>
@@ -613,15 +621,15 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         </div>
       )}
 
-      {/* Mobile Bottom Navigation for Owner & Technician */}
+      {/* Mobile Thumb-Zone Bottom Navigation (all roles, 44px+ tap targets, safe-area) */}
       {hasMobileBottomNav && (
         <nav
           aria-label="Navigasi Bawah"
-          className={`md:hidden fixed bottom-0 inset-x-0 h-16 bg-[var(--ba-surface)] border-t border-[var(--ba-border)] grid z-40 no-print ${
+          className={`md:hidden fixed bottom-0 inset-x-0 min-h-[60px] glass-nav border-t border-[var(--ba-border)] grid z-40 no-print thumb-bar pt-1 ${
             isTechnician ? 'grid-cols-3' : 'grid-cols-4'
           }`}
         >
-          {visibleNav.map(item => {
+          {mobileBottomItems.map(item => {
             const Icon = item.icon;
             return (
               <NavLink
@@ -629,7 +637,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `flex flex-col items-center justify-center gap-1 min-h-[44px] px-1 text-[11px] font-semibold transition-colors ${
+                  `flex flex-col items-center justify-center gap-0.5 min-h-[44px] px-1 text-[10.5px] font-semibold spring-press transition-colors ${
                     isActive ? 'text-[var(--ba-primary-text)]' : 'text-[var(--ba-ink-muted)]'
                   }`
                 }
@@ -659,7 +667,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       {!isOnline && (
         <div
           role="status"
-          className="fixed bottom-20 md:bottom-5 left-5 z-50 flex items-center gap-2 rounded-[8px] bg-[var(--ba-warning-bg)] text-[var(--ba-warning)] border border-[var(--ba-border)] px-3.5 py-2 text-[12px] font-semibold shadow-sm no-print"
+          className="fixed bottom-20 md:bottom-5 left-5 z-50 flex items-center gap-2 rounded-[14px] bg-[var(--ba-warning-bg)] text-[var(--ba-warning)] border border-[var(--ba-border)] px-3.5 py-2 text-[12px] font-semibold shadow-sm no-print"
         >
           <WifiOff className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
           <span>Mode Offline</span>

@@ -633,7 +633,7 @@ export const StockOpnamePage: React.FC = () => {
                       Periode {op.period}
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded-[6px] text-[12px] leading-4 font-medium ${
+                      className={`px-2 py-0.5 rounded-[10px] text-[12px] leading-4 font-medium ${
                         op.status === 'APPROVED'
                           ? 'bg-[var(--success-bg)] text-[var(--success)]'
                           : op.status === 'SUBMITTED'
@@ -742,7 +742,7 @@ export const StockOpnamePage: React.FC = () => {
             />
           </div>
 
-          <div className="max-h-96 overflow-y-auto border border-[var(--ba-border)] rounded-[8px]">
+          <div className="max-h-96 overflow-y-auto border border-[var(--ba-border)] rounded-[14px]">
             <table className="wc-table">
               <thead>
                 <tr>
@@ -777,7 +777,7 @@ export const StockOpnamePage: React.FC = () => {
                               },
                             }))
                           }
-                          className="w-20 h-9 px-2 rounded-[6px] border border-[var(--ba-border)] text-right font-mono tabular-nums"
+                          className="w-20 h-9 px-2 rounded-[10px] border border-[var(--ba-border)] text-right font-mono tabular-nums"
                         />
                       </td>
                       <td className="text-right font-mono font-semibold tabular-nums">
@@ -798,7 +798,7 @@ export const StockOpnamePage: React.FC = () => {
                             }))
                           }
                           placeholder={diff !== 0 ? 'Wajib isi alasan...' : '-'}
-                          className="w-full h-9 px-2.5 rounded-[6px] border border-[var(--ba-border)] text-[14px]"
+                          className="w-full h-9 px-2.5 rounded-[10px] border border-[var(--ba-border)] text-[14px]"
                         />
                       </td>
                     </tr>

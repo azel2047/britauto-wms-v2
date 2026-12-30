@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Family';
+  src: url('https://assets.21st.dev/42nd/studio/be56b3652ed8b084de2b677890c0f5d9c7a97c516c9a3897b41b9897c214f96f/assets/Family-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -17,16 +24,17 @@
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Family', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --spacing-gutter: 20px;
 
-  --radius-frame: 12px;
-  --radius-card: 10px;
-  --radius-inset: 8px;
-  --radius-control: 8px;
-  --radius-plate: 6px;
-  --radius-icon-tile: 8px;
+  --radius-frame: 20px;
+  --radius-card: 20px;
+  --radius-inset: 14px;
+  --radius-control: 14px;
+  --radius-plate: 8px;
+  --radius-icon-tile: 9999px;
   --radius-pill: 9999px;
 
   --color-canvas: var(--ba-canvas);
@@ -57,43 +65,49 @@
 :root {
   color-scheme: light;
 
-  /* 1. Surface Ladder (3 tingkat hangat: sidebar → canvas → panel) */
-  --ba-sidebar: #ECEAE4;
-  --ba-canvas: #F4F3F1;
+  /* 1. Surface Ladder (Family pure white + crisp light neutral) */
+  --ba-sidebar: #F8F9FA;
+  --ba-canvas: #FFFFFF;
   --ba-surface: #FFFFFF;
-  --ba-inset: #F1EFEA;
+  --ba-inset: #F5F6F8;
 
-  /* 2. Borders (hairline tegas & bersih) */
-  --ba-border-subtle: #EAE7E1;
-  --ba-border: #DCD8D0;
-  --ba-border-strong: #B5AFA4;
+  /* 2. Borders (Family ultra-clean hairline) */
+  --ba-border-subtle: #F0F2F5;
+  --ba-border: #E6E8EC;
+  --ba-border-strong: #CDD2DA;
 
-  /* 3. Typography Colors (WCAG AA terverifikasi) */
-  --ba-ink: #141413;
-  --ba-ink-secondary: #524F49;
-  --ba-ink-muted: #68645C;
+  /* 3. Typography Colors (Family high-contrast neutral, WCAG AA) */
+  --ba-ink: #121212;
+  --ba-ink-secondary: #5B616E;
+  --ba-ink-muted: #848992;
 
-  /* 4. Brand Accent (ganti 4 baris ini untuk ubah warna utama se-aplikasi) */
-  --ba-accent: #F25C2A;
-  --ba-primary: #CC4317;
-  --ba-primary-text: #A83510;
-  --ba-accent-soft: #FBE9E1;
-  --ba-accent-soft-strong: #F4C4B2;
+  /* 4. Brand Accent (Family Electric Blue) */
+  --ba-accent: #0088FF;
+  --ba-primary: #0088FF;
+  --ba-primary-text: #006AD1;
+  --ba-accent-soft: #EAF4FF;
+  --ba-accent-soft-strong: #C7E3FF;
   --ba-on-primary: #FFFFFF;
 
-  /* 5. Status Colors */
-  --ba-success: #166534;
-  --ba-success-bg: #E7F4EC;
-  --ba-warning: #854D0E;
-  --ba-warning-bg: #F8EED8;
-  --ba-info: #1D4ED8;
-  --ba-info-bg: #E8F0FC;
-  --ba-error: #B42318;
-  --ba-error-bg: #FBE7E5;
+  /* 5. Status Colors (Family crisp semantics) */
+  --ba-success: #009E52;
+  --ba-success-bg: #E8FAEF;
+  --ba-warning: #B45309;
+  --ba-warning-bg: #FEF5E7;
+  --ba-info: #0077E6;
+  --ba-info-bg: #EAF4FF;
+  --ba-error: #D92D20;
+  --ba-error-bg: #FEECEC;
 
-  /* 6. Elevation (sangat halus — hierarki dibawa oleh surface + hairline) */
-  --shadow-xs: 0 1px 2px rgba(20, 20, 19, 0.04);
-  --shadow-overlay: 0 10px 28px rgba(20, 20, 19, 0.12);
+  /* 6. Elevation & Motion Tokens (spring physics, fluid type scale, spacing) */
+  --shadow-xs: 0 1px 2px rgba(20, 20, 19, 0.025), 0 8px 24px rgba(20, 20, 19, 0.04);
+  --shadow-overlay: 0 14px 36px rgba(20, 20, 19, 0.14);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-snappy: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --text-hero: clamp(2.8rem, 7.6vw, 6.4rem);
+  --text-section: clamp(1.55rem, 2.8vw, 2.35rem);
+  --space-section-sm: clamp(2.5rem, 5vw, 4rem);
+  --space-section-lg: clamp(3.5rem, 7vw, 5.5rem);
 
   /* 7. Legacy Semantic Aliases (agar komponen lama tetap selaras) */
   --bg: var(--ba-canvas);
@@ -132,9 +146,9 @@
   --error: var(--ba-error);
   --error-bg: var(--ba-error-bg);
 
-  --radius-card: 10px;
-  --radius-inset: 8px;
-  --radius-control: 8px;
+  --radius-card: 20px;
+  --radius-inset: 14px;
+  --radius-control: 14px;
   --radius-badge: 9999px;
   --shadow-popover: var(--shadow-overlay);
 }
@@ -152,11 +166,11 @@
   --ba-ink: #EEEDE8;
   --ba-ink-secondary: #CFCDC6;
   --ba-ink-muted: #A19E95;
-  --ba-accent: #F47043;
-  --ba-primary: #E05A2B;
-  --ba-primary-text: #F79775;
-  --ba-accent-soft: #3B2821;
-  --ba-accent-soft-strong: #5C3729;
+  --ba-accent: #38A3FF;
+  --ba-primary: #0088FF;
+  --ba-primary-text: #6CC0FF;
+  --ba-accent-soft: #172B40;
+  --ba-accent-soft-strong: #1F3D5C;
   --ba-on-primary: #FFFFFF;
   --ba-success: #6BBD85;
   --ba-success-bg: #24362A;
@@ -191,35 +205,50 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, .font-display {
+h1, h2, .font-display {
+  font-family: var(--font-display);
+  color: var(--ba-ink);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+h3, h4 {
   font-family: var(--font-sans);
   color: var(--ba-ink);
+  letter-spacing: -0.015em;
   margin: 0;
 }
 
 .text-display {
-  font-size: 28px;
-  line-height: 1.2;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 
 .text-h1 {
-  font-size: 22px;
-  line-height: 1.25;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.025em;
 }
 
 .text-h2 {
-  font-size: 16px;
-  line-height: 1.35;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .text-h3 {
-  font-size: 14px;
+  font-size: 14.5px;
   line-height: 1.4;
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .font-mono {
@@ -276,18 +305,18 @@ h1, h2, h3, h4, .font-display {
   border-left-color: var(--ba-ink-muted);
 }
 
-/* Cards & Insets (hairline flat style ala _ref) */
+/* Cards & Insets (Family soft tactile style, Brit Auto colors) */
 .wc-card {
   background-color: var(--ba-surface);
   border: 1px solid var(--ba-border);
   border-radius: var(--radius-card);
-  padding: 16px;
+  padding: 18px;
   box-shadow: var(--shadow-xs);
 }
 
 @media (min-width: 640px) {
   .wc-card {
-    padding: 20px;
+    padding: 22px;
   }
 }
 
@@ -304,14 +333,14 @@ h1, h2, h3, h4, .font-display {
   background-color: var(--ba-inset);
   border: 1px solid var(--ba-border-subtle);
   border-radius: var(--radius-inset);
-  padding: 12px 14px;
+  padding: 14px 16px;
 }
 
 @layer components {
-  /* Controls (radius 8px disiplin) — di @layer components agar utility pl-9 / pr-* selalu menang */
+  /* Controls (Family rounded tactile inputs) */
   .wc-input {
-    height: 36px;
-    padding: 6px 12px;
+    height: 40px;
+    padding: 8px 14px;
     border-radius: var(--radius-control);
     border: 1px solid var(--ba-border);
     background-color: var(--ba-surface);
@@ -348,17 +377,24 @@ a:focus-visible,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 6px 14px;
-  border-radius: var(--radius-control);
-  font-size: 13px;
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 18px;
+  border-radius: 9999px;
+  font-size: 13.5px;
   line-height: 18px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition: transform 180ms var(--ease-spring-snappy), background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.wc-btn-primary:active:not(:disabled),
+.wc-btn-secondary:active:not(:disabled),
+.wc-btn-danger:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .wc-btn-primary {
@@ -483,13 +519,254 @@ a:focus-visible,
   background-clip: content-box;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+/* Glassmorphism accent (dose cap: max 2 surfaces — sticky nav + 3D HUD) */
+.glass-nav {
+  background-color: color-mix(in oklab, var(--ba-surface) 84%, transparent);
+  backdrop-filter: blur(12px) saturate(1.15);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+}
+
+.glass-hud {
+  background-color: color-mix(in oklab, var(--ba-surface) 86%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Tactile spring micro-interactions (opt-in under no-preference) */
+.spring-press {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.spring-card {
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 200ms ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spring-press {
+    transition: transform 240ms var(--ease-spring-snappy), background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 200ms ease;
   }
+  .spring-press:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  .spring-press:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+  .spring-card {
+    transition: transform 340ms var(--ease-spring), border-color 180ms ease, background-color 180ms ease, box-shadow 260ms ease;
+  }
+  .spring-card:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 14px 30px rgba(20, 20, 19, 0.08);
+  }
+}
+
+/* Editorial Kinetic Hero Line Reveal */
+.hero-line-mask {
+  overflow: hidden;
+  display: block;
+}
+.hero-line-inner {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line-inner {
+    animation: ba-hero-rise 820ms var(--ease-spring) both;
+    animation-delay: calc(var(--line-i, 0) * 110ms);
+  }
+}
+@keyframes ba-hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Editorial Hover Sweep Row (for numbered service list) */
+.row-sweep {
+  position: relative;
+  overflow: hidden;
+  transition: color 220ms ease, border-color 220ms ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row-sweep::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--ba-surface);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 320ms var(--ease-spring);
+    z-index: 0;
+  }
+  .row-sweep:hover::before {
+    transform: scaleY(1);
+  }
+}
+
+/* Shimmer CTA button (primary action focus) */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%) skewX(-18deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    animation: ba-shimmer 3.8s var(--ease-spring) infinite;
+    pointer-events: none;
+  }
+}
+@keyframes ba-shimmer {
+  0%, 55% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(140%) skewX(-18deg); }
+}
+
+/* Accessible Marquee (pauses on hover, button toggle, or reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: ba-marquee 26s linear infinite;
+  }
+  .marquee-track:hover,
+  .marquee-track[data-paused="true"] {
+    animation-play-state: paused;
+  }
+}
+@keyframes ba-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Stagger entrance utility */
+@media (prefers-reduced-motion: no-preference) {
+  .stagger-item {
+    animation: ba-stagger-in 580ms var(--ease-spring) both;
+    animation-delay: calc(var(--stagger-i, 0) * 75ms);
+  }
+}
+@keyframes ba-stagger-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Native Top-Layer <dialog> Entry & Exit Animations (@starting-style + allow-discrete + fallback) */
+dialog.ba-dialog {
+  opacity: 0;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: visible;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-spring);
+  transition-behavior: allow-discrete;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.ba-dialog {
+    transform: translateY(12px) scale(0.97);
+  }
+}
+dialog.ba-dialog::backdrop {
+  background-color: rgb(20 20 19 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+dialog.ba-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+}
+@starting-style {
+  dialog.ba-dialog[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.ba-dialog[open]:where(:not([data-closing])) {
+    transform: translateY(0) scale(1);
+  }
+  @starting-style {
+    dialog.ba-dialog[open]:where(:not([data-closing])) {
+      transform: translateY(12px) scale(0.97);
+    }
+  }
+}
+dialog.ba-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgb(20 20 19 / 0.42);
+}
+@starting-style {
+  dialog.ba-dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: rgb(20 20 19 / 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.ba-dialog,
+  dialog.ba-dialog::backdrop {
+    transition-duration: 100ms;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Mobile Thumb-Zone Bottom Bar */
+.thumb-bar {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Brit Auto Motorsport Studio Theme (inspired by editorial automotive scrollytelling) */
+.ba-studio-bg {
+  background-color: #D4CEC8;
+}
+
+.ba-stripe-diagonal {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  width: 120%;
+  height: 112px;
+  transform: rotate(-28deg);
+  transform-origin: left center;
+  background: linear-gradient(
+    to bottom,
+    #00C94D 0%,
+    #00C94D 33.33%,
+    #0088FF 33.33%,
+    #0088FF 66.66%,
+    #121212 66.66%,
+    #121212 100%
+  );
+  opacity: 0.92;
+}
+
+.ba-stripe-horizontal {
+  background: linear-gradient(
+    to bottom,
+    #00C94D 0%,
+    #00C94D 33.33%,
+    #0088FF 33.33%,
+    #0088FF 66.66%,
+    #121212 66.66%,
+    #121212 100%
+  );
 }
 
 @media print {

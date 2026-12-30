@@ -30,8 +30,8 @@ export const Input: React.FC<InputProps> = ({
         )}
         <input
           id={inputId}
-          className={`h-9 w-full rounded-[8px] border border-[var(--ba-border)] bg-[var(--ba-surface)] px-3 text-[13.5px] text-[var(--ba-ink)] placeholder:text-[var(--ba-ink-muted)] transition-colors hover:border-[var(--ba-border-strong)] focus:border-[var(--ba-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ba-primary)]/15 disabled:bg-[var(--ba-inset)] ${
-            Icon ? 'pl-9' : ''
+          className={`h-10 w-full rounded-[14px] border border-[var(--ba-border)] bg-[var(--ba-surface)] px-3.5 text-[13.5px] text-[var(--ba-ink)] placeholder:text-[var(--ba-ink-muted)] transition-colors hover:border-[var(--ba-border-strong)] focus:border-[var(--ba-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ba-primary)]/15 disabled:bg-[var(--ba-inset)] ${
+            Icon ? 'pl-10' : ''
           } ${error ? 'border-[var(--ba-error)] focus:border-[var(--ba-error)]' : ''} ${className}`}
           {...props}
         />
@@ -65,7 +65,7 @@ export const Select: React.FC<SelectProps> = ({
       )}
       <select
         id={selectId}
-        className={`h-9 w-full rounded-[8px] border border-[var(--ba-border)] bg-[var(--ba-surface)] px-3 text-[13.5px] text-[var(--ba-ink)] transition-colors hover:border-[var(--ba-border-strong)] focus:border-[var(--ba-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ba-primary)]/15 disabled:bg-[var(--ba-inset)] cursor-pointer ${
+        className={`h-10 w-full rounded-[14px] border border-[var(--ba-border)] bg-[var(--ba-surface)] px-3.5 text-[13.5px] text-[var(--ba-ink)] transition-colors hover:border-[var(--ba-border-strong)] focus:border-[var(--ba-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ba-primary)]/15 disabled:bg-[var(--ba-inset)] cursor-pointer ${
           error ? 'border-[var(--ba-error)]' : ''
         } ${className}`}
         {...props}
@@ -101,7 +101,7 @@ export const SearchPill: React.FC<{
 
   return (
     <form onSubmit={handleSubmit} className={`relative flex items-center ${className}`}>
-      <Search className="w-3.5 h-3.5 text-[var(--ba-ink-muted)] absolute left-3 pointer-events-none" aria-hidden="true" />
+      <Search className="w-4 h-4 text-[var(--ba-ink-muted)] absolute left-3.5 pointer-events-none" aria-hidden="true" />
       <input
         ref={inputRef}
         type="search"
@@ -109,9 +109,9 @@ export const SearchPill: React.FC<{
         onChange={e => onChange(e.target.value)}
         aria-label={ariaLabel}
         placeholder={placeholder}
-        className="w-full h-8 pl-9 pr-12 rounded-[8px] border border-[var(--ba-border)] bg-[var(--ba-inset)] focus:bg-[var(--ba-surface)] text-[13px] text-[var(--ba-ink)] placeholder:text-[var(--ba-ink-muted)] transition-colors hover:border-[var(--ba-border-strong)] focus:border-[var(--ba-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ba-primary)]/15"
+        className="w-full h-9 pl-10 pr-12 rounded-full border border-[var(--ba-border)] bg-[var(--ba-inset)] focus:bg-[var(--ba-surface)] text-[13px] text-[var(--ba-ink)] placeholder:text-[var(--ba-ink-muted)] transition-all hover:border-[var(--ba-border-strong)] focus:border-[var(--ba-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ba-primary)]/15"
       />
-      <kbd className="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded bg-[var(--ba-surface)] border border-[var(--ba-border)] text-[10px] font-mono text-[var(--ba-ink-muted)] absolute right-2 pointer-events-none">
+      <kbd className="hidden lg:inline-flex items-center px-2 py-0.5 rounded-full bg-[var(--ba-surface)] border border-[var(--ba-border)] text-[10px] font-mono text-[var(--ba-ink-muted)] absolute right-2 pointer-events-none">
         ⌘K
       </kbd>
     </form>

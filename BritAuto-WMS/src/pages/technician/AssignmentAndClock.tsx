@@ -8,6 +8,7 @@ import { PageLayout } from '../../components/layout/PageLayout';
 import { StatusBadge, PlateChip } from '../../components/domain/StatusBadge';
 import { EmptyState, TableSkeleton, ErrorCard } from '../../components/ui/Modal';
 import { Button } from '../../components/ui/Button';
+import { HeroArtworkBackdrop } from '../../components/domain/FamilyCharacters';
 
 export const AssignmentBoardPage: React.FC = () => {
   const navigate = useNavigate();
@@ -73,7 +74,7 @@ export const AssignmentBoardPage: React.FC = () => {
           onAction={() => setFilterMode('ALL')}
         />
       ) : (
-        <div className="rounded-[10px] bg-[var(--ba-surface)] border border-[var(--ba-border)] p-0 overflow-hidden divide-y divide-[var(--ba-border-subtle)] shadow-[var(--shadow-xs)]">
+        <div className="rounded-[20px] bg-[var(--ba-surface)] border border-[var(--ba-border)] p-0 overflow-hidden divide-y divide-[var(--ba-border-subtle)] shadow-[var(--shadow-xs)]">
           {displayedWos.map((wo: any) => (
             <div
               key={wo.id}
@@ -203,7 +204,7 @@ export const TechnicianJobsPage: React.FC = () => {
               id="tech-select"
               value={selectedTechId}
               onChange={e => setSelectedTechId(e.target.value)}
-              className="h-9 px-3 rounded-[8px] border border-[var(--ba-border)] bg-[var(--ba-surface)] text-[13px] font-medium"
+              className="h-9 px-3 rounded-[14px] border border-[var(--ba-border)] bg-[var(--ba-surface)] text-[13px] font-medium"
             >
               <option value="">Semua teknisi</option>
               {technicians.map((t: any) => (
@@ -218,18 +219,31 @@ export const TechnicianJobsPage: React.FC = () => {
     >
       {isLoading ? (
         <TableSkeleton rows={4} />
-      ) : isError ? (
-        <ErrorCard onRetry={() => refetch()} />
-      ) : jobs.length === 0 ? (
-        <EmptyState icon={Wrench} message="Belum ada pekerjaan yang ditugaskan." />
       ) : (
+        <div className="space-y-5">
+          <section className="relative rounded-[28px] bg-[#F8F9FA] border border-[#ECEEF2] px-6 py-6 overflow-hidden no-print">
+            <HeroArtworkBackdrop width={1180} className="opacity-85" />
+            <div className="relative z-10 max-w-[500px] mx-auto text-center space-y-1.5 bg-white/85 backdrop-blur-[3px] rounded-[24px] px-6 py-4 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+              <h2 className="font-display text-[24px] sm:text-[28px] font-medium text-[#121212] tracking-[-0.03em]">
+                Halo, {user?.name?.split(' ')[0] || 'Teknisi'}.
+              </h2>
+              <p className="text-[13.5px] text-[#5B616E]">
+                {jobs.length} tugas bay aktif hari ini. Gunakan tombol Clock On dan Clock Off untuk mencatat jam kerja.
+              </p>
+            </div>
+          </section>
+          {isError ? (
+            <ErrorCard onRetry={() => refetch()} />
+          ) : jobs.length === 0 ? (
+            <EmptyState icon={Wrench} message="Belum ada pekerjaan yang ditugaskan." />
+          ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {jobs.map((j: any) => {
             const isRunning = j.status === 'BERJALAN';
             return (
               <div
                 key={j.id}
-                className={`rounded-[10px] bg-[var(--ba-surface)] p-5 border transition-all flex flex-col justify-between gap-4 shadow-[var(--shadow-xs)] ${
+                className={`rounded-[20px] bg-[var(--ba-surface)] p-5 border transition-all flex flex-col justify-between gap-4 shadow-[var(--shadow-xs)] ${
                   isRunning ? 'border-[var(--ba-primary)] ring-2 ring-[var(--ba-accent-soft)]' : 'border-[var(--ba-border)]'
                 }`}
               >
@@ -272,7 +286,7 @@ export const TechnicianJobsPage: React.FC = () => {
                       type="button"
                       onClick={() => clockOnMutation.mutate(j.id)}
                       disabled={clockOnMutation.isPending}
-                      className="w-full h-14 rounded-[10px] bg-[var(--ba-primary)] hover:bg-[var(--ba-primary-text)] text-white text-[16px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
+                      className="w-full h-14 rounded-[20px] bg-[var(--ba-primary)] hover:bg-[var(--ba-primary-text)] text-white text-[16px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
                     >
                       <Play className="w-5 h-5 stroke-[2.2]" />
                       <span>Mulai Kerja</span>
@@ -283,7 +297,7 @@ export const TechnicianJobsPage: React.FC = () => {
                         type="button"
                         onClick={() => clockOffMutation.mutate(j.id)}
                         disabled={clockOffMutation.isPending}
-                        className="w-full h-14 rounded-[10px] bg-[var(--ba-success)] hover:bg-[var(--ba-success)] text-white text-[16px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
+                        className="w-full h-14 rounded-[20px] bg-[var(--ba-success)] hover:bg-[var(--ba-success)] text-white text-[16px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
                       >
                         <Square className="w-5 h-5 stroke-[2.2]" />
                         <span>Selesai Kerja</span>
@@ -292,14 +306,14 @@ export const TechnicianJobsPage: React.FC = () => {
                         type="button"
                         onClick={() => waitingPartMutation.mutate(j.id)}
                         disabled={waitingPartMutation.isPending}
-                        className="w-full h-10 rounded-[8px] bg-[var(--ba-inset)] hover:bg-[var(--ba-border)] text-[var(--ba-ink)] text-[14px] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer border border-[var(--ba-border)]"
+                        className="w-full h-10 rounded-[14px] bg-[var(--ba-inset)] hover:bg-[var(--ba-border)] text-[var(--ba-ink)] text-[14px] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer border border-[var(--ba-border)]"
                       >
                         <PauseCircle className="w-4 h-4 stroke-[2]" />
                         <span>Tunggu Part</span>
                       </button>
                     </div>
                   ) : (
-                    <div className="w-full h-11 rounded-[8px] bg-[var(--ba-success-bg)] text-[var(--ba-success)] font-bold text-[14px] flex items-center justify-center gap-2 tabular-nums">
+                    <div className="w-full h-11 rounded-[14px] bg-[var(--ba-success-bg)] text-[var(--ba-success)] font-bold text-[14px] flex items-center justify-center gap-2 tabular-nums">
                       <CheckCircle2 className="w-5 h-5 stroke-[2]" />
                       <span>Selesai ({j.total_productive_minutes} mnt)</span>
                     </div>
@@ -308,6 +322,8 @@ export const TechnicianJobsPage: React.FC = () => {
               </div>
             );
           })}
+        </div>
+      )}
         </div>
       )}
     </PageLayout>

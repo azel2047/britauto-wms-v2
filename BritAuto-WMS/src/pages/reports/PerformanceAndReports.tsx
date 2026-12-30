@@ -137,17 +137,17 @@ export const RemindersPage: React.FC = () => {
                     </td>
                     <td>
                       {r.status === 'CONTACTED' ? (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] bg-[var(--success-bg)] text-[var(--success)] text-[12px] leading-4 font-medium">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[10px] bg-[var(--success-bg)] text-[var(--success)] text-[12px] leading-4 font-medium">
                           <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.5]" />
                           <span>Dihubungi</span>
                         </span>
                       ) : r.status === 'SKIPPED' ? (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] bg-[var(--info-bg)] text-[var(--info)] text-[12px] leading-4 font-medium">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[10px] bg-[var(--info-bg)] text-[var(--info)] text-[12px] leading-4 font-medium">
                           <XCircle className="w-3.5 h-3.5 stroke-[1.5]" />
                           <span>Dilewati</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] bg-[var(--warning-bg)] text-[var(--warning)] text-[12px] leading-4 font-medium">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[10px] bg-[var(--warning-bg)] text-[var(--warning)] text-[12px] leading-4 font-medium">
                           <Clock className="w-3.5 h-3.5 stroke-[1.5]" />
                           <span>Menunggu</span>
                         </span>
@@ -245,7 +245,7 @@ export const RemindersPage: React.FC = () => {
               required
               value={followupForm.result}
               onChange={e => setFollowupForm(f => ({ ...f, result: e.target.value }))}
-              className="w-full p-3 rounded-[8px] border border-[var(--ba-border)] bg-white text-[14px] leading-5"
+              className="w-full p-3 rounded-[14px] border border-[var(--ba-border)] bg-white text-[14px] leading-5"
             />
           </div>
           <div className="flex justify-end gap-2">
@@ -387,12 +387,12 @@ export const TechnicianPerformancePage: React.FC = () => {
                     <td className="text-right font-mono tabular-nums">{t.efficiencyPercent}%</td>
                     <td>
                       {t.bonusEligible ? (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] bg-[var(--success-bg)] text-[var(--success)] text-[12px] leading-4 font-medium">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[10px] bg-[var(--success-bg)] text-[var(--success)] text-[12px] leading-4 font-medium">
                           <Award className="w-3.5 h-3.5 stroke-[1.5]" />
                           <span>Berhak bonus</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] bg-[var(--info-bg)] text-[var(--info)] text-[12px] leading-4 font-medium">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[10px] bg-[var(--info-bg)] text-[var(--info)] text-[12px] leading-4 font-medium">
                           <span>Di bawah ambang</span>
                         </span>
                       )}
@@ -485,17 +485,21 @@ export const MonthlyReportPage: React.FC = () => {
     queryFn: () => apiFetch(`/reports/monthly?period=${encodeURIComponent(period)}`),
   });
 
-  const handleExportCsv = () => {
+  const handleExportCsv = async () => {
     const token = getStoredToken();
-    const url = `/api/reports/monthly.csv?period=${encodeURIComponent(period)}${
-      token ? `&token=${encodeURIComponent(token)}` : ''
-    }`;
+    const res = await fetch(`/api/reports/monthly.csv?period=${encodeURIComponent(period)}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) return;
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = `Laporan-Bulanan-BritAuto-${period}.csv`;
     document.body.appendChild(a);
     a.click();
     a.remove();
+    URL.revokeObjectURL(url);
   };
 
   return (

@@ -112,7 +112,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Tutup"
-            className="w-6 h-6 rounded-[6px] flex items-center justify-center text-[var(--ba-ink-muted)] hover:text-[var(--ba-ink)] hover:bg-[var(--ba-inset)] cursor-pointer"
+            className="w-6 h-6 rounded-[10px] flex items-center justify-center text-[var(--ba-ink-muted)] hover:text-[var(--ba-ink)] hover:bg-[var(--ba-inset)] cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -135,7 +135,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 type="button"
                 onClick={() => go(item.to)}
                 onMouseEnter={() => setActiveIndex(idx)}
-                className={`w-full px-3 py-2 rounded-[8px] flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+                className={`w-full px-3 py-2 rounded-[14px] flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                   active
                     ? 'bg-[var(--ba-accent-soft)] text-[var(--ba-primary-text)]'
                     : 'text-[var(--ba-ink)] hover:bg-[var(--ba-inset)]'
@@ -158,7 +158,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               type="button"
               onClick={() => go(`/vehicles?q=${encodeURIComponent(query.trim())}`)}
               onMouseEnter={() => setActiveIndex(filteredPages.length)}
-              className={`w-full px-3 py-2 rounded-[8px] flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+              className={`w-full px-3 py-2 rounded-[14px] flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                 activeIndex === filteredPages.length
                   ? 'bg-[var(--ba-accent-soft)] text-[var(--ba-primary-text)]'
                   : 'text-[var(--ba-ink)] hover:bg-[var(--ba-inset)]'

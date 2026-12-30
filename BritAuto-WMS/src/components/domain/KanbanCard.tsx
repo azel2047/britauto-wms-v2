@@ -42,7 +42,7 @@ export const KanbanCard: React.FC<KanbanCardProps> = ({ wo, isSelected, onSelect
           onSelect(wo.id);
         }
       }}
-      className={`rounded-[10px] bg-[var(--ba-surface)] p-3.5 border transition-colors cursor-pointer flex flex-col gap-2 min-w-0 shadow-[var(--shadow-xs)] ${
+      className={`rounded-[20px] bg-[var(--ba-surface)] p-3.5 border transition-colors cursor-pointer flex flex-col gap-2 min-w-0 shadow-[var(--shadow-xs)] ${
         isSelected
           ? 'border-[var(--ba-primary)] ring-2 ring-[var(--ba-accent-soft)]'
           : 'border-[var(--ba-border)] hover:border-[var(--ba-border-strong)]'

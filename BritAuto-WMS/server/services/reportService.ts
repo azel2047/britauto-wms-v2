@@ -103,6 +103,11 @@ export function getMonthlyReport(period: string) {
   };
 }
 
+function csvCell(value: string): string {
+  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  return `"${safe.replaceAll('"', '""')}"`;
+}
+
 export function generateMonthlyReportCsv(period: string): string {
   const report = getMonthlyReport(period);
   const BOM = '\uFEFF';
@@ -124,7 +129,7 @@ export function generateMonthlyReportCsv(period: string): string {
     '',
     '10 SPARE PART TERLARIS BULAN INI',
     'Kode Part;Nama Spare Part;Satuan;Qty Terpakai;Nilai Penjualan (IDR)',
-    ...report.topParts.map(p => `${p.code};"${p.name}";${p.unit};${p.total_qty};${p.total_sales}`),
+    ...report.topParts.map(p => `${csvCell(p.code)};${csvCell(p.name)};${csvCell(p.unit)};${p.total_qty};${p.total_sales}`),
   ];
   return BOM + lines.join('\r\n');
 }

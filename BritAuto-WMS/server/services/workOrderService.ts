@@ -1,5 +1,5 @@
 import { db } from '../db/connection.ts';
-import { findRate, nextNumber, computeTotals, type Rate } from '../domain/src/invoice.ts';
+import { findRate, nextNumber, computeTotals, wibDateIso, type Rate } from '../domain/src/invoice.ts';
 import { nextStatus, canCloseWorkOrder, type WoStatus } from '../domain/src/workorder.ts';
 import { isUnderWarranty } from '../domain/src/warranty.ts';
 import { AppError } from '../middleware/errors.ts';
@@ -41,13 +41,14 @@ export function createWorkOrder(input: {
   if (!vehicle) throw new AppError(404, 'KENDARAAN_TIDAK_DITEMUKAN', 'Kendaraan tidak ditemukan.');
 
   const today = new Date();
-  const todayIso = today.toISOString().slice(0, 10);
+  const todayIso = wibDateIso(today);
   const allRates = getRatesForLookup();
 
   const tx = db.transaction(() => {
+    const woPrefix = `WO-${todayIso.replaceAll('-', '')}-%`;
     const seqRow = db
-      .prepare(`SELECT COUNT(*) as c FROM work_orders WHERE substr(received_at, 1, 10) = ?`)
-      .get(todayIso) as { c: number };
+      .prepare(`SELECT COUNT(*) as c FROM work_orders WHERE wo_number LIKE ?`)
+      .get(woPrefix) as { c: number };
     const woNumber = nextNumber('WO', today, seqRow.c + 1);
 
     // Prepare jobs & calculate estimate
@@ -284,7 +285,7 @@ export function closeWorkOrder(
 
   const newStatus = nextStatus(wo.status, 'CLOSE');
   const today = new Date();
-  const todayIso = today.toISOString().slice(0, 10);
+  const todayIso = wibDateIso(today);
 
   const totals = computeTotals({
     labor: jobs.map(j => j.rate_applied),
@@ -294,9 +295,10 @@ export function closeWorkOrder(
   });
 
   const tx = db.transaction(() => {
+    const invPrefix = `INV-${todayIso.replaceAll('-', '')}-%`;
     const seqRow = db
-      .prepare(`SELECT COUNT(*) as c FROM invoices WHERE substr(issued_at, 1, 10) = ?`)
-      .get(todayIso) as { c: number };
+      .prepare(`SELECT COUNT(*) as c FROM invoices WHERE invoice_number LIKE ?`)
+      .get(invPrefix) as { c: number };
     const invNumber = nextNumber('INV', today, seqRow.c + 1);
 
     const invStatus = totals.total === 0 ? 'LUNAS' : 'BELUM_BAYAR';
@@ -387,7 +389,41 @@ export function cancelWorkOrder(woId: number, reason: string, userId: number) {
   if (!wo) throw new AppError(404, 'WO_TIDAK_DITEMUKAN', 'Work order tidak ditemukan.');
 
   const newStatus = nextStatus(wo.status, 'CANCEL');
+  const nowIso = new Date().toISOString();
   db.transaction(() => {
+    // Close any open technician time logs so technicians are never locked out
+    const openLogs = db
+      .prepare(`
+        SELECT tl.id, tl.clock_on
+        FROM time_logs tl
+        JOIN wo_jobs wj ON wj.id = tl.wo_job_id
+        WHERE wj.work_order_id = ? AND tl.clock_off IS NULL
+      `)
+      .all(woId) as { id: number; clock_on: string }[];
+    for (const log of openLogs) {
+      const dur = Math.max(0, Math.round((Date.parse(nowIso) - Date.parse(log.clock_on)) / 60_000));
+      db.prepare('UPDATE time_logs SET clock_off = ?, duration_minutes = ? WHERE id = ?').run(nowIso, dur, log.id);
+    }
+
+    // Auto-return all unreturned parts issued to this cancelled WO
+    const issuedParts = db
+      .prepare(`
+        SELECT wp.id, wp.part_id, (wp.qty - wp.returned_qty) as unreturned_qty, p.buy_price
+        FROM wo_parts wp
+        JOIN parts p ON p.id = wp.part_id
+        WHERE wp.work_order_id = ? AND (wp.qty - wp.returned_qty) > 0
+      `)
+      .all(woId) as { id: number; part_id: number; unreturned_qty: number; buy_price: number }[];
+
+    for (const wp of issuedParts) {
+      db.prepare('UPDATE parts SET stock_qty = stock_qty + ? WHERE id = ?').run(wp.unreturned_qty, wp.part_id);
+      db.prepare('UPDATE wo_parts SET returned_qty = qty WHERE id = ?').run(wp.id);
+      db.prepare(`
+        INSERT INTO stock_movements (part_id, type, qty, unit_cost, ref_type, ref_id, created_by, created_at)
+        VALUES (?, 'RETURN', ?, ?, 'WO_CANCEL', ?, ?, datetime('now'))
+      `).run(wp.part_id, wp.unreturned_qty, wp.buy_price, woId, userId);
+    }
+
     db.prepare('UPDATE work_orders SET status = ? WHERE id = ?').run(newStatus, woId);
     writeAuditLog({
       userId,
@@ -395,7 +431,7 @@ export function cancelWorkOrder(woId: number, reason: string, userId: number) {
       entity: 'work_orders',
       entityId: woId,
       before: { status: wo.status },
-      after: { status: newStatus, reason },
+      after: { status: newStatus, reason, closedLogs: openLogs.length, returnedParts: issuedParts.length },
     });
   })();
 
@@ -453,7 +489,7 @@ export function getWorkOrderDetail(woId: number) {
 
   const invoice = db.prepare('SELECT * FROM invoices WHERE work_order_id = ?').get(woId);
 
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayIso = wibDateIso();
   const rawWarranties = db
     .prepare(`
       SELECT w.*, jt.name as job_name

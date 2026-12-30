@@ -6,6 +6,9 @@ import { db } from '../db/connection.ts';
 
 const envSecret = process.env.JWT_SECRET;
 if (!envSecret) {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('JWT_SECRET wajib diatur di environment produksi.');
+  }
   console.warn('[PERINGATAN KEAMANAN] JWT_SECRET belum diatur di environment. Menggunakan secret default mode pengembangan.');
 }
 export const JWT_SECRET = envSecret || 'brit-auto-wms-dev-secret-2026';
@@ -35,8 +38,7 @@ export function signToken(user: AuthUser): string {
 
 export function requireAuth(req: Request, _res: Response, next: NextFunction) {
   const header = req.headers.authorization;
-  const queryToken = typeof req.query.token === 'string' ? req.query.token : undefined;
-  const token = header?.startsWith('Bearer ') ? header.slice(7) : queryToken;
+  const token = header?.startsWith('Bearer ') ? header.slice(7) : undefined;
 
   if (!token) {
     return next(new AppError(401, 'BELUM_LOGIN', 'Sesi tidak ditemukan. Silakan login terlebih dahulu.'));

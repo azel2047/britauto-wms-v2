@@ -8,11 +8,14 @@ export function computeTotals(i: InvoiceInput) {
   if (i.discount < 0 || i.discount > subtotal) throw new RangeError('diskon tidak valid');
   return { labor, parts, other, subtotal, discount: i.discount, total: subtotal - i.discount };
 }
-/** Format default: PREFIX-YYYYMMDD-NNN (format final menunggu konfirmasi sponsor). */
+export function wibDateIso(date: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(date);
+}
+/** Format default: PREFIX-YYYYMMDD-NNN (zona waktu Asia/Jakarta). */
 export function nextNumber(prefix: string, date: Date, seq: number): string {
   if (!Number.isInteger(seq) || seq < 1) throw new RangeError('seq harus bilangan bulat >= 1');
-  const y = date.getUTCFullYear(), m = String(date.getUTCMonth() + 1).padStart(2, '0'), d = String(date.getUTCDate()).padStart(2, '0');
-  return `${prefix}-${y}${m}${d}-${String(seq).padStart(3, '0')}`;
+  const ymd = wibDateIso(date).replaceAll('-', '');
+  return `${prefix}-${ymd}-${String(seq).padStart(3, '0')}`;
 }
 export interface Rate { jobTypeId: string; brand: string; model: string | null; rate: number; validFrom: string }
 export class RateNotFoundError extends Error {}

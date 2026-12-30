@@ -201,7 +201,7 @@ export const StatusChip: React.FC<{
     const isLow = status === 'LOW' || status === 'KRITIS';
     return (
       <span
-        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] border text-[11.5px] font-semibold whitespace-nowrap ${
+        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[10px] border text-[11.5px] font-semibold whitespace-nowrap ${
           isLow
             ? 'bg-[var(--ba-error-bg)] text-[var(--ba-error)] border-[var(--ba-error)]/20'
             : 'bg-[var(--ba-success-bg)] text-[var(--ba-success)] border-[var(--ba-success)]/20'
@@ -219,7 +219,7 @@ export const StatusChip: React.FC<{
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] border border-current/15 text-[11.5px] font-semibold whitespace-nowrap ${badge.cls} ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[10px] border border-current/15 text-[11.5px] font-semibold whitespace-nowrap ${badge.cls} ${className}`}
     >
       <Icon className="w-3 h-3 shrink-0" aria-hidden="true" />
       <span>{label}</span>
