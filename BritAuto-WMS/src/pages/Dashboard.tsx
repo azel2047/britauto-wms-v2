@@ -352,7 +352,7 @@ export const DashboardPage: React.FC = () => {
             <div className="px-5 py-3.5 border-b border-[var(--ba-border-subtle)] flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2.5">
                 <h2 className="font-display text-[16px] font-medium text-[var(--ba-ink)] tracking-[-0.02em]">WO Terbaru</h2>
-                <div className="inline-flex items-center p-1 rounded-full border border-[var(--ba-border)] bg-[var(--ba-inset)] gap-0.5">
+                <div className="inline-flex items-center p-1 rounded-full border border-[var(--ba-border)] bg-[var(--ba-inset)] gap-0.5 overflow-x-auto max-w-full">
                   {WO_FILTER_TABS.map(tab => {
                     const active = woFilter === tab.id;
                     return (
@@ -360,7 +360,7 @@ export const DashboardPage: React.FC = () => {
                         key={tab.id}
                         type="button"
                         onClick={() => runViewTransition(() => setWoFilter(tab.id))}
-                        className={`px-3 py-1 rounded-full text-[11.5px] font-semibold cursor-pointer spring-press transition-colors ${
+                        className={`px-3 py-1 rounded-full text-[11.5px] font-semibold cursor-pointer spring-press transition-colors whitespace-nowrap shrink-0 ${
                           active
                             ? 'bg-[var(--ba-surface)] text-[var(--ba-ink)] shadow-xs'
                             : 'text-[var(--ba-ink-muted)] hover:text-[var(--ba-ink)]'
@@ -446,16 +446,26 @@ export const DashboardPage: React.FC = () => {
                 </div>
 
                 {/* Mobile Card List */}
-                <div className="md:hidden p-3 space-y-2">
+                <div className="md:hidden p-3 space-y-2.5">
                   {filteredWos.slice(0, 6).map((wo: any) => (
-                    <ListRow
+                    <button
                       key={wo.id}
+                      type="button"
                       onClick={() => setQuickViewWo(wo)}
-                      leading={<PlateChip plate={wo.plate_current} />}
-                      title={`${wo.brand} ${wo.model}`}
-                      subtitle={`${wo.wo_number} · ${wo.customer_name}`}
-                      trailing={<StatusBadge status={wo.status} workOrder={wo} kind="wo" />}
-                    />
+                      className="w-full text-left rounded-[16px] border border-[var(--ba-border)] bg-[var(--ba-surface)] p-3.5 space-y-2 spring-press cursor-pointer hover:border-[var(--ba-border-strong)]"
+                    >
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <PlateChip plate={wo.plate_current} />
+                        <StatusBadge status={wo.status} workOrder={wo} kind="wo" />
+                      </div>
+                      <div className="font-semibold text-[14px] text-[var(--ba-ink)] leading-snug">
+                        {wo.brand} {wo.model}
+                      </div>
+                      <div className="flex items-center justify-between gap-2 text-[12px] text-[var(--ba-ink-muted)] flex-wrap">
+                        <span className="font-mono">{wo.wo_number}</span>
+                        <span>{wo.customer_name}</span>
+                      </div>
+                    </button>
                   ))}
                 </div>
               </>

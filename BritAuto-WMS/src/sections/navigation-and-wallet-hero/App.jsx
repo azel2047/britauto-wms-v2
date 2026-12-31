@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import art from './source-art.json';
 import platform from './platform.html?raw';
+import { FamilyCharacter } from '../../components/domain/FamilyCharacters';
 import './source-colors.css';
 import './platform.css';
 
@@ -159,13 +160,19 @@ export default function App() {
         <section id="join">
           <Artwork />
           <div className="hero-copy">
+            <div className="mobile-hero-chars" aria-hidden="true">
+              <span className="mchar mchar-1"><FamilyCharacter kind="blue" className="w-12 h-12" /></span>
+              <span className="mchar mchar-2"><FamilyCharacter kind="green" className="w-11 h-11" /></span>
+              <span className="mchar mchar-3"><FamilyCharacter kind="yellow" className="w-11 h-11" /></span>
+              <span className="mchar mchar-4"><FamilyCharacter kind="red" className="w-12 h-12" /></span>
+            </div>
             <h1>
               <span>Bengkel</span> <span>spesialis</span>
               <br />
               <span>mobil</span> <span>Inggris.</span>
             </h1>
             <p>
-              Operasional Work Order, teknisi, stok spare part, dan faktur snapshot
+              Operasional Work Order, teknisi, stok spare part, dan faktur snapshot{' '}
               <br />
               untuk Range Rover, Jaguar, Bentley, dan Rolls-Royce.
             </p>

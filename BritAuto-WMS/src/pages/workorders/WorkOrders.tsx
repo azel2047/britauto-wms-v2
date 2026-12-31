@@ -965,7 +965,57 @@ export const WorkOrderDetailPage: React.FC = () => {
           {/* TAB 1: PEKERJAAN */}
           {activeTab === 'jobs' && (
             <div className="wc-card p-0 overflow-hidden">
-              <div className="overflow-x-auto">
+              {/* Mobile Card List */}
+              <div className="md:hidden divide-y divide-[var(--ba-border-subtle)]">
+                {jobsList.map((j: any) => (
+                  <div key={j.id} className="p-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="font-semibold text-[14px] text-[var(--ba-ink)] leading-snug">
+                          {j.job_name}
+                        </div>
+                        <div className="text-[12px] text-[var(--ba-ink-muted)] mt-0.5">
+                          Garansi {j.warranty_days} hari · <span className="font-mono tabular-nums">{j.standard_minutes} mnt</span>
+                        </div>
+                      </div>
+                      <StatusBadge status={j.status} kind="job" />
+                    </div>
+                    <div className="flex items-center justify-between gap-3 pt-1">
+                      <div className="flex-1 min-w-0">
+                        {(user?.role === 'KR' || user?.role === 'AD') && wo.status !== 'DITUTUP' ? (
+                          <select
+                            aria-label={`Pilih teknisi untuk ${j.job_name}`}
+                            value={assignMap[j.id] || ''}
+                            onChange={e =>
+                              setAssignMap(prev => ({ ...prev, [j.id]: Number(e.target.value) }))
+                            }
+                            className="wc-input h-9 text-[12px] leading-4 w-full"
+                          >
+                            <option value="">Pilih teknisi</option>
+                            {technicians.map((t: any) => (
+                              <option key={t.id} value={t.id}>
+                                {t.name}
+                              </option>
+                            ))}
+                          </select>
+                        ) : (
+                          <span className="text-[12.5px] text-[var(--ba-ink-secondary)]">
+                            Teknisi: <strong className="text-[var(--ba-ink)] font-medium">{j.technician_name || 'Belum ada'}</strong>
+                          </span>
+                        )}
+                      </div>
+                      {canSeeFinancials && (
+                        <div className="font-mono text-[13.5px] font-semibold text-[var(--ba-ink)] tabular-nums shrink-0">
+                          {formatRupiah(j.rate_applied)}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Table */}
+              <div className="hidden md:block overflow-x-auto">
                 <table className="wc-table">
                   <thead>
                     <tr>

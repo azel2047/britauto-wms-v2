@@ -70,7 +70,7 @@ h1 span{display:inline-block}
 .speed-icons span:nth-child(2){color:#ffbe4c}
 .speed-icons span:nth-child(3){color:#ff5310}
 .speed-icons .chosen{transform:scale(1.7)}
-.ghost{position:absolute;left:-10px;bottom:27px;color:#ddd;font-size:20px}
+.ghost{position:absolute;left:16px;bottom:27px;color:#ddd;font-size:20px}
 .ghost span{font-size:15px;padding:3px;background:#f5f5f5;border-radius:50%;margin-left:10px}
 .fun-art{height:144px;display:flex;align-items:center;overflow:visible;padding-top:40px}
 .emoji-track{display:flex;gap:20px;transition:transform 1000ms cubic-bezier(.19,1,.22,1);width:100%;flex-shrink:0}
@@ -82,7 +82,7 @@ h1 span{display:inline-block}
 .emoji.active:has(.hat-bottom)>img:first-child{transform:translateY(-25px)}
 @media(max-width:1100px){.explore{margin:0 24px}}
 @media(max-width:880px){.explore{padding:24px 0 48px;gap:26px}.grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,249.484px)}}
-@media(max-width:580px){.grid{display:flex;flex-direction:column;gap:16px}.panel{min-height:249.484px}.easy{height:532.969px}.explore{margin:0 20px}h1{font-size:32px;line-height:35px;letter-spacing:-.69px}}
+@media(max-width:580px){.grid{display:flex;flex-direction:column;gap:16px}.panel{min-height:249.484px}.easy{height:auto}.easy-art>div{margin:18px 16px 14px !important;border-radius:20px !important;padding:4px !important}.explore{margin:0 20px}h1{font-size:32px;line-height:35px;letter-spacing:-.69px}}
 main{width:calc(100% - 6px)}
 .done .node:after{background:#4dafff}
 .date{margin-left:20px}

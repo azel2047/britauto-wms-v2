@@ -31,11 +31,11 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
             </div>
           )}
           <div className="min-w-0">
-            <h1 className="font-display text-[24px] sm:text-[28px] font-medium text-[var(--ba-ink)] leading-tight tracking-[-0.03em] truncate">
+            <h1 className="font-display text-[22px] sm:text-[28px] font-medium text-[var(--ba-ink)] leading-tight tracking-[-0.03em]">
               {title}
             </h1>
             {subtitle && (
-              <p className="text-[13.5px] font-normal text-[var(--ba-ink-secondary)] mt-0.5 truncate">
+              <p className="text-[13px] sm:text-[13.5px] font-normal text-[var(--ba-ink-secondary)] mt-0.5 leading-snug">
                 {subtitle}
               </p>
             )}

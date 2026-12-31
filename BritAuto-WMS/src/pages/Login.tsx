@@ -136,7 +136,7 @@ export const LoginPage: React.FC = () => {
                         {preset.role}
                       </span>
                     </div>
-                    <div className="text-[11px] text-[var(--ba-ink-muted)] truncate mt-0.5">
+                    <div className="text-[11px] text-[var(--ba-ink-muted)] leading-snug mt-0.5">
                       {preset.desc}
                     </div>
                   </button>

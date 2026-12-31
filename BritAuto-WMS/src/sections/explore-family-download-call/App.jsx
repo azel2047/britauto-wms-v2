@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import '../navigation-and-wallet-hero/source-colors.css';
 import illustration from './illustration';
 import motion from './motion.json';
 
@@ -18,7 +19,15 @@ function Garden() {
     );
     return () => animations.forEach((a) => a.cancel());
   }, []);
-  return <div ref={ref} className="garden" aria-hidden="true" dangerouslySetInnerHTML={{ __html: illustration }} />;
+  return (
+    <div
+      ref={ref}
+      className="garden navigation-and-wallet-hero-root"
+      style={{ background: 'transparent' }}
+      aria-hidden="true"
+      dangerouslySetInnerHTML={{ __html: illustration }}
+    />
+  );
 }
 
 export default function App() {
